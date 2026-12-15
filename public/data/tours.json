@@ -1,0 +1,179 @@
+{
+  "_help": "Tour packages. No prices: every package has an 'Ask for price on WhatsApp' button. img = a photo key from photos.json.",
+  "packages": [
+    {
+      "id": "round-tour",
+      "title": "Sri Lanka Round Tour",
+      "category": "Round Tours",
+      "img": "sigiriyaAerial",
+      "duration": "7 - 14 days (flexible)",
+      "description": "The complete island experience: ancient kingdoms, misty tea country, wildlife and golden southern beaches in one journey.",
+      "destinations": [
+        "Sigiriya",
+        "Dambulla",
+        "Kandy",
+        "Nuwara Eliya",
+        "Ella",
+        "Yala",
+        "Galle",
+        "Bentota"
+      ],
+      "itinerary": [
+        "Arrival at the airport and transfer to the Cultural Triangle",
+        "Climb Sigiriya Rock Fortress and visit Dambulla Cave Temple",
+        "Explore the ancient city of Polonnaruwa",
+        "Travel to Kandy and visit the Temple of the Tooth",
+        "Scenic drive to Nuwara Eliya through tea plantations",
+        "Ella: Nine Arch Bridge, Little Adam's Peak and Ravana Falls",
+        "Safari in Yala National Park",
+        "Galle Fort and the southern coast, then beach time",
+        "Transfer back to the airport"
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Family Holiday Package",
+      "category": "Family",
+      "img": "udawalawe",
+      "duration": "5 - 10 days",
+      "description": "Relaxed, kid-friendly travel with spacious vehicles, comfortable stays and fun experiences for every age.",
+      "destinations": [
+        "Pinnawala / Udawalawe",
+        "Kandy",
+        "Nuwara Eliya",
+        "Bentota"
+      ],
+      "itinerary": [
+        "Airport pickup in a spacious family van",
+        "Elephant experience at Udawalawe",
+        "Kandy city, lake and cultural show",
+        "Tea factory visit and boat ride in Nuwara Eliya",
+        "Beach days and river safari in Bentota",
+        "Airport drop-off"
+      ]
+    },
+    {
+      "id": "honeymoon",
+      "title": "Honeymoon & Couple Tour",
+      "category": "Couples",
+      "img": "galle",
+      "duration": "6 - 10 days",
+      "description": "Romantic hill-country views, sunset walks along Galle Fort and peaceful beach days, planned at your own pace.",
+      "destinations": [
+        "Kandy",
+        "Ella",
+        "Galle",
+        "Unawatuna",
+        "Mirissa"
+      ],
+      "itinerary": [
+        "Private airport pickup",
+        "Kandy and the Royal Botanical Gardens",
+        "Scenic train ride to Ella",
+        "Sunrise at Little Adam's Peak",
+        "Galle Fort sunset walk",
+        "Relaxing beach days in Unawatuna and Mirissa",
+        "Optional whale watching in Mirissa (seasonal)"
+      ]
+    },
+    {
+      "id": "airport",
+      "title": "Airport Pickup & Drop-off",
+      "category": "Transfers",
+      "img": "airport",
+      "duration": "Any time, 24/7 on request",
+      "description": "Reliable airport transfers to and from Bandaranaike International Airport, to any hotel or city in Sri Lanka.",
+      "destinations": [
+        "Colombo Airport (BIA)",
+        "Colombo",
+        "Negombo",
+        "Any destination island-wide"
+      ],
+      "itinerary": [
+        "Send your flight number and arrival time on WhatsApp",
+        "Your driver tracks your flight and waits at arrivals",
+        "Comfortable air-conditioned transfer to your hotel",
+        "Return drop-off to the airport on your departure day"
+      ]
+    },
+    {
+      "id": "hill-country",
+      "title": "Hill Country Tour",
+      "category": "Hill Country",
+      "img": "nineArch",
+      "duration": "3 - 5 days",
+      "description": "Waterfalls, tea estates, cool mountain air and some of the most beautiful train journeys in the world.",
+      "destinations": [
+        "Kandy",
+        "Nuwara Eliya",
+        "Ella",
+        "Haputale"
+      ],
+      "itinerary": [
+        "Kandy: Temple of the Tooth and Kandy Lake",
+        "Tea plantations and a tea factory visit",
+        "Nuwara Eliya town and Gregory Lake",
+        "Ella: Nine Arch Bridge and Little Adam's Peak",
+        "Haputale: Lipton's Seat viewpoint"
+      ]
+    },
+    {
+      "id": "beach",
+      "title": "Beach Holiday Tour",
+      "category": "Beach",
+      "img": "mirissaSecret",
+      "duration": "4 - 7 days",
+      "description": "Sun, sea and surf on Sri Lanka's best coastlines, with transfers between beaches handled for you.",
+      "destinations": [
+        "Bentota",
+        "Hikkaduwa",
+        "Unawatuna",
+        "Mirissa",
+        "Arugam Bay"
+      ],
+      "itinerary": [
+        "Bentota: river safari and water sports",
+        "Hikkaduwa: snorkelling and turtle spotting",
+        "Galle Fort and Unawatuna beach",
+        "Mirissa: Coconut Tree Hill and whale watching (seasonal)",
+        "Optional east coast surf trip to Arugam Bay (seasonal)"
+      ]
+    },
+    {
+      "id": "wildlife",
+      "title": "Wildlife Safari Tour",
+      "category": "Wildlife",
+      "img": "yala",
+      "duration": "2 - 5 days",
+      "description": "Jeep safaris in Sri Lanka's best national parks, with chances to see leopards, elephants, deer and birdlife.",
+      "destinations": [
+        "Yala",
+        "Udawalawe",
+        "Wilpattu"
+      ],
+      "itinerary": [
+        "Transfer to your safari base",
+        "Morning or afternoon jeep safari in Yala",
+        "Udawalawe National Park and Elephant Transit Home",
+        "Wilpattu National Park safari (optional extension)"
+      ]
+    },
+    {
+      "id": "custom",
+      "title": "Customised Private Tour",
+      "category": "Custom",
+      "img": "hillScenery",
+      "duration": "You choose",
+      "description": "Tell us where you want to go and how you like to travel. We'll design a private tour just for you.",
+      "destinations": [
+        "Any destination in Sri Lanka"
+      ],
+      "itinerary": [
+        "Share your dates, group size and interests on WhatsApp",
+        "We suggest a route, vehicle and hotels",
+        "Adjust the plan until it's perfect",
+        "Travel with your own private driver"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "_help": "Places shown on the Home and Destinations pages and the trip map. category must be one of the names in groups. lat/lng = position on the map (right-click the place in Google Maps to copy them). img = a photo key from photos.json.",
+  "groups": {
+    "Hill Country": {
+      "icon": "mountain",
+      "title": "Hill Country",
+      "text": "Misty mountains, tea estates and scenic train rides"
+    },
+    "Wildlife": {
+      "icon": "paw",
+      "title": "Wildlife",
+      "text": "Leopards, elephants and unforgettable jeep safaris"
+    },
+    "Beach": {
+      "icon": "wave",
+      "title": "Beach Destinations",
+      "text": "Golden sands, surf breaks and turquoise bays"
+    },
+    "Historical & Cultural": {
+      "icon": "temple",
+      "title": "Historical & Cultural",
+      "text": "Ancient kingdoms, sacred temples and UNESCO sites"
+    }
+  },
+  "destinations": [
+    {
+      "id": "ella",
+      "name": "Ella",
+      "category": "Hill Country",
+      "img": "ella",
+      "description": "A laid-back mountain village surrounded by tea estates, waterfalls and hiking trails.",
+      "attractions": [
+        "Nine Arch Bridge",
+        "Little Adam's Peak",
+        "Ravana Falls",
+        "Ella Rock"
+      ],
+      "experience": "Arrive by the scenic train, hike at sunrise and watch the train cross the Nine Arch Bridge.",
+      "lat": 6.8667,
+      "lng": 81.0466
+    },
+    {
+      "id": "nuwara-eliya",
+      "name": "Nuwara Eliya",
+      "category": "Hill Country",
+      "img": "nuwaraEliya",
+      "description": "'Little England': cool climate, colonial buildings and endless green tea plantations.",
+      "attractions": [
+        "Tea factories",
+        "Gregory Lake",
+        "Horton Plains",
+        "Victoria Park"
+      ],
+      "experience": "Tour a tea factory, taste fresh Ceylon tea and visit Horton Plains for World's End.",
+      "lat": 6.9497,
+      "lng": 80.7891
+    },
+    {
+      "id": "kandy",
+      "name": "Kandy",
+      "category": "Hill Country",
+      "img": "kandy",
+      "description": "Sri Lanka's cultural capital, set around a lake in the central hills.",
+      "attractions": [
+        "Temple of the Tooth",
+        "Kandy Lake",
+        "Royal Botanical Gardens",
+        "Cultural dance show"
+      ],
+      "experience": "Visit the sacred temple at evening puja and stroll around Kandy Lake.",
+      "lat": 7.2906,
+      "lng": 80.6337
+    },
+    {
+      "id": "haputale",
+      "name": "Haputale",
+      "category": "Hill Country",
+      "img": "haputale",
+      "description": "A quiet mountain town with dramatic views across tea country to the southern plains.",
+      "attractions": [
+        "Lipton's Seat",
+        "Dambatenne Tea Factory",
+        "Adisham Bungalow"
+      ],
+      "experience": "Catch sunrise at Lipton's Seat before the mist rolls over the hills.",
+      "lat": 6.7656,
+      "lng": 80.951
+    },
+    {
+      "id": "yala",
+      "name": "Yala National Park",
+      "category": "Wildlife",
+      "img": "yala",
+      "description": "Sri Lanka's most famous national park and one of the best places to see leopards.",
+      "attractions": [
+        "Leopards",
+        "Elephants",
+        "Sloth bears",
+        "Coastal lagoons"
+      ],
+      "experience": "Take an early-morning jeep safari for the best wildlife sightings.",
+      "lat": 6.3728,
+      "lng": 81.5016
+    },
+    {
+      "id": "wilpattu",
+      "name": "Wilpattu National Park",
+      "category": "Wildlife",
+      "img": "wilpattu",
+      "description": "The island's largest park, known for its natural lakes (villus) and peaceful safaris.",
+      "attractions": [
+        "Leopards",
+        "Sambar deer",
+        "Villus (natural lakes)",
+        "Birdlife"
+      ],
+      "experience": "Enjoy a quieter, less crowded safari through forest and lakes.",
+      "lat": 8.43,
+      "lng": 80.05
+    },
+    {
+      "id": "udawalawe",
+      "name": "Udawalawe National Park",
+      "category": "Wildlife",
+      "img": "udawalawe",
+      "description": "Open grasslands around a large reservoir, home to big herds of elephants.",
+      "attractions": [
+        "Elephant herds",
+        "Elephant Transit Home",
+        "Water buffalo",
+        "Birds of prey"
+      ],
+      "experience": "Watch elephants in the wild, then see baby elephants at feeding time.",
+      "lat": 6.474,
+      "lng": 80.8987
+    },
+    {
+      "id": "mirissa",
+      "name": "Mirissa",
+      "category": "Beach",
+      "img": "mirissa",
+      "description": "A palm-fringed bay on the south coast with a relaxed beach atmosphere.",
+      "attractions": [
+        "Whale watching (seasonal)",
+        "Coconut Tree Hill",
+        "Secret Beach",
+        "Parrot Rock"
+      ],
+      "experience": "Go whale watching in the morning and watch the sunset from Coconut Tree Hill.",
+      "lat": 5.9483,
+      "lng": 80.4716
+    },
+    {
+      "id": "unawatuna",
+      "name": "Unawatuna",
+      "category": "Beach",
+      "img": "unawatuna",
+      "description": "A sheltered, swimmable bay close to historic Galle.",
+      "attractions": [
+        "Jungle Beach",
+        "Japanese Peace Pagoda",
+        "Snorkelling",
+        "Galle Fort nearby"
+      ],
+      "experience": "Swim in calm waters and walk the walls of Galle Fort at sunset.",
+      "lat": 6.01,
+      "lng": 80.249
+    },
+    {
+      "id": "arugam-bay",
+      "name": "Arugam Bay",
+      "category": "Beach",
+      "img": "arugamBay",
+      "description": "A world-famous surf spot on the east coast with a friendly, laid-back vibe.",
+      "attractions": [
+        "Surf points",
+        "Elephant Rock",
+        "Kumana National Park",
+        "Pottuvil Lagoon"
+      ],
+      "experience": "Take a surf lesson or ride the waves in the east-coast season.",
+      "lat": 6.8407,
+      "lng": 81.8368
+    },
+    {
+      "id": "bentota",
+      "name": "Bentota",
+      "category": "Beach",
+      "img": "bentota",
+      "description": "Long golden beaches and a peaceful river, ideal for resorts and water sports.",
+      "attractions": [
+        "Madu River safari",
+        "Water sports",
+        "Turtle hatchery",
+        "Brief Garden"
+      ],
+      "experience": "Cruise the mangroves on a river safari, then relax on the beach.",
+      "lat": 6.421,
+      "lng": 79.998
+    },
+    {
+      "id": "hikkaduwa",
+      "name": "Hikkaduwa",
+      "category": "Beach",
+      "img": "hikkaduwa",
+      "description": "A lively beach town with coral reefs, sea turtles and great surf.",
+      "attractions": [
+        "Coral reef",
+        "Sea turtles",
+        "Surfing",
+        "Beach cafés"
+      ],
+      "experience": "Snorkel with sea turtles and enjoy fresh seafood by the beach.",
+      "lat": 6.1395,
+      "lng": 80.1063
+    },
+    {
+      "id": "sigiriya",
+      "name": "Sigiriya",
+      "category": "Historical & Cultural",
+      "img": "sigiriya",
+      "description": "The iconic Lion Rock fortress, a UNESCO World Heritage Site rising above the jungle.",
+      "attractions": [
+        "Lion Rock climb",
+        "Frescoes",
+        "Water gardens",
+        "Pidurangala Rock"
+      ],
+      "experience": "Climb early to beat the heat and enjoy sweeping views from the summit.",
+      "lat": 7.957,
+      "lng": 80.7603
+    },
+    {
+      "id": "anuradhapura",
+      "name": "Anuradhapura",
+      "category": "Historical & Cultural",
+      "img": "anuradhapura",
+      "description": "Sri Lanka's first ancient capital, with sacred stupas and monasteries.",
+      "attractions": [
+        "Ruwanweli Maha Seya",
+        "Sri Maha Bodhi",
+        "Jetavanaramaya",
+        "Isurumuniya"
+      ],
+      "experience": "Explore the sacred city by bicycle or tuk-tuk at your own pace.",
+      "lat": 8.3114,
+      "lng": 80.4037
+    },
+    {
+      "id": "polonnaruwa",
+      "name": "Polonnaruwa",
+      "category": "Historical & Cultural",
+      "img": "polonnaruwa",
+      "description": "A well-preserved medieval capital full of palaces, temples and stone carvings.",
+      "attractions": [
+        "Gal Vihara",
+        "Royal Palace",
+        "Parakrama Samudra",
+        "Vatadage"
+      ],
+      "experience": "Cycle among the ruins and see the giant Buddha statues of Gal Vihara.",
+      "lat": 7.9403,
+      "lng": 81.0188
+    },
+    {
+      "id": "dambulla",
+      "name": "Dambulla",
+      "category": "Historical & Cultural",
+      "img": "dambulla",
+      "description": "A cave temple complex filled with ancient Buddha statues and painted ceilings.",
+      "attractions": [
+        "Dambulla Cave Temple",
+        "Golden Temple",
+        "Cave paintings"
+      ],
+      "experience": "Combine with Sigiriya for an unforgettable Cultural Triangle day.",
+      "lat": 7.8567,
+      "lng": 80.6492
+    }
+  ],
+  "tripStarts": [
+    {
+      "id": "airport",
+      "name": "Colombo Airport (Katunayake)",
+      "lat": 7.1808,
+      "lng": 79.8841
+    },
+    {
+      "id": "colombo",
+      "name": "Colombo",
+      "lat": 6.9271,
+      "lng": 79.8612
+    },
+    {
+      "id": "negombo",
+      "name": "Negombo",
+      "lat": 7.2083,
+      "lng": 79.8358
+    },
+    {
+      "id": "galle",
+      "name": "Galle",
+      "lat": 6.0329,
+      "lng": 80.2168
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "_help": "Text used on more than one page. Text can use *italic* and **bold**. icon: one of the icon names listed in README.md.",
+  "steps": {
+    "eyebrow": "Easy Booking",
+    "title": "Book in Four Simple Steps",
+    "text": "No complicated forms or payments online. Everything happens through a friendly WhatsApp conversation.",
+    "items": [
+      {
+        "title": "Choose your trip",
+        "text": "Pick a tour package, a vehicle or a destination you'd love to visit."
+      },
+      {
+        "title": "Send on WhatsApp",
+        "text": "Fill in a short form and your booking details open in WhatsApp, ready to send."
+      },
+      {
+        "title": "Get your plan",
+        "text": "We reply with a route, vehicle and quote. Adjust anything you like."
+      },
+      {
+        "title": "Enjoy the journey",
+        "text": "Your driver meets you on time and takes care of the road. You enjoy Sri Lanka."
+      }
+    ]
+  },
+  "features": [
+    {
+      "icon": "car",
+      "title": "Comfortable Vehicles",
+      "text": "Clean, air-conditioned cars, vans and mini buses chosen to suit your group and luggage."
+    },
+    {
+      "icon": "shield",
+      "title": "Safe & Reliable Drivers",
+      "text": "Experienced, courteous drivers who know Sri Lanka's roads and put your safety first."
+    },
+    {
+      "icon": "wallet",
+      "title": "Affordable Pricing",
+      "text": "Fair, transparent quotes with no surprises, for every budget and group size."
+    },
+    {
+      "icon": "route",
+      "title": "Personalised Tour Plans",
+      "text": "Itineraries built around your interests, pace and travel dates."
+    },
+    {
+      "icon": "calendar",
+      "title": "Flexible Arrangements",
+      "text": "Change pickup times, add stops or extend your trip. We adapt to you."
+    },
+    {
+      "icon": "headset",
+      "title": "Friendly Customer Support",
+      "text": "Quick, helpful replies on WhatsApp before and during your journey."
+    }
+  ],
+  "footer": {
+    "about": "A Sri Lankan travel and transportation service offering comfortable vehicles, friendly drivers and personalised tours across the island.",
+    "services": [
+      "Sri Lanka Round Tours",
+      "Airport Transfers",
+      "Private Vehicle Hire",
+      "Family & Couple Tours",
+      "Customised Private Tours"
+    ],
+    "destinations": [
+      "Sigiriya",
+      "Kandy",
+      "Ella",
+      "Nuwara Eliya",
+      "Yala National Park",
+      "Mirissa"
+    ]
+  }
+}

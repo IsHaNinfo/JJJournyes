@@ -1,0 +1,25 @@
+{
+  "_help": "Destinations page text. The places themselves are in data/destinations.json. Text can use *italic* and **bold**. image/img = a photo key from photos.json.",
+  "seo": {
+    "title": "Sri Lanka Destination Guide | Ella, Sigiriya, Yala, Mirissa & More | JJ Journeys",
+    "description": "Explore Sri Lanka: Ella, Nuwara Eliya, Kandy, Haputale, Yala, Wilpattu, Udawalawe, Mirissa, Unawatuna, Arugam Bay, Bentota, Hikkaduwa, Sigiriya, Anuradhapura, Polonnaruwa and Dambulla."
+  },
+  "hero": {
+    "image": "sigiriyaAerial",
+    "eyebrow": "Destination Guide",
+    "title": "Explore Sri Lanka",
+    "text": "From hill country and wildlife parks to golden beaches and ancient cities. Discover where to go next.",
+    "crumb": "Destinations"
+  },
+  "tripMap": {
+    "eyebrow": "Plan Your Route",
+    "title": "Build Your Own Sri Lanka Journey",
+    "text": "Pick a vehicle and a pickup point, then tap the places you want to visit. Your vehicle drives the route and shows the approximate driving time to each stop."
+  },
+  "cta": {
+    "image": "mirissaSecret",
+    "eyebrow": "Found your favourite?",
+    "title": "We'll Take You There",
+    "text": "Combine any of these destinations into one trip with a private vehicle and driver."
+  }
+}

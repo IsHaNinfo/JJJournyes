@@ -1,0 +1,613 @@
+{
+  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-10 15:58",
+  "photos": {
+    "ella": {
+      "src": "images/site/360-f-282917078-wq0zv6tf-mxhfiacw0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "nineArch": {
+      "src": "images/site/360-f-282917078-wq0zv6tf-mxhfhfex0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "nuwaraEliya": {
+      "src": "images/site/istockphoto-1158640864-6-mxhfwnfs0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "kandy": {
+      "src": "images/site/images-mxhfhxgr0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "haputale": {
+      "src": "images/site/haputale-02-mxhfii8a0.jpg",
+      "title": ""
+    },
+    "haputaleFog": {
+      "src": "images/site/istockphoto-1250072530-6-mxhfh95n0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "yala": {
+      "src": "images/site/e070fe34eb457984-mxhfimiv0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "wilpattu": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sambar_Deer_at_Wilpattu_National_Park.jpg/1280px-Sambar_Deer_at_Wilpattu_National_Park.jpg",
+      "title": "Sambar Deer at Wilpattu National Park.jpg",
+      "artist": "Manelka Jayasundara",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sambar_Deer_at_Wilpattu_National_Park.jpg"
+    },
+    "udawalawe": {
+      "src": "images/site/istockphoto-181665005-61-mxhfiqs30.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "mirissa": {
+      "src": "images/site/10065-banner-mxhfi27t0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "mirissaSecret": {
+      "src": "images/site/arubam-bay-5-mxhfyr0w0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "unawatuna": {
+      "src": "images/site/d738ef59453b5c64f8c2181d-mxhfiy4y0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "arugamBay": {
+      "src": "images/site/arubam-bay-5-mxhfjane0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "bentota": {
+      "src": "images/site/istockphoto-2155402606-6-mxhfny3i0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "hikkaduwa": {
+      "src": "images/site/istockphoto-1707625813-6-mxhfo3jd0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "sigiriya": {
+      "src": "images/site/bettervid-beauty-1266285-mxhmt7460.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "sigiriyaAerial": {
+      "src": "images/site/bettervid-beauty-1266285-mxhmrzk70.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "anuradhapura": {
+      "src": "images/site/istockphoto-1250072530-6-mxhfnkgc0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "polonnaruwa": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gal_Vihara_Polonnaruwa_1.jpg/1280px-Gal_Vihara_Polonnaruwa_1.jpg",
+      "title": "Gal Vihara Polonnaruwa 1.jpg",
+      "artist": "Philip Nalangan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Gal_Vihara_Polonnaruwa_1.jpg"
+    },
+    "dambulla": {
+      "src": "images/site/istockphoto-482873088-61-mxhfnroz0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "galle": {
+      "src": "images/site/sri-lanka-tour-package-0-mxhqrbdx0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "hillTrain": {
+      "src": "images/site/1521d49bb2b3341d547fcb1a-mxhfut290.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "hillScenery": {
+      "src": "images/site/sri-lanka-travel-fleet-a-mxhnp4ov0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "wagonR": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/2012-2014_Suzuki_Wagon_R_FX_Limited.jpg/1280px-2012-2014_Suzuki_Wagon_R_FX_Limited.jpg",
+      "title": "2012-2014 Suzuki Wagon R FX Limited.jpg",
+      "artist": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:2012-2014_Suzuki_Wagon_R_FX_Limited.jpg"
+    },
+    "celerio": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Suzuki_Celerio_%282nd_generation%29_IMG_4243.jpg/1280px-Suzuki_Celerio_%282nd_generation%29_IMG_4243.jpg",
+      "title": "Suzuki Celerio (2nd generation) IMG 4243.jpg",
+      "artist": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Celerio_(2nd_generation)_IMG_4243.jpg"
+    },
+    "vitz": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Toyota_Vitz_1.3F_%28XP130%29_front.JPG/1280px-Toyota_Vitz_1.3F_%28XP130%29_front.JPG",
+      "title": "Toyota Vitz 1.3F (XP130) front.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Vitz_1.3F_(XP130)_front.JPG"
+    },
+    "kdh": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2017-2020_Toyota_Hiace_Super_GL.jpg/1280px-2017-2020_Toyota_Hiace_Super_GL.jpg",
+      "title": "2017-2020 Toyota Hiace Super GL.jpg",
+      "artist": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:2017-2020_Toyota_Hiace_Super_GL.jpg"
+    },
+    "miniBus": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/2007%E2%80%932016_Toyota_Coaster_in_White_%28Suwa_Kotsu%29%2C_front_left.jpg/1280px-2007%E2%80%932016_Toyota_Coaster_in_White_%28Suwa_Kotsu%29%2C_front_left.jpg",
+      "title": "2007–2016 Toyota Coaster in White (Suwa Kotsu), front left.jpg",
+      "artist": "Mr.choppers",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2007%E2%80%932016_Toyota_Coaster_in_White_(Suwa_Kotsu),_front_left.jpg"
+    },
+    "airport": {
+      "src": "images/site/images-2-mxhg14tt0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "nuwaraTown": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/NuwaraEliya_from_top.jpg/1280px-NuwaraEliya_from_top.jpg",
+      "title": "NuwaraEliya from top.jpg",
+      "artist": "Abdul malik77",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:NuwaraEliya_from_top.jpg"
+    },
+    "wagonR_rear": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/2012-2014_Suzuki_Wagon_R_FX_Limited_rear.jpg/1280px-2012-2014_Suzuki_Wagon_R_FX_Limited_rear.jpg",
+      "title": "2012-2014 Suzuki Wagon R FX Limited rear.jpg",
+      "artist": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:2012-2014_Suzuki_Wagon_R_FX_Limited_rear.jpg"
+    },
+    "wagonR_interior": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/2010_Suzuki_Wagon_R_FX_4WD_interior.jpg/1280px-2010_Suzuki_Wagon_R_FX_4WD_interior.jpg",
+      "title": "2010 Suzuki Wagon R FX 4WD interior.jpg",
+      "artist": "TTTNIS",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "page": "https://commons.wikimedia.org/wiki/File:2010_Suzuki_Wagon_R_FX_4WD_interior.jpg"
+    },
+    "celerio_rear": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Suzuki_Celerio_%282nd_generation%29_IMG_4250.jpg/1280px-Suzuki_Celerio_%282nd_generation%29_IMG_4250.jpg",
+      "title": "Suzuki Celerio (2nd generation) IMG 4250.jpg",
+      "artist": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Celerio_(2nd_generation)_IMG_4250.jpg"
+    },
+    "celerio_front2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2015_Suzuki_Celerio_%2817325080136%29.jpg/1280px-2015_Suzuki_Celerio_%2817325080136%29.jpg",
+      "title": "2015 Suzuki Celerio (17325080136).jpg",
+      "artist": "TuRbO_J from Adelaide, Australia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2015_Suzuki_Celerio_(17325080136).jpg"
+    },
+    "celerio_interior": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/2019_Suzuki_Celerio_Interior.jpg/1280px-2019_Suzuki_Celerio_Interior.jpg",
+      "title": "2019 Suzuki Celerio Interior.jpg",
+      "artist": "Vauxford",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2019_Suzuki_Celerio_Interior.jpg"
+    },
+    "vitz_rear": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Toyota_Vitz_1.3F_%28XP130%29_rear.JPG/1280px-Toyota_Vitz_1.3F_%28XP130%29_rear.JPG",
+      "title": "Toyota Vitz 1.3F (XP130) rear.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Vitz_1.3F_(XP130)_rear.JPG"
+    },
+    "vitz_interior": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Toyota_Vitz_KSP130_1.0F_interior.jpg/1280px-Toyota_Vitz_KSP130_1.0F_interior.jpg",
+      "title": "Toyota Vitz KSP130 1.0F interior.jpg",
+      "artist": "Ypy31",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Vitz_KSP130_1.0F_interior.jpg"
+    },
+    "kdh_rear": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/2017-2020_Toyota_Hiace_Super_GL_rear.jpg/1280px-2017-2020_Toyota_Hiace_Super_GL_rear.jpg",
+      "title": "2017-2020 Toyota Hiace Super GL rear.jpg",
+      "artist": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:2017-2020_Toyota_Hiace_Super_GL_rear.jpg"
+    },
+    "kdh_interior": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Toyota_Hiace_3.0_GL_Grandia_2017_%28interior%29.jpg/1280px-Toyota_Hiace_3.0_GL_Grandia_2017_%28interior%29.jpg",
+      "title": "Toyota Hiace 3.0 GL Grandia 2017 (interior).jpg",
+      "artist": "Ethan Llamas",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hiace_3.0_GL_Grandia_2017_(interior).jpg"
+    },
+    "miniBus_interior": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Toyota_Coaster_GX_XZB70_interior_rear.jpg/1280px-Toyota_Coaster_GX_XZB70_interior_rear.jpg",
+      "title": "Toyota Coaster GX XZB70 interior rear.jpg",
+      "artist": "Ypy31",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Coaster_GX_XZB70_interior_rear.jpg"
+    },
+    "miniBus_seats": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/2010_white_Coaster_%28interior_seats%29.jpg/1280px-2010_white_Coaster_%28interior_seats%29.jpg",
+      "title": "2010 white Coaster (interior seats).jpg",
+      "artist": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2010_white_Coaster_(interior_seats).jpg"
+    },
+    "prius": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine.jpg/1280px-Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine.jpg",
+      "title": "Toyota Prius ZVW30 1.8 HSD White Pearl Crystal Shine.jpg",
+      "artist": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine.jpg"
+    },
+    "prius_side": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine_01.jpg/1280px-Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine_01.jpg",
+      "title": "Toyota Prius ZVW30 1.8 HSD White Pearl Crystal Shine 01.jpg",
+      "artist": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine_01.jpg"
+    },
+    "prius_rear": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine_02.jpg/1280px-Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine_02.jpg",
+      "title": "Toyota Prius ZVW30 1.8 HSD White Pearl Crystal Shine 02.jpg",
+      "artist": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_ZVW30_1.8_HSD_White_Pearl_Crystal_Shine_02.jpg"
+    },
+    "prius_interior": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Toyota_Prius_G%27s_interior_1.JPG/1280px-Toyota_Prius_G%27s_interior_1.JPG",
+      "title": "Toyota Prius G's interior 1.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_G%27s_interior_1.JPG"
+    },
+    "prius_interior2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Toyota_Prius_G%27s_interior_2.JPG/1280px-Toyota_Prius_G%27s_interior_2.JPG",
+      "title": "Toyota Prius G's interior 2.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_G%27s_interior_2.JPG"
+    },
+    "fitShuttle": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Honda_FIT_SHUTTLE_HYBRID-C_%28GP2%29_front.JPG/1280px-Honda_FIT_SHUTTLE_HYBRID-C_%28GP2%29_front.JPG",
+      "title": "Honda FIT SHUTTLE HYBRID-C (GP2) front.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Honda_FIT_SHUTTLE_HYBRID-C_(GP2)_front.JPG"
+    },
+    "fitShuttle_rear": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Honda_FIT_SHUTTLE_HYBRID-C_%28GP2%29_rear.JPG/1280px-Honda_FIT_SHUTTLE_HYBRID-C_%28GP2%29_rear.JPG",
+      "title": "Honda FIT SHUTTLE HYBRID-C (GP2) rear.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Honda_FIT_SHUTTLE_HYBRID-C_(GP2)_rear.JPG"
+    },
+    "fitShuttle_front2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/The_frontview_of_Honda_FIT_SHUTTLE_15X_%28GG7%29.JPG/1280px-The_frontview_of_Honda_FIT_SHUTTLE_15X_%28GG7%29.JPG",
+      "title": "The frontview of Honda FIT SHUTTLE 15X (GG7).JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Honda_FIT_SHUTTLE_15X_(GG7).JPG"
+    },
+    "fitShuttle_rear2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/The_rearview_of_Honda_FIT_SHUTTLE_15X_%28GG7%29.JPG/1280px-The_rearview_of_Honda_FIT_SHUTTLE_15X_%28GG7%29.JPG",
+      "title": "The rearview of Honda FIT SHUTTLE 15X (GG7).JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:The_rearview_of_Honda_FIT_SHUTTLE_15X_(GG7).JPG"
+    },
+    "vitz_front2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Toyota_Vitz_Jewela_%28XP130%29_front.JPG/1280px-Toyota_Vitz_Jewela_%28XP130%29_front.JPG",
+      "title": "Toyota Vitz Jewela (XP130) front.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Vitz_Jewela_(XP130)_front.JPG"
+    },
+    "vitz_rear2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Toyota_Vitz_Jewela_%28XP130%29_rear.JPG/1280px-Toyota_Vitz_Jewela_%28XP130%29_rear.JPG",
+      "title": "Toyota Vitz Jewela (XP130) rear.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Vitz_Jewela_(XP130)_rear.JPG"
+    },
+    "wagonR_front2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Suzuki_WAGON_R_FX_%28MH34S%29_front.JPG/1280px-Suzuki_WAGON_R_FX_%28MH34S%29_front.JPG",
+      "title": "Suzuki WAGON R FX (MH34S) front.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Suzuki_WAGON_R_FX_(MH34S)_front.JPG"
+    },
+    "wagonR_rear2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Suzuki_WAGON_R_FX_%28MH34S%29_rear.JPG/1280px-Suzuki_WAGON_R_FX_%28MH34S%29_rear.JPG",
+      "title": "Suzuki WAGON R FX (MH34S) rear.JPG",
+      "artist": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Suzuki_WAGON_R_FX_(MH34S)_rear.JPG"
+    },
+    "kdhHigh": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Toyota_Hiace_H200_509.JPG",
+      "title": "Toyota Hiace H200 509.JPG",
+      "artist": "天然ガス",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hiace_H200_509.JPG"
+    },
+    "kdhHigh_side": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Toyota_Hiace_H200_510.JPG",
+      "title": "Toyota Hiace H200 510.JPG",
+      "artist": "天然ガス",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hiace_H200_510.JPG"
+    },
+    "kdhHigh_front2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Toyota_Hiace_KDH222_FL2_2.5_Super_Grandia_LXV_White_Pearl.jpg/1280px-Toyota_Hiace_KDH222_FL2_2.5_Super_Grandia_LXV_White_Pearl.jpg",
+      "title": "Toyota Hiace KDH222 FL2 2.5 Super Grandia LXV White Pearl.jpg",
+      "artist": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hiace_KDH222_FL2_2.5_Super_Grandia_LXV_White_Pearl.jpg"
+    },
+    "miniBus_front2": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Toyota_Coaster_GX_XZB50.jpg/1280px-Toyota_Coaster_GX_XZB50.jpg",
+      "title": "Toyota Coaster GX XZB50.jpg",
+      "artist": "Ypy31",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyota_Coaster_GX_XZB50.jpg"
+    },
+    "own_mxhffjlt0": {
+      "src": "images/site/360-f-282917078-wq0zv6tf-mxhffjlt0.jpg",
+      "title": "",
+      "caption": "Nine Arch"
+    },
+    "own_mxhffxc12": {
+      "src": "images/site/e070fe34eb457984-mxhffxc10.jpg",
+      "title": "",
+      "caption": "Wilpattu"
+    },
+    "own_mxhfg29z3": {
+      "src": "images/site/images-mxhfg29z0.jpg",
+      "title": "",
+      "caption": "Kandy"
+    },
+    "own_mxhfg7wg4": {
+      "src": "images/site/haputale-02-mxhfg7wg0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxhfghow5": {
+      "src": "images/site/galle-fort-1050x700-1-mxhfghow0.jpg",
+      "title": "",
+      "caption": "Galle Fort"
+    },
+    "own_mxhfgnm66": {
+      "src": "images/site/360-f-222865469-wymtyh01-mxhfgnm60.jpg",
+      "title": "",
+      "caption": "Yala "
+    },
+    "own_mxhfgrel7": {
+      "src": "images/site/traditional-fishermen-in-mxhfgrel0.jpg",
+      "title": "",
+      "caption": "Weligama"
+    },
+    "own_mxhfgwko8": {
+      "src": "images/site/istockphoto-1250072530-6-mxhfgwko0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxhkwn781": {
+      "src": "images/site/bettervid-beauty-1266285-mxhkwn780.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxhkwn8t2": {
+      "src": "images/site/nifrazdon-nine-arches-br-mxhkwn8t1.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxhl7dev3": {
+      "src": "images/site/asundermeier-sri-lanka-1-mxhl7dev0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxhl7dgo4": {
+      "src": "images/site/sachinthakas-sri-lanka-2-mxhl7dgo1.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxhmf8ja0": {
+      "src": "images/site/gblservice-siri-lanka-41-mxhmf8ja0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxhmf8o11": {
+      "src": "images/site/amanjahemal-srilanka-279-mxhmf8o11.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxhmsfzc2": {
+      "src": "images/site/bettervid-beauty-1266285-mxhmsfzc0.jpg",
+      "title": "",
+      "caption": "Sigiriya"
+    },
+    "about-intro-photo-2": {
+      "src": "images/site/traditional-fishermen-in-mxhfwr5x0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "home-intro-photo-2": {
+      "src": "images/site/istockphoto-930309134-61-mxhng3y70.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "vehicles-help-photo-1": {
+      "src": "images/site/istockphoto-2224629361-6-mxhfwvbm0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "vehicles-help-photo-2": {
+      "src": "images/site/3c593418b60b51595237ab05-mxhfx2u00.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "mmamontov-beach-4971795-1920": {
+      "src": "images/site/mmamontov-beach-4971795--mxhnrur60.jpg",
+      "title": "mmamontov-beach-4971795_1920",
+      "caption": "",
+      "library": true
+    },
+    "thestorychef-blue-4918068-1920": {
+      "src": "images/site/thestorychef-blue-491806-mxhnruv91.jpg",
+      "title": "thestorychef-blue-4918068_1920",
+      "caption": "",
+      "library": true
+    },
+    "lang-u-tea-plantation-3293812-1920": {
+      "src": "images/site/lang-u-tea-plantation-32-mxhnrv132.jpg",
+      "title": "lang_u-tea-plantation-3293812_1920",
+      "caption": "",
+      "library": true
+    },
+    "sampathg-travel-living-3651947-1920": {
+      "src": "images/site/sampathg-travel-living-3-mxhnrv373.jpg",
+      "title": "sampathg-travel-living-3651947_1920",
+      "caption": "",
+      "library": true
+    },
+    "gblservice-siri-lanka-4122201-1920": {
+      "src": "images/site/gblservice-siri-lanka-41-mxhnrv4i4.jpg",
+      "title": "gblservice-siri-lanka-4122201_1920",
+      "caption": "",
+      "library": true
+    },
+    "pen-ash-sunset-4036089-1920": {
+      "src": "images/site/pen-ash-sunset-4036089-1-mxhnrv635.jpg",
+      "title": "pen_ash-sunset-4036089_1920",
+      "caption": "",
+      "library": true
+    },
+    "pasja1000-sri-lanka-3226884-1920": {
+      "src": "images/site/pasja1000-sri-lanka-3226-mxhnrv8j6.jpg",
+      "title": "pasja1000-sri-lanka-3226884_1920",
+      "caption": "",
+      "library": true
+    },
+    "asundermeier-sri-lanka-1075467-1920": {
+      "src": "images/site/asundermeier-sri-lanka-1-mxhnrv9v7.jpg",
+      "title": "asundermeier-sri-lanka-1075467_1920",
+      "caption": "",
+      "library": true
+    },
+    "detlefkindermann-port-2211791-1920-1": {
+      "src": "images/site/detlefkindermann-port-22-mxhnrvbw8.jpg",
+      "title": "detlefkindermann-port-2211791_1920 (1)",
+      "caption": "",
+      "library": true
+    },
+    "detlefkindermann-port-2211791-1920": {
+      "src": "images/site/detlefkindermann-port-22-mxhnrvg49.jpg",
+      "title": "detlefkindermann-port-2211791_1920",
+      "caption": "",
+      "library": true
+    },
+    "pen-ash-elephant-4037451-1920": {
+      "src": "images/site/pen-ash-elephant-4037451-mxhnrvka10.jpg",
+      "title": "pen_ash-elephant-4037451_1920",
+      "caption": "",
+      "library": true
+    },
+    "nifrazdon-nine-arches-bridge-5871855-192": {
+      "src": "images/site/nifrazdon-nine-arches-br-mxhnrvoi11.jpg",
+      "title": "nifrazdon-nine-arches-bridge-5871855_1920",
+      "caption": "",
+      "library": true
+    },
+    "images-3": {
+      "src": "images/site/images-3-mxhqnd5l0.jpg",
+      "title": "images (3)",
+      "caption": "",
+      "library": true
+    }
+  },
+  "gallery": [
+    "own_mxhffjlt0",
+    "own_mxhmsfzc2",
+    "mirissaSecret",
+    "own_mxhffxc12",
+    "own_mxhfg29z3",
+    "own_mxhfg7wg4",
+    "own_mxhfghow5",
+    "own_mxhfgnm66",
+    "own_mxhfgrel7",
+    "own_mxhfgwko8"
+  ],
+  "hero": [
+    {
+      "img": "own_mxhkwn781",
+      "place": "Sigiriya"
+    },
+    {
+      "img": "own_mxhkwn8t2",
+      "place": "Nine Arch"
+    },
+    {
+      "img": "own_mxhl7dev3",
+      "place": "Weligama"
+    },
+    {
+      "img": "own_mxhl7dgo4",
+      "place": "Kandy"
+    },
+    {
+      "img": "own_mxhmf8ja0",
+      "place": "Hikkaduwa"
+    },
+    {
+      "img": "own_mxhmf8o11",
+      "place": "Nuwara Eliya"
+    }
+  ]
+}

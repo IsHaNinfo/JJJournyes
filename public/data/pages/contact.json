@@ -1,0 +1,30 @@
+{
+  "_help": "Contact page text. Phone, WhatsApp and location are in data/site.json. Text can use *italic* and **bold**. image/img = a photo key from photos.json.",
+  "seo": {
+    "title": "Contact & Book | JJ Journeys Sri Lanka",
+    "description": "Contact JJ Journeys on WhatsApp +94 719501146 to book tours, vehicles and airport transfers in Sri Lanka."
+  },
+  "hero": {
+    "image": "mirissa",
+    "eyebrow": "Contact Us",
+    "title": "Let's Plan Your Journey",
+    "text": "Booking enquiries, questions or custom tour ideas. We reply on WhatsApp.",
+    "crumb": "Contact Us"
+  },
+  "contact": {
+    "eyebrow": "Get in Touch",
+    "title": "Talk to JJ Journeys",
+    "text": "WhatsApp is the fastest way to reach us. Use the booking form to send your trip details, or the enquiry form for any other question.",
+    "formTitle": "Booking Enquiry",
+    "formText": "Your details open in WhatsApp, ready to send."
+  },
+  "enquiry": {
+    "formTitle": "General Enquiry",
+    "formText": "Have a question? Send us a message."
+  },
+  "location": {
+    "eyebrow": "Service Location",
+    "title": "Serving All of Sri Lanka",
+    "text": "We provide pickups from Bandaranaike International Airport, hotels and cities across the island."
+  }
+}

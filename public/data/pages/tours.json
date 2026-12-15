@@ -1,0 +1,25 @@
+{
+  "_help": "Tour Packages page text. The packages themselves are in data/tours.json. Text can use *italic* and **bold**. image/img = a photo key from photos.json.",
+  "seo": {
+    "title": "Sri Lanka Tour Packages | Round, Family, Honeymoon & Safari Tours | JJ Journeys",
+    "description": "Sri Lanka round tours, family holidays, honeymoon tours, hill country, beach and wildlife safari packages, airport transfers and custom private tours."
+  },
+  "hero": {
+    "image": "galle",
+    "eyebrow": "Tour Packages",
+    "title": "Sri Lanka Tour Packages",
+    "text": "Suggested itineraries for every traveller. Every package can be customised to you.",
+    "crumb": "Tour Packages"
+  },
+  "list": {
+    "eyebrow": "Find Your Journey",
+    "title": "Choose a Tour, Make It Yours",
+    "text": "Tap **View Details** for the suggested itinerary, or **Book** to send your enquiry on WhatsApp. We don't list prices online: tap **Ask for price on WhatsApp** and we'll send you the rates for your dates, group size and vehicle."
+  },
+  "cta": {
+    "image": "nineArch",
+    "eyebrow": "Something different in mind?",
+    "title": "Let's Create Your Own Private Tour",
+    "text": "Share your ideas and we'll design a custom route, just for you."
+  }
+}

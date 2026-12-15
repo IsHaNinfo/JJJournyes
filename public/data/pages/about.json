@@ -1,0 +1,102 @@
+{
+  "_help": "About Us page. Text can use *italic* and **bold**. image/img = a photo key from photos.json.",
+  "seo": {
+    "title": "About Us | JJ Journeys Sri Lanka",
+    "description": "JJ Journeys is a Sri Lankan travel and transportation service offering comfortable vehicles, reliable drivers and customised tours across Sri Lanka."
+  },
+  "hero": {
+    "image": "haputaleFog",
+    "eyebrow": "About Us",
+    "title": "Comfortable, Safe & Reliable Journeys",
+    "text": "Get to know JJ Journeys, your Sri Lankan travel and transportation partner.",
+    "crumb": "About Us"
+  },
+  "intro": {
+    "eyebrow": "Who We Are",
+    "title": "A Sri Lankan Travel Service Built on Care",
+    "paragraphs": [
+      "JJ Journeys is a Sri Lankan travel and transportation service dedicated to providing comfortable, safe and reliable journeys for international tourists and local travellers alike.",
+      "We offer private vehicles with drivers, airport transfers and tailor-made tours across the island. Whether you're a couple, a family or a large group, we'll match you with the right vehicle and help you plan a route that fits your time and interests.",
+      "Our goal is simple: to make travelling in Sri Lanka easy, enjoyable and memorable, from the moment you send your first message to the moment you head home."
+    ],
+    "images": [
+      {
+        "img": "nuwaraEliya",
+        "alt": "Tea plantations near Nuwara Eliya"
+      },
+      {
+        "img": "about-intro-photo-2",
+        "alt": "Fisherman casting a net on the Sri Lankan coast"
+      }
+    ],
+    "badge": {
+      "icon": "heart",
+      "title": "Made in Sri Lanka",
+      "text": "Local knowledge, warm hospitality"
+    }
+  },
+  "promise": {
+    "eyebrow": "What We Stand For",
+    "title": "The JJ Journeys Promise",
+    "text": "Six things we bring to every journey, big or small.",
+    "items": [
+      {
+        "icon": "smile",
+        "title": "Friendly Customer Service",
+        "text": "Warm, welcoming and always happy to help, before, during and after your trip."
+      },
+      {
+        "icon": "car",
+        "title": "Comfortable Transportation",
+        "text": "Clean, air-conditioned vehicles sized to fit your group and luggage."
+      },
+      {
+        "icon": "shield",
+        "title": "Reliable Drivers",
+        "text": "Punctual, courteous drivers who know the island's roads and put safety first."
+      },
+      {
+        "icon": "wallet",
+        "title": "Affordable Travel Solutions",
+        "text": "Fair, clear quotes for every budget, with options from compact cars to mini buses."
+      },
+      {
+        "icon": "sliders",
+        "title": "Customised Tour Planning",
+        "text": "Routes planned around your interests, pace, dates and the places you dream of seeing."
+      },
+      {
+        "icon": "heart",
+        "title": "Memorable Experiences",
+        "text": "Scenic stops, local tips and hidden gems that turn a trip into a story."
+      }
+    ]
+  },
+  "travellers": {
+    "eyebrow": "Who We Travel With",
+    "title": "Journeys for Every Kind of Traveller",
+    "items": [
+      {
+        "icon": "globe",
+        "title": "International Tourists",
+        "text": "Airport pickups, round tours and a friendly local team to guide you around the island."
+      },
+      {
+        "icon": "users",
+        "title": "Families & Groups",
+        "text": "Spacious vans and mini buses, flexible stops and kid-friendly itineraries."
+      },
+      {
+        "icon": "heart",
+        "title": "Couples & Local Travellers",
+        "text": "Honeymoon trips, weekend getaways, pilgrimages and day trips with comfortable cars."
+      }
+    ]
+  },
+  "cta": {
+    "image": "nineArch",
+    "eyebrow": "Start your journey",
+    "title": "Ready to Explore Sri Lanka with Us?",
+    "text": "Message us on WhatsApp and let's start planning your trip today."
+  }
+}

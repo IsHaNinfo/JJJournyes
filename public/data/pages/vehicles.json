@@ -1,0 +1,50 @@
+{
+  "_help": "Vehicles page text. The vehicles themselves are in data/vehicles.json (edit them on the admin page). Text can use *italic* and **bold**. image/img = a photo key from photos.json.",
+  "seo": {
+    "title": "Vehicles | Car, Van & Mini Bus Hire with Driver | JJ Journeys",
+    "description": "Hire a Toyota Prius, Honda Fit Shuttle, Toyota Vitz, Suzuki Wagon R, Suzuki Celerio, Toyota KDH high roof or flat roof van, or Toyota mini Coaster bus with driver in Sri Lanka. Book your vehicle on WhatsApp."
+  },
+  "hero": {
+    "image": "hillScenery",
+    "eyebrow": "Our Fleet",
+    "title": "Vehicle Gallery",
+    "text": "Comfortable, well-kept vehicles for couples, families and groups of every size.",
+    "crumb": "Vehicles"
+  },
+  "list": {
+    "eyebrow": "Choose Your Ride",
+    "title": "Vehicles for Every Group Size",
+    "text": "Private vehicles with a driver for couples, families and groups. Open **View Details** for the full photo gallery and specifications, or book on WhatsApp in one tap.",
+    "note": "Swipe or use the arrows to see each vehicle from the front, rear, side and inside. Tap a photo to view it full size."
+  },
+  "help": {
+    "eyebrow": "Not Sure Which to Choose?",
+    "title": "We'll Match You with the Right Vehicle",
+    "paragraphs": [
+      "Tell us how many people are travelling, how much luggage you have and where you're going. We'll recommend the most comfortable and cost-effective option for your journey."
+    ],
+    "checklist": [
+      "Airport transfers",
+      "Day trips & excursions",
+      "Multi-day round tours",
+      "Weddings, events & groups"
+    ],
+    "button": "Ask Us on WhatsApp",
+    "images": [
+      {
+        "img": "vehicles-help-photo-1",
+        "alt": "Elephant and deer at a lake in a Sri Lankan national park"
+      },
+      {
+        "img": "vehicles-help-photo-2",
+        "alt": "Elephants bathing in a river at sunset"
+      }
+    ]
+  },
+  "cta": {
+    "image": "sigiriyaAerial",
+    "eyebrow": "Book your ride",
+    "title": "Your Driver, Your Schedule",
+    "text": "Private transport across Sri Lanka, with stops wherever you like."
+  }
+}

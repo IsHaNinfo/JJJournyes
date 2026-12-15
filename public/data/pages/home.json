@@ -1,0 +1,101 @@
+{
+  "_help": "Home page. Text can use *italic* and **bold**. image/img = a photo key from photos.json.",
+  "seo": {
+    "title": "JJ Journeys | Sri Lanka Tours, Private Transport & Airport Transfers",
+    "description": "Discover Sri Lanka with JJ Journeys. Private vehicles with drivers, airport transfers, round tours, honeymoon, family, wildlife and beach tours. Book easily on WhatsApp."
+  },
+  "hero": {
+    "eyebrow": "Discover Sri Lanka. Travel with Confidence.",
+    "title": "Discover the Beauty of Sri Lanka with *JJ Journeys*",
+    "text": "Explore breathtaking destinations, experience unforgettable adventures and enjoy comfortable journeys with our trusted transportation services."
+  },
+  "intro": {
+    "eyebrow": "Welcome to JJ Journeys",
+    "title": "Your Trusted Travel Partner in Sri Lanka",
+    "paragraphs": [
+      "JJ Journeys is a Sri Lankan travel and transportation service dedicated to comfortable, safe and reliable journeys. Whether you need an airport pickup, a day trip or a complete round tour of the island, we take care of the road so you can enjoy every moment.",
+      "From the ancient rock fortress of Sigiriya to misty tea country and golden southern beaches, we'll help you plan a trip that suits your interests, group and budget."
+    ],
+    "checklist": [
+      "Private vehicles with drivers",
+      "Customised tour planning",
+      "Airport pickup & drop-off",
+      "Easy booking on WhatsApp"
+    ],
+    "images": [
+      {
+        "img": "hillTrain",
+        "alt": "Train travelling through Sri Lanka's hill country"
+      },
+      {
+        "img": "home-intro-photo-2",
+        "alt": "Traveller looking over green hills in Sri Lanka"
+      }
+    ],
+    "badge": {
+      "icon": "compass",
+      "title": "Island-wide travel",
+      "text": "Tours & transfers across Sri Lanka"
+    }
+  },
+  "destinations": {
+    "eyebrow": "Featured Destinations",
+    "title": "Where Will Sri Lanka Take You?",
+    "text": "Ancient cities, tea-covered mountains, wild national parks and palm-lined beaches, all within a few hours of each other.",
+    "show": [
+      "sigiriya",
+      "ella",
+      "mirissa",
+      "yala",
+      "kandy",
+      "nuwara-eliya",
+      "unawatuna",
+      "polonnaruwa",
+      "arugam-bay"
+    ]
+  },
+  "tripMap": {
+    "eyebrow": "Plan Your Route",
+    "title": "Choose a Vehicle, Pick Your Places",
+    "text": "Tap destinations on the map to build your own Sri Lanka road trip and watch your vehicle drive the route. Send it to us on WhatsApp and we'll arrange the rest."
+  },
+  "tours": {
+    "eyebrow": "Popular Tour Packages",
+    "title": "Journeys Designed Around You",
+    "text": "Start with one of our suggested packages. Every itinerary can be adjusted to your dates, interests and budget.",
+    "count": 4
+  },
+  "vehicles": {
+    "eyebrow": "Featured Vehicles",
+    "title": "The Right Vehicle for Every Journey",
+    "text": "From compact cars for couples to spacious vans and mini buses for families and groups.",
+    "count": 3
+  },
+  "why": {
+    "eyebrow": "Why Choose JJ Journeys?",
+    "title": "Travel Sri Lanka with Confidence",
+    "text": "We focus on the things that make a journey truly comfortable and stress-free."
+  },
+  "reviews": {
+    "eyebrow": "Customer Testimonials",
+    "title": "What Our Travellers Say"
+  },
+  "gallery": {
+    "eyebrow": "Photo Gallery",
+    "title": "Moments from the Island",
+    "text": "Tap any photo to view it larger."
+  },
+  "cta": {
+    "image": "galle",
+    "eyebrow": "Ready when you are",
+    "title": "Let's Plan Your Sri Lankan Adventure",
+    "text": "Tell us your dates and group size, and we'll suggest the perfect route and vehicle for your trip."
+  },
+  "contact": {
+    "eyebrow": "Contact & Booking",
+    "title": "We're Here to Help You Travel",
+    "text": "The quickest way to reach us is WhatsApp. Send your booking details using the form, or message us directly with any question.",
+    "formTitle": "Book Your Journey",
+    "formText": "Fill in your trip details and send them to us on WhatsApp."
+  }
+}

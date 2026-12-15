@@ -1,0 +1,367 @@
+{
+  "_note": "Vehicle list. Edit with the admin page (/admin). Blank specifications show as \"Ask us\". Last published: 2026-12-14 04:41",
+  "vehicles": [
+    {
+      "id": "prius",
+      "name": "Toyota Prius",
+      "model": "2015",
+      "category": "Car",
+      "available": true,
+      "passengers": "3",
+      "luggage": "3",
+      "ac": "Yes",
+      "transmission": "Automatic",
+      "fuel": "Petrol",
+      "seating": "",
+      "description": "Enjoy a smooth, comfortable, and fuel-efficient journey with our Toyota Prius. Perfect for airport transfers, family trips, couples, and sightseeing tours across Sri Lanka.",
+      "purposes": [
+        "Couples",
+        "Small families",
+        "Airport transfers",
+        "Round tours"
+      ],
+      "features": [],
+      "destinations": [],
+      "photos": [
+        {
+          "src": "prius",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "prius_side",
+          "type": "exterior",
+          "view": "side",
+          "caption": "Side view"
+        },
+        {
+          "src": "prius_rear",
+          "type": "exterior",
+          "view": "rear",
+          "caption": "Rear view"
+        },
+        {
+          "src": "images/vehicles/prius-mxhqy1w30.jpg",
+          "type": "interior",
+          "view": "interior",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "fit-shuttle",
+      "name": "Honda Fit Shuttle",
+      "model": "",
+      "category": "Station Wagon",
+      "available": true,
+      "passengers": "",
+      "luggage": "",
+      "ac": "",
+      "transmission": "",
+      "fuel": "",
+      "seating": "",
+      "description": "A practical station wagon with extra room for luggage, good for airport runs and family trips.",
+      "purposes": [
+        "Airport transfers",
+        "Small families",
+        "Day trips"
+      ],
+      "features": [],
+      "destinations": [
+        "Airport transfers",
+        "Kandy day trips",
+        "Galle and the south coast"
+      ],
+      "photos": [
+        {
+          "src": "fitShuttle",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "fitShuttle_rear",
+          "type": "exterior",
+          "view": "rear",
+          "caption": "Rear view"
+        },
+        {
+          "src": "fitShuttle_front2",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "fitShuttle_rear2",
+          "type": "exterior",
+          "view": "rear",
+          "caption": "Rear view"
+        }
+      ]
+    },
+    {
+      "id": "vitz",
+      "name": "Toyota Vitz",
+      "model": "",
+      "category": "Hatchback",
+      "available": true,
+      "passengers": "",
+      "luggage": "",
+      "ac": "",
+      "transmission": "",
+      "fuel": "",
+      "seating": "",
+      "description": "A smooth and reliable Toyota hatchback, great for couples and small families exploring the island.",
+      "purposes": [
+        "Couples",
+        "Small families",
+        "Round tours"
+      ],
+      "features": [],
+      "destinations": [
+        "Cultural Triangle",
+        "Hill country",
+        "South coast beaches"
+      ],
+      "photos": [
+        {
+          "src": "vitz",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "images/vehicles/vitz-mxhr64i60.jpg",
+          "type": "exterior",
+          "view": "rear",
+          "caption": ""
+        },
+        {
+          "src": "images/vehicles/vitz-mxhr2afu0.jpg",
+          "type": "interior",
+          "view": "rear",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "wagon-r",
+      "name": "Suzuki Wagon R",
+      "model": "",
+      "category": "Compact Car",
+      "available": true,
+      "passengers": "",
+      "luggage": "",
+      "ac": "",
+      "transmission": "",
+      "fuel": "",
+      "seating": "",
+      "description": "A compact and economical car, ideal for short city transfers and easy trips around town.",
+      "purposes": [
+        "City transfers",
+        "Solo travellers",
+        "Couples",
+        "Short trips"
+      ],
+      "features": [],
+      "destinations": [
+        "Colombo city",
+        "Negombo",
+        "Airport transfers"
+      ],
+      "photos": [
+        {
+          "src": "wagonR_front2",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "wagonR_rear",
+          "type": "exterior",
+          "view": "rear",
+          "caption": "Rear view"
+        },
+        {
+          "src": "images/vehicles/wagon-r-mxhr9lin0.jpg",
+          "type": "interior",
+          "view": "rear",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "celerio",
+      "name": "Suzuki Celerio",
+      "model": "",
+      "category": "Compact Car",
+      "available": true,
+      "passengers": "",
+      "luggage": "",
+      "ac": "",
+      "transmission": "",
+      "fuel": "",
+      "seating": "",
+      "description": "A comfortable, fuel-efficient hatchback for budget-friendly day trips and airport runs.",
+      "purposes": [
+        "Day trips",
+        "Airport transfers",
+        "Couples"
+      ],
+      "features": [],
+      "destinations": [
+        "Airport transfers",
+        "Galle and the south coast",
+        "Kandy day trips"
+      ],
+      "photos": [
+        {
+          "src": "celerio",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "celerio_rear",
+          "type": "exterior",
+          "view": "rear",
+          "caption": "Rear view"
+        },
+        {
+          "src": "celerio_front2",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        }
+      ]
+    },
+    {
+      "id": "kdh-high-roof",
+      "name": "Toyota KDH High Roof",
+      "model": "",
+      "category": "Van",
+      "available": true,
+      "passengers": "",
+      "luggage": "",
+      "ac": "",
+      "transmission": "",
+      "fuel": "",
+      "seating": "",
+      "description": "A tall, spacious van with extra headroom, a comfortable choice for families and groups on round tours.",
+      "purposes": [
+        "Families",
+        "Groups",
+        "Round tours",
+        "Airport transfers"
+      ],
+      "features": [],
+      "destinations": [
+        "Sri Lanka round tours",
+        "Hill country",
+        "Wildlife safaris",
+        "Airport transfers"
+      ],
+      "photos": [
+        {
+          "src": "kdhHigh_front2",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "kdhHigh",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        }
+      ]
+    },
+    {
+      "id": "kdh-flat-roof",
+      "name": "Toyota KDH Flat Roof",
+      "model": "",
+      "category": "Van",
+      "available": true,
+      "passengers": "",
+      "luggage": "",
+      "ac": "",
+      "transmission": "",
+      "fuel": "",
+      "seating": "",
+      "description": "A roomy van for families and small groups, with space for passengers and their luggage.",
+      "purposes": [
+        "Families",
+        "Groups",
+        "Airport transfers",
+        "Day trips"
+      ],
+      "features": [],
+      "destinations": [
+        "Airport transfers",
+        "Kandy and the hill country",
+        "South coast beaches"
+      ],
+      "photos": [
+        {
+          "src": "kdh",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "kdh_rear",
+          "type": "exterior",
+          "view": "rear",
+          "caption": "Rear view"
+        }
+      ]
+    },
+    {
+      "id": "mini-coaster",
+      "name": "Toyota Mini Coaster Bus",
+      "model": "",
+      "category": "Mini Bus",
+      "available": true,
+      "passengers": "",
+      "luggage": "",
+      "ac": "",
+      "transmission": "",
+      "fuel": "",
+      "seating": "",
+      "description": "The best choice for large groups, school trips, pilgrimages, weddings and company tours.",
+      "purposes": [
+        "Large groups",
+        "Events",
+        "Pilgrimages",
+        "Corporate trips"
+      ],
+      "features": [],
+      "destinations": [
+        "Pilgrimage tours",
+        "Group round tours",
+        "Weddings and events"
+      ],
+      "photos": [
+        {
+          "src": "miniBus",
+          "type": "exterior",
+          "view": "front",
+          "caption": "Front view"
+        },
+        {
+          "src": "miniBus_interior",
+          "type": "interior",
+          "view": "interior",
+          "caption": "Interior"
+        },
+        {
+          "src": "miniBus_seats",
+          "type": "interior",
+          "view": "interior",
+          "caption": "Passenger seats"
+        }
+      ]
+    }
+  ]
+}

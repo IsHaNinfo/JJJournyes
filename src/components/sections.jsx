@@ -1,0 +1,329 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { Rich, useData, usePageText } from "../lib/data.jsx";
+import { FbIcon, Icon, WaIcon } from "../lib/icons.jsx";
+import { useUi } from "./Modals.jsx";
+import { Chips, Img, PriceLink } from "./ui.jsx";
+
+/* ---------- Home hero: slideshow, intro text, next-slide cards ---------- */
+const SLIDE_MS = 6500;
+export function Hero({ d }) {
+  const { hero, destinations, srcOf, photo } = useData();
+  const { book } = useUi();
+  const list = (hero || []).filter(h => h && h.img);
+  const [cur, setCur] = useState(0);
+  const [ready, setReady] = useState({});   // index -> loaded url
+  const big = typeof innerWidth !== "undefined" ? (innerWidth > 1300 ? 1920 : innerWidth > 700 ? 1280 : 960) : 1280;
+  // Place name: typed in the admin, else the matching destination, else the photo caption
+  const named = list.map(h => h.place || (destinations.find(x => x.img === h.img) || {}).name || photo(h.img).caption || "");
+  const names = named.map((x, i) => x || `Slide ${i + 1}`);
+  const load = i => new Promise(res => {
+    if (!list[i] || ready[i]) return res();
+    const url = srcOf(list[i].img, big), im = new Image();
+    im.onload = () => { setReady(r => ({ ...r, [i]: url })); res(); };
+    im.onerror = () => { setReady(r => ({ ...r, [i]: srcOf(list[i].img) })); res(); };
+    im.src = url;
+  });
+  const keyList = list.map(h => h.img).join("|");
+  useEffect(() => { setReady({}); setCur(0); }, [keyList]);
+  useEffect(() => {
+    if (!list.length) return;
+    let alive = true;
+    load(cur).then(() => alive && load((cur + 1) % list.length));
+    const t = setTimeout(() => alive && setCur(c => (c + 1) % list.length), SLIDE_MS);
+    return () => { alive = false; clearTimeout(t); };
+  }, [cur, keyList]);
+  const n = list.length, pad = x => String(x).padStart(2, "0");
+  const next = Array.from({ length: Math.min(3, n - 1) }, (_, k) => (cur + k + 1) % n);
+
+  return (
+    <section className="hero">
+      <div className="hero-slides" aria-hidden="true">
+        {list.map((h, i) => <div key={h.img + i} className={`hero-slide${i === cur && ready[i] ? " active" : ""}`} style={ready[i] ? { backgroundImage: `url("${ready[i]}")` } : undefined} />)}
+      </div>
+
+      <div className="container hero-grid">
+        <div className="hero-inner">
+          <span className="hero-badge"><span className="dot" aria-hidden="true" />{d.eyebrow}</span>
+          <h1><Rich text={d.title} /></h1>
+          <p className="hero-lead"><Rich text={d.text} /></p>
+          <div className="hero-actions">
+            <Link className="btn btn-gold" to="/tours">Explore Our Tours <Icon n="arrow" /></Link>
+            <button className="btn btn-glass" onClick={() => book()}><WaIcon />Book Your Journey</button>
+          </div>
+        </div>
+
+        {n > 0 && (
+          <aside className="hero-side" aria-label="Slideshow">
+            <div className="hero-now">
+              <span className="hero-count"><b>{pad(cur + 1)}</b> / {pad(n)}</span>
+              <small>Now showing</small>
+              <strong><Icon n="pin" />{named[cur] || "Sri Lanka"}</strong>
+              <div className="hero-dots" role="group" aria-label="Choose slide">
+                {list.map((h, i) => <button key={i} className={i === cur ? "active" : ""} aria-label={`Show slide ${i + 1}: ${names[i]}`} onClick={() => setCur(i)}>
+                  {i === cur && <span key={cur} style={{ animationDuration: SLIDE_MS + "ms" }} />}</button>)}
+              </div>
+            </div>
+            {next.map((i, k) => (
+              <button key={list[i].img + i} className="hero-card" style={{ "--d": k * 90 + "ms" }} onClick={() => setCur(i)} aria-label={`Show ${names[i]}`}>
+                <img src={srcOf(list[i].img, 500)} alt="" loading="lazy" />
+                <span><small>{k ? "Coming up" : "Next"}</small><b>{names[i]}</b></span>
+                <Icon n="arrow" />
+              </button>))}
+          </aside>)}
+      </div>
+
+    </section>
+  );
+}
+
+/* Top banner on inner pages */
+export function PageHero({ d }) {
+  const { image: bg, eyebrow, title, text, crumb } = d;
+  const { srcOf } = useData();
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    const u = srcOf(bg, innerWidth > 1300 ? 1920 : 1280), im = new Image();
+    im.onload = () => setUrl(u); im.onerror = () => setUrl(srcOf(bg));
+    im.src = u;
+  }, [bg, srcOf]);
+  return (
+    <section className="page-hero" style={url ? { backgroundImage: `url("${url}")` } : undefined}>
+      <div className="container">
+        <span className="eyebrow">{eyebrow}</span>
+        <h1><Rich text={title} /></h1>
+        <p><Rich text={text} /></p>
+        <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span></nav>
+      </div>
+    </section>
+  );
+}
+
+/* Booking banner with a photo background */
+export function CtaBand({ d, children }) {
+  const { image: bg, eyebrow, title, text } = d;
+  const { srcOf } = useData();
+  return (
+    <section className="cta-band" style={{ backgroundImage: `url("${srcOf(bg, 1280)}")` }}>
+      <div className="container reveal">
+        <span className="eyebrow" style={{ color: "#f1d9a3" }}>{eyebrow}</span>
+        <h2><Rich text={title} /></h2>
+        <p><Rich text={text} /></p>
+        <div className="btn-row">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export function BookButton({ service = "", dest = "", className = "btn btn-wa", children }) {
+  const { book } = useUi();
+  return <button className={className} onClick={() => book(service, dest)}><WaIcon />{children}</button>;
+}
+
+/* ---------- Tour packages ---------- */
+function TourCard({ p }) {
+  const { openPackage, book } = useUi();
+  return (
+    <article className="tour-card reveal" id={p.id}>
+      <div style={{ position: "relative" }}><Img k={p.img} alt={p.title} sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" /><span className="badge">{p.category}</span></div>
+      <div className="body">
+        <h3>{p.title}</h3>
+        <p>{p.description}</p>
+        <div className="meta">
+          <div><Icon n="clock" /><span><b>Duration:</b> {p.duration}</span></div>
+          <div><Icon n="pin" /><span><b>Covers:</b> {p.destinations.join(", ")}</span></div>
+        </div>
+        <PriceLink name={p.title} />
+        <div className="actions">
+          <button className="btn btn-line" onClick={() => openPackage(p.id)}>View Details</button>
+          <button className="btn btn-wa" onClick={() => book(p.title)}><WaIcon />Book</button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function Packages({ limit, filter = false, cols }) {
+  const { packages } = useData();
+  const [cat, setCat] = useState("All");
+  const list = packages.slice(0, limit || packages.length);
+  const cats = ["All", ...new Set(packages.map(p => p.category))];
+  return (<>
+    {filter && <Chips items={cats} value={cat} onChange={setCat} label="Filter tour packages" />}
+    <div className={`tour-grid${cols === 3 ? " cols-3" : ""}`}>
+      {list.filter(p => cat === "All" || p.category === cat).map(p => <TourCard key={p.id} p={p} />)}
+    </div>
+  </>);
+}
+
+/* ---------- Destinations ---------- */
+function DestCard({ d }) {
+  const { openDestination } = useUi();
+  return (
+    <Link className="dest-card reveal" to={`/destinations#${d.id}`} aria-label={`Explore ${d.name}`} onClick={e => { e.preventDefault(); openDestination(d.id); }}>
+      <Img k={d.img} alt={d.name} sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" />
+      <div className="body"><span className="cat">{d.category}</span><h3>{d.name}</h3><p>{d.description}</p><span className="go">Explore <Icon n="arrow" /></span></div>
+    </Link>
+  );
+}
+
+export function DestinationsFeatured({ ids, limit = 8 }) {
+  const { destinations } = useData();
+  const list = ids ? ids.map(id => destinations.find(d => d.id === id)).filter(Boolean) : destinations.slice(0, limit);
+  return <div className="dest-grid feature-first">{list.map(d => <DestCard key={d.id} d={d} />)}</div>;
+}
+
+
+export function DestinationsFull() {
+  const { destinations, destinationGroups: G } = useData();
+  const { openDestination, openLightbox, book } = useUi();
+  const [cat, setCat] = useState("All");
+  const cats = [...new Set([...Object.keys(G), ...destinations.map(d => d.category)])];
+  const groupName = c => (G[c] && G[c].title) || c;
+  const all = destinations.map(d => ({ key: d.img, caption: d.name }));
+  return (<>
+    <Chips items={["All", ...cats]} value={cat} onChange={setCat} label="Filter destinations" format={groupName} />
+    {cats.filter(c => cat === "All" || c === cat).map(c => (
+      <section className="dest-group" key={c} aria-label={c}>
+        <div className="dest-group-head reveal"><span className="ic"><Icon n={(G[c] && G[c].icon) || "pin"} /></span><div><h2>{groupName(c)}</h2>{G[c] && G[c].text && <p>{G[c].text}</p>}</div></div>
+        <div className="dest-list">{destinations.filter(d => d.category === c).map(d => (
+          <article className="dest-item reveal" id={d.id} key={d.id}>
+            <Img k={d.img} alt={d.name} role="button" tabIndex={0} aria-label={`View larger photo of ${d.name}`}
+              onClick={() => openLightbox(all, destinations.indexOf(d))}
+              onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(all, destinations.indexOf(d)); } }} />
+            <div className="body">
+              <span className="pill">{d.category}</span>
+              <h3>{d.name}</h3>
+              <p>{d.description}</p>
+              <div className="label">Main attractions</div>
+              <div className="tags">{d.attractions.map(a => <span key={a}>{a}</span>)}</div>
+              <div className="exp"><Icon n="compass" /><span>{d.experience}</span></div>
+              <div className="actions">
+                <button className="btn btn-primary btn-sm" onClick={() => openDestination(d.id)}>Explore Destination</button>
+                <button className="btn btn-wa btn-sm" onClick={() => book(`Trip to ${d.name}`, d.name)}><WaIcon />Plan Trip</button>
+              </div>
+            </div>
+          </article>))}
+        </div>
+      </section>))}
+  </>);
+}
+
+/* ---------- Text blocks (from data/pages/*.json) ---------- */
+export function SectionHead({ d, left = false, dark = false }) {
+  if (!d) return null;
+  return (
+    <div className={`section-head${left ? " left" : ""} reveal`}>
+      {d.eyebrow && <span className="eyebrow">{d.eyebrow}</span>}
+      {d.title && <h2><Rich text={d.title} /></h2>}
+      {d.text && <p style={dark ? { color: "rgba(255,255,255,.75)" } : undefined}><Rich text={d.text} /></p>}
+    </div>
+  );
+}
+export function SplitText({ d, children }) {
+  return (
+    <div className="split-text reveal">
+      <span className="eyebrow">{d.eyebrow}</span>
+      <h2><Rich text={d.title} /></h2>
+      {(d.paragraphs || []).map((p, i) => <p key={i}><Rich text={p} /></p>)}
+      {d.checklist && d.checklist.length > 0 && <ul className="checks">{d.checklist.map(c => <li key={c}><Icon n="check" /><Rich text={c} /></li>)}</ul>}
+      {children}
+    </div>
+  );
+}
+export function Collage({ d }) {
+  const [a, b] = d.images || [];
+  return (
+    <div className="collage reveal">
+      {a && <Img className="c1" k={a.img} alt={a.alt || ""} sizes="(max-width:1024px) 90vw, 45vw" />}
+      {b && <Img className="c2" k={b.img} alt={b.alt || ""} sizes="(max-width:1024px) 50vw, 25vw" />}
+      {d.badge && <div className="tag"><span className="ic"><Icon n={d.badge.icon || "compass"} /></span><span><b>{d.badge.title}</b><small>{d.badge.text}</small></span></div>}
+    </div>
+  );
+}
+export function FeatureList({ items }) {
+  return <div className="features">{(items || []).map(f => <div className="feature reveal" key={f.title}><span className="ic"><Icon n={f.icon || "check"} /></span><h3>{f.title}</h3><p><Rich text={f.text} /></p></div>)}</div>;
+}
+export function Features() {
+  const { common } = usePageText("home");
+  return <FeatureList items={common.features} />;
+}
+export function Steps() {
+  const { common } = usePageText("home");
+  const d = common.steps || {};
+  return (
+    <section className="section bg-cream">
+      <div className="container">
+        <SectionHead d={d} />
+        <div className="steps">{(d.items || []).map(st => <div className="step reveal" key={st.title}><h3>{st.title}</h3><p><Rich text={st.text} /></p></div>)}</div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Reviews (only real reviews; an invitation while there are none) ---------- */
+export function Reviews() {
+  const { reviews, waLink, S } = useData();
+  if (reviews && reviews.length) return (
+    <div className="reviews">{reviews.map((r, i) => (
+      <figure className="review reveal" key={i}><span className="q">&ldquo;</span><div className="stars" aria-label={`${r.rating || 5} out of 5`}>{"★".repeat(r.rating || 5)}</div>
+        <blockquote><p>{r.text}</p></blockquote><figcaption className="who">{r.name}<small>{r.country || ""}</small></figcaption></figure>))}</div>
+  );
+  return (
+    <div className="review-invite reveal"><div className="stars" aria-hidden="true">★★★★★</div>
+      <h3>Travelled with JJ Journeys?</h3>
+      <p>We'd love to hear about your journey. Share your experience with us and help other travellers discover Sri Lanka with confidence.</p>
+      <div className="btn-row" style={{ justifyContent: "center" }}>
+        <a className="btn btn-wa" href={waLink("Hello JJ Journeys! I'd like to share a review of my trip: ")} target="_blank" rel="noopener"><WaIcon />Share on WhatsApp</a>
+        <a className="btn btn-line" href={S.facebook} target="_blank" rel="noopener"><FbIcon />Review on Facebook</a>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Home photo gallery ---------- */
+export function Gallery() {
+  const { gallery, photos, photo, destinations } = useData();
+  const { openLightbox } = useUi();
+  const items = (gallery || []).filter(k => photos[k] || /[/.]/.test(k)).map(k => ({
+    key: k,
+    caption: photo(k).caption || (destinations.find(d => d.img === k) || {}).name || (photo(k).title || "").replace(/\.(jpe?g|png)$/i, "").replace(/_/g, " "),
+  }));
+  return (
+    <div className="gallery">{items.map((it, i) => (
+      <button key={it.key + i} aria-label={`Open photo: ${it.caption}`} onClick={() => openLightbox(items, i)}>
+        <Img k={it.key} alt={it.caption} sizes="(max-width:640px) 50vw, 25vw" /><span className="zoom"><Icon n="zoom" /></span>
+      </button>))}
+    </div>
+  );
+}
+
+/* ---------- Photo credits (Wikimedia Commons photos only) ---------- */
+export function Credits() {
+  const { photos } = useData();
+  return (
+    <div className="credits">{Object.entries(photos).filter(([, p]) => p.page).map(([k, p]) => (
+      <div className="credit" key={k}><Img k={k} alt={p.title} sizes="96px" />
+        <div><b>{p.title}</b><br />By {p.artist || "Unknown"}, {p.licenseUrl ? <a href={p.licenseUrl} target="_blank" rel="noopener">{p.license}</a> : p.license}, via <a href={p.page} target="_blank" rel="noopener">Wikimedia Commons</a></div>
+      </div>))}
+    </div>
+  );
+}
+
+export function MapEmbed() {
+  const { S } = useData();
+  return <div className="map-wrap"><iframe src={S.mapEmbed} title={`Map: JJ Journeys service area, ${S.location}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>;
+}
+
+export function ContactCards() {
+  const { S, waLink, tel, phoneText } = useData();
+  return (
+    <div className="contact-cards">
+      <a className="c-card" href={waLink("Hello JJ Journeys!")} target="_blank" rel="noopener"><span className="ic wa"><WaIcon /></span><span><small>WhatsApp</small><b>{S.whatsappDisplay}</b></span></a>
+      <a className="c-card" href={tel}><span className="ic"><Icon n="phone" /></span><span><small>Phone</small><b>{phoneText}</b></span></a>
+      <a className="c-card" href={S.facebook} target="_blank" rel="noopener"><span className="ic fb"><FbIcon /></span><span><small>Follow us</small><b>Facebook page</b></span></a>
+      <div className="c-card"><span className="ic"><Icon n="pin" /></span><span><small>Service location</small><b>{S.location}</b><small>{S.serviceArea}</small></span></div>
+      <div className="c-card"><span className="ic"><Icon n="chat" /></span><span><small>Business name</small><b>{S.name}</b></span></div>
+    </div>
+  );
+}
