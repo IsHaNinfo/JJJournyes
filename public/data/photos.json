@@ -1,5 +1,5 @@
 {
-  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-10 15:58",
+  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-15 11:22",
   "photos": {
     "ella": {
       "src": "images/site/360-f-282917078-wq0zv6tf-mxhfiacw0.jpg",
@@ -570,6 +570,51 @@
       "title": "images (3)",
       "caption": "",
       "library": true
+    },
+    "sinharaja": {
+      "src": "images/site/sinharaja-rain-forest-mxolrt190.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "minneriya": {
+      "src": "images/site/minneriya-national-park-mxolsbab0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "bundala": {
+      "src": "images/site/bundala-100-2-mxolv5p10.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "jungleBeach": {
+      "src": "images/site/f543a3dc1e42a92169a6878e-mxolwdzd0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "negomboBeach": {
+      "src": "images/site/360-f-196122154-cjachdzd-mxolymuw0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "nilaveli": {
+      "src": "images/site/360-f-1944403292-abl8d2d-mxolzc8d0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "batticaloa": {
+      "src": "images/site/360-f-543631203-yh5rmnzv-mxom057f0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "pidurangala": {
+      "src": "images/site/unesco-lion-rock-sigiriy-mxom1q3l0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "jaffna": {
+      "src": "images/site/360-f-275018136-kkylgd0w-mxom3cp90.jpg",
+      "title": "",
+      "caption": ""
     }
   },
   "gallery": [

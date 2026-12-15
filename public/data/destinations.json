@@ -87,6 +87,81 @@
       "lng": 80.951
     },
     {
+      "id": "liptons-seat",
+      "name": "Lipton’s Seat",
+      "category": "Hill Country",
+      "img": "liptonsSeat",
+      "description": "The lookout where Sir Thomas Lipton surveyed his tea empire, high above Haputale.",
+      "attractions": [
+        "Dambatenne Tea Factory",
+        "Tea estate walk",
+        "Panoramic viewpoint"
+      ],
+      "experience": "Go early for clear views over seven provinces, then walk down through the tea estate.",
+      "lat": 6.8144,
+      "lng": 80.9708
+    },
+    {
+      "id": "ravana-falls",
+      "name": "Ravana Ella Falls",
+      "category": "Hill Country",
+      "img": "ravanaFalls",
+      "description": "One of Sri Lanka's widest waterfalls, cascading beside the road just below Ella.",
+      "attractions": [
+        "Ravana Falls",
+        "Ravana Cave",
+        "Ella Gap views"
+      ],
+      "experience": "Stop on the way to or from Ella; it is at its fullest after the rains.",
+      "lat": 6.8411,
+      "lng": 81.0544
+    },
+    {
+      "id": "horton-plains",
+      "name": "Horton Plains National Park",
+      "category": "Hill Country",
+      "img": "hortonPlains",
+      "description": "A high, misty plateau of grassland and cloud forest ending in a sheer drop at World's End.",
+      "attractions": [
+        "World's End",
+        "Baker's Falls",
+        "Sambar deer"
+      ],
+      "experience": "Start at dawn for the 9 km loop walk before the mist rolls in over World's End.",
+      "lat": 6.802,
+      "lng": 80.807
+    },
+    {
+      "id": "kitulgala",
+      "name": "Kitulgala",
+      "category": "Hill Country",
+      "img": "kitulgala",
+      "description": "A rainforest village on the Kelani River, Sri Lanka's centre for white-water rafting.",
+      "attractions": [
+        "White-water rafting",
+        "Waterfall abseiling",
+        "Rainforest walks"
+      ],
+      "experience": "Raft the Kelani River rapids, then cool off with a swim in the natural pools.",
+      "lat": 6.9906,
+      "lng": 80.4181
+    },
+    {
+      "id": "adams-peak",
+      "name": "Adam's Peak",
+      "category": "Hill Country",
+      "img": "adamsPeak",
+      "description": "Sri Pada, the sacred mountain climbed by pilgrims of every faith for its sunrise view.",
+      "attractions": [
+        "Sacred footprint",
+        "Sunrise from the summit",
+        "Peak's shadow"
+      ],
+      "experience": "Climb overnight (December to May) to reach the top for an unforgettable sunrise.",
+      "lat": 6.8096,
+      "lng": 80.4994
+    },
+    {
       "id": "yala",
       "name": "Yala National Park",
       "category": "Wildlife",
@@ -133,6 +208,51 @@
       "experience": "Watch elephants in the wild, then see baby elephants at feeding time.",
       "lat": 6.474,
       "lng": 80.8987
+    },
+    {
+      "id": "sinharaja",
+      "name": "Sinharaja Forest Reserve",
+      "category": "Wildlife",
+      "img": "sinharaja",
+      "description": "A UNESCO-listed tropical rainforest, home to rare birds and plants found nowhere else.",
+      "attractions": [
+        "Guided rainforest trek",
+        "Endemic birds",
+        "Waterfalls"
+      ],
+      "experience": "Walk the forest trails with a local guide and spot endemic birds and wildlife.",
+      "lat": 6.4083,
+      "lng": 80.45
+    },
+    {
+      "id": "minneriya",
+      "name": "Minneriya",
+      "category": "Wildlife",
+      "img": "minneriya",
+      "description": "Famous for 'The Gathering', when hundreds of wild elephants come to the ancient reservoir.",
+      "attractions": [
+        "Elephant Gathering",
+        "Minneriya Tank",
+        "Birdlife"
+      ],
+      "experience": "Take an afternoon jeep safari (best July to October) to see huge elephant herds.",
+      "lat": 8.0333,
+      "lng": 80.8833
+    },
+    {
+      "id": "bundala",
+      "name": "Bundala National Park",
+      "category": "Wildlife",
+      "img": "bundala",
+      "description": "A wetland bird sanctuary on the south coast, with flamingos, crocodiles and elephants.",
+      "attractions": [
+        "Flamingos (winter)",
+        "Crocodiles",
+        "Migratory birds"
+      ],
+      "experience": "Combine a Bundala bird safari with a visit to nearby Yala and Tissamaharama.",
+      "lat": 6.2,
+      "lng": 81.22
     },
     {
       "id": "mirissa",
@@ -215,6 +335,66 @@
       "lng": 80.1063
     },
     {
+      "id": "jungle-beach",
+      "name": "Jungle Beach",
+      "category": "Beach",
+      "img": "jungleBeach",
+      "description": "A small, sheltered cove hidden in the forest of Rumassala near Galle, with calm, clear water.",
+      "attractions": [
+        "Rumassala hill",
+        "Snorkelling",
+        "Japanese Peace Pagoda"
+      ],
+      "experience": "Swim and snorkel in the calm bay, then walk up to the Peace Pagoda for the sunset.",
+      "lat": 6.0189,
+      "lng": 80.2386
+    },
+    {
+      "id": "negombo-beach",
+      "name": "Negombo Beach",
+      "category": "Beach",
+      "img": "negomboBeach",
+      "description": "A long palm-lined beach close to the airport, ideal for your first or last night.",
+      "attractions": [
+        "Negombo Lagoon",
+        "Fish market",
+        "Dutch Canal"
+      ],
+      "experience": "Relax by the sea after your flight and take a boat trip through the lagoon.",
+      "lat": 7.2167,
+      "lng": 79.835
+    },
+    {
+      "id": "nilaveli",
+      "name": "Nilaveli Beach",
+      "category": "Beach",
+      "img": "nilaveli",
+      "description": "A quiet stretch of white sand north of Trincomalee with clear, turquoise water.",
+      "attractions": [
+        "Pigeon Island",
+        "Snorkelling",
+        "Whale watching (Trincomalee)"
+      ],
+      "experience": "Take a boat to Pigeon Island and snorkel with reef sharks and turtles.",
+      "lat": 8.6833,
+      "lng": 81.2
+    },
+    {
+      "id": "batticaloa",
+      "name": "Batticaloa",
+      "category": "Beach",
+      "img": "batticaloa",
+      "description": "An east coast lagoon town known for its Dutch fort, quiet beaches and 'singing fish'.",
+      "attractions": [
+        "Batticaloa Lagoon",
+        "Dutch Fort",
+        "Kallady and Pasikudah beaches"
+      ],
+      "experience": "Explore the lagoon by boat and spend a lazy day on the calm east coast beaches.",
+      "lat": 7.717,
+      "lng": 81.7
+    },
+    {
       "id": "sigiriya",
       "name": "Sigiriya",
       "category": "Historical & Cultural",
@@ -276,6 +456,37 @@
       "experience": "Combine with Sigiriya for an unforgettable Cultural Triangle day.",
       "lat": 7.8567,
       "lng": 80.6492
+    },
+    {
+      "id": "pidurangala",
+      "name": "Pidurangala Rock",
+      "category": "Historical & Cultural",
+      "img": "pidurangala",
+      "description": "An ancient rock temple next to Sigiriya, with the best view of the Lion Rock from its summit.",
+      "attractions": [
+        "Pidurangala cave temple",
+        "Reclining Buddha",
+        "Summit view of Sigiriya"
+      ],
+      "experience": "Climb before dawn and watch the sun rise over Sigiriya and the jungle below.",
+      "lat": 7.9667,
+      "lng": 80.7597
+    },
+    {
+      "id": "jaffna",
+      "name": "Jaffna",
+      "category": "Historical & Cultural",
+      "img": "jaffna",
+      "description": "The cultural heart of the north: Hindu temples, a Dutch fort and its own distinct Tamil cuisine.",
+      "attractions": [
+        "Nallur Kandaswamy Temple",
+        "Jaffna Fort",
+        "Jaffna Public Library",
+        "Casuarina Beach"
+      ],
+      "experience": "Visit Nallur Temple, explore the islands and try a real Jaffna crab curry.",
+      "lat": 9.6615,
+      "lng": 80.0255
     }
   ],
   "tripStarts": [

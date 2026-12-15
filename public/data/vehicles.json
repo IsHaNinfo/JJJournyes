@@ -1,5 +1,5 @@
 {
-  "_note": "Vehicle list. Edit with the admin page (/admin). Blank specifications show as \"Ask us\". Last published: 2026-12-14 04:41",
+  "_note": "Vehicle list. Edit with the admin page (/admin). Blank specifications show as \"Ask us\". Last published: 2026-12-15 11:21",
   "vehicles": [
     {
       "id": "prius",
@@ -55,13 +55,13 @@
       "model": "",
       "category": "Station Wagon",
       "available": true,
-      "passengers": "",
-      "luggage": "",
-      "ac": "",
-      "transmission": "",
-      "fuel": "",
+      "passengers": "3",
+      "luggage": "3",
+      "ac": "Yes",
+      "transmission": "Automatic",
+      "fuel": "Petrol",
       "seating": "",
-      "description": "A practical station wagon with extra room for luggage, good for airport runs and family trips.",
+      "description": "Enjoy a comfortable and fuel efficient journey with the Honda Fit Shuttle. Offering spacious seating and ample luggage space, it's ideal for family trips, airport transfers, and sightseeing tours across Sri Lanka.",
       "purposes": [
         "Airport transfers",
         "Small families",
@@ -106,13 +106,13 @@
       "model": "",
       "category": "Hatchback",
       "available": true,
-      "passengers": "",
-      "luggage": "",
-      "ac": "",
-      "transmission": "",
-      "fuel": "",
+      "passengers": "2",
+      "luggage": "1",
+      "ac": "Yes",
+      "transmission": "Automatic",
+      "fuel": "Petrol",
       "seating": "",
-      "description": "A smooth and reliable Toyota hatchback, great for couples and small families exploring the island.",
+      "description": "Enjoy an affordable, smooth, and fuel efficient ride with the Toyota Vitz. Perfect for couples, small families, city tours, and airport transfers across Sri Lanka.",
       "purposes": [
         "Couples",
         "Small families",
@@ -151,13 +151,13 @@
       "model": "",
       "category": "Compact Car",
       "available": true,
-      "passengers": "",
-      "luggage": "",
-      "ac": "",
-      "transmission": "",
-      "fuel": "",
+      "passengers": "2",
+      "luggage": "1",
+      "ac": "Yes",
+      "transmission": "Automatic",
+      "fuel": "Petrol",
       "seating": "",
-      "description": "A compact and economical car, ideal for short city transfers and easy trips around town.",
+      "description": "Enjoy a budget friendly and fuel efficient journey with the Suzuki Wagon R. Ideal for small families, couples, city tours, and airport transfers across Sri Lanka.",
       "purposes": [
         "City transfers",
         "Solo travellers",
@@ -197,13 +197,13 @@
       "model": "",
       "category": "Compact Car",
       "available": true,
-      "passengers": "",
-      "luggage": "",
+      "passengers": "2",
+      "luggage": "1",
       "ac": "",
-      "transmission": "",
-      "fuel": "",
+      "transmission": "Automatic",
+      "fuel": "Petrol",
       "seating": "",
-      "description": "A comfortable, fuel-efficient hatchback for budget-friendly day trips and airport runs.",
+      "description": "Enjoy a smooth, comfortable, and fuel efficient ride with the Suzuki Celerio. Perfect for couples, small families, city tours, and affordable airport transfers across Sri Lanka.",
       "purposes": [
         "Day trips",
         "Airport transfers",
@@ -242,13 +242,13 @@
       "model": "",
       "category": "Van",
       "available": true,
-      "passengers": "",
-      "luggage": "",
-      "ac": "",
-      "transmission": "",
-      "fuel": "",
+      "passengers": "10",
+      "luggage": "8",
+      "ac": "Yes",
+      "transmission": "Automatic",
+      "fuel": "Diesel",
       "seating": "",
-      "description": "A tall, spacious van with extra headroom, a comfortable choice for families and groups on round tours.",
+      "description": "Travel in comfort with the Toyota KDH High Roof, offering spacious seating, ample luggage capacity, and a comfortable ride. Ideal for family holidays, group tours, airport transfers, and sightseeing across Sri Lanka",
       "purposes": [
         "Families",
         "Groups",
@@ -270,10 +270,10 @@
           "caption": "Front view"
         },
         {
-          "src": "kdhHigh",
-          "type": "exterior",
-          "view": "front",
-          "caption": "Front view"
+          "src": "images/vehicles/kdh-high-roof-mxmv1pc10.jpg",
+          "type": "interior",
+          "view": "interior",
+          "caption": ""
         }
       ]
     },
@@ -314,6 +314,12 @@
           "type": "exterior",
           "view": "rear",
           "caption": "Rear view"
+        },
+        {
+          "src": "images/vehicles/kdh-flat-roof-mxmv37tj0.jpg",
+          "type": "interior",
+          "view": "interior",
+          "caption": ""
         }
       ]
     },
@@ -344,22 +350,16 @@
       ],
       "photos": [
         {
-          "src": "miniBus",
+          "src": "images/vehicles/mini-coaster-mxmv59811.jpg",
+          "type": "interior",
+          "view": "interior",
+          "caption": ""
+        },
+        {
+          "src": "images/vehicles/mini-coaster-mxmv5sun0.jpg",
           "type": "exterior",
-          "view": "front",
-          "caption": "Front view"
-        },
-        {
-          "src": "miniBus_interior",
-          "type": "interior",
-          "view": "interior",
-          "caption": "Interior"
-        },
-        {
-          "src": "miniBus_seats",
-          "type": "interior",
-          "view": "interior",
-          "caption": "Passenger seats"
+          "view": "other",
+          "caption": ""
         }
       ]
     }
