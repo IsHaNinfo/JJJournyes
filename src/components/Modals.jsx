@@ -160,7 +160,7 @@ function Lightbox({ state, setState, onClose }) {
       <figure>
         {it && <img src={srcOf(it.key)} alt={it.caption} style={{ opacity: loading ? 0.3 : 1 }}
           onLoad={() => setLoading(false)} onError={() => { setLoading(false); setFailed(true); }} />}
-        <figcaption>{failed ? "Sorry, this photo could not be loaded." : <>{it && it.caption}{ph.artist && <small>Photo: {ph.artist} / {ph.license}</small>}</>}</figcaption>
+        <figcaption>{failed ? "Sorry, this photo could not be loaded." : <>{it && it.caption}{ph.artist && !it.noCredit && <small>Photo: {ph.artist} / {ph.license}</small>}</>}</figcaption>
       </figure>
       <button className="lb-btn lb-close" aria-label="Close" ref={closeRef} onClick={onClose}><Icon n="close" /></button>
       {n > 1 && <>

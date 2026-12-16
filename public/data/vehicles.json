@@ -1,5 +1,5 @@
 {
-  "_note": "Vehicle list. Edit with the admin page (/admin). Blank specifications show as \"Ask us\". Last published: 2026-12-15 11:21",
+  "_note": "Vehicle list. Edit with the admin page (/admin). Blank specifications show as \"Ask us\". Last published: 2026-12-16 10:16",
   "vehicles": [
     {
       "id": "prius",
@@ -93,10 +93,10 @@
           "caption": "Front view"
         },
         {
-          "src": "fitShuttle_rear2",
-          "type": "exterior",
-          "view": "rear",
-          "caption": "Rear view"
+          "src": "images/vehicles/fit-shuttle-mxpynonx0.jpg",
+          "type": "interior",
+          "view": "interior",
+          "caption": ""
         }
       ]
     },
@@ -217,22 +217,22 @@
       ],
       "photos": [
         {
-          "src": "celerio",
+          "src": "images/vehicles/celerio-mxpyrmyn0.jpg",
           "type": "exterior",
-          "view": "front",
-          "caption": "Front view"
+          "view": "other",
+          "caption": ""
         },
         {
-          "src": "celerio_rear",
+          "src": "images/vehicles/celerio-mxpyrmzk1.jpg",
           "type": "exterior",
-          "view": "rear",
-          "caption": "Rear view"
+          "view": "other",
+          "caption": ""
         },
         {
-          "src": "celerio_front2",
+          "src": "images/vehicles/celerio-mxpyrn0g2.jpg",
           "type": "exterior",
-          "view": "front",
-          "caption": "Front view"
+          "view": "other",
+          "caption": ""
         }
       ]
     },
@@ -264,15 +264,27 @@
       ],
       "photos": [
         {
-          "src": "kdhHigh_front2",
+          "src": "images/vehicles/kdh-high-roof-mxpz5psm0.jpg",
           "type": "exterior",
-          "view": "front",
-          "caption": "Front view"
+          "view": "other",
+          "caption": ""
+        },
+        {
+          "src": "images/vehicles/kdh-high-roof-mxpz6z080.jpg",
+          "type": "exterior",
+          "view": "other",
+          "caption": ""
         },
         {
           "src": "images/vehicles/kdh-high-roof-mxmv1pc10.jpg",
           "type": "interior",
           "view": "interior",
+          "caption": ""
+        },
+        {
+          "src": "images/vehicles/kdh-high-roof-mxpz3v400.jpg",
+          "type": "exterior",
+          "view": "other",
           "caption": ""
         }
       ]
@@ -283,13 +295,13 @@
       "model": "",
       "category": "Van",
       "available": true,
-      "passengers": "",
-      "luggage": "",
-      "ac": "",
-      "transmission": "",
-      "fuel": "",
+      "passengers": "5",
+      "luggage": "5",
+      "ac": "Yes",
+      "transmission": "Automatic",
+      "fuel": "Diesel",
       "seating": "",
-      "description": "A roomy van for families and small groups, with space for passengers and their luggage.",
+      "description": "Enjoy a smooth and relaxing journey with the Toyota KDH Flat Roof. Offering comfortable seating and practical luggage space, it's ideal for family holidays, group tours, airport transfers, and sightseeing across Sri Lanka.",
       "purposes": [
         "Families",
         "Groups",
@@ -329,13 +341,13 @@
       "model": "",
       "category": "Mini Bus",
       "available": true,
-      "passengers": "",
-      "luggage": "",
-      "ac": "",
-      "transmission": "",
-      "fuel": "",
+      "passengers": "28",
+      "luggage": "30",
+      "ac": "Yes",
+      "transmission": "Automatic",
+      "fuel": "Diesel",
       "seating": "",
-      "description": "The best choice for large groups, school trips, pilgrimages, weddings and company tours.",
+      "description": "Enjoy a comfortable and relaxing journey with the Toyota Mini Coaster Bus. Offering spacious seating and ample luggage capacity, it's perfect for group tours, family holidays, corporate trips, airport transfers, and sightseeing across Sri Lanka.",
       "purposes": [
         "Large groups",
         "Events",
@@ -350,13 +362,19 @@
       ],
       "photos": [
         {
-          "src": "images/vehicles/mini-coaster-mxmv59811.jpg",
-          "type": "interior",
-          "view": "interior",
+          "src": "images/vehicles/mini-coaster-mxpz1t0e2.jpg",
+          "type": "exterior",
+          "view": "other",
           "caption": ""
         },
         {
-          "src": "images/vehicles/mini-coaster-mxmv5sun0.jpg",
+          "src": "images/vehicles/mini-coaster-mxpz1szh1.jpg",
+          "type": "exterior",
+          "view": "other",
+          "caption": ""
+        },
+        {
+          "src": "images/vehicles/mini-coaster-mxpz1sym0.jpg",
           "type": "exterior",
           "view": "other",
           "caption": ""
