@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useMatch } from "react-router-dom";
 import { asset, useData, usePageText } from "../lib/data.jsx";
-import { FbIcon, Icon, WaIcon } from "../lib/icons.jsx";
+import { FbIcon, Icon, IgIcon, WaIcon } from "../lib/icons.jsx";
 import { useUi } from "./Modals.jsx";
 import { useRevealObserver } from "./ui.jsx";
 
@@ -107,6 +107,7 @@ export default function Layout() {
           <div className="socials">
             <a href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp"><WaIcon /></a>
             <a href={S.facebook} target="_blank" rel="noopener" aria-label="Facebook"><FbIcon /></a>
+            {S.instagram && <a href={S.instagram} target="_blank" rel="noopener" aria-label="Instagram"><IgIcon /></a>}
           </div>
         </div>
         <div><h4>Quick Links</h4><ul>{NAV.map(([to, t]) => <li key={to}><Link to={to}>{t}</Link></li>)}</ul></div>
@@ -118,6 +119,7 @@ export default function Layout() {
           <li><Icon n="phone" /><a href={tel}>{phoneText}</a></li>
           <li><WaIcon /><a href={waLink()} target="_blank" rel="noopener">WhatsApp {S.whatsappDisplay}</a></li>
           <li><FbIcon /><a href={S.facebook} target="_blank" rel="noopener">Facebook page</a></li>
+          {S.instagram && <li><IgIcon /><a href={S.instagram} target="_blank" rel="noopener">Instagram</a></li>}
           <li><Icon n="pin" /><span>{S.serviceArea}</span></li>
         </ul>
           <button className="btn btn-wa btn-sm" style={{ marginTop: 12 }} onClick={() => book()}><WaIcon />Book Your Journey</button></div>

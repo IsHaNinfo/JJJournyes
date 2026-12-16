@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Rich, useData, usePageText } from "../lib/data.jsx";
-import { FbIcon, Icon, WaIcon } from "../lib/icons.jsx";
+import { FbIcon, Icon, IgIcon, WaIcon } from "../lib/icons.jsx";
 import { useUi } from "./Modals.jsx";
 import { Chips, Img, PriceLink } from "./ui.jsx";
 
@@ -322,6 +322,7 @@ export function ContactCards() {
       <a className="c-card" href={waLink("Hello JJ Journeys!")} target="_blank" rel="noopener"><span className="ic wa"><WaIcon /></span><span><small>WhatsApp</small><b>{S.whatsappDisplay}</b></span></a>
       <a className="c-card" href={tel}><span className="ic"><Icon n="phone" /></span><span><small>Phone</small><b>{phoneText}</b></span></a>
       <a className="c-card" href={S.facebook} target="_blank" rel="noopener"><span className="ic fb"><FbIcon /></span><span><small>Follow us</small><b>Facebook page</b></span></a>
+      {S.instagram && <a className="c-card" href={S.instagram} target="_blank" rel="noopener"><span className="ic ig"><IgIcon /></span><span><small>Follow us</small><b>Instagram</b></span></a>}
       <div className="c-card"><span className="ic"><Icon n="pin" /></span><span><small>Service location</small><b>{S.location}</b><small>{S.serviceArea}</small></span></div>
       <div className="c-card"><span className="ic"><Icon n="chat" /></span><span><small>Business name</small><b>{S.name}</b></span></div>
     </div>
