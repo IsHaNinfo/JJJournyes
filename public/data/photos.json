@@ -1,5 +1,5 @@
 {
-  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-15 11:22",
+  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-16 09:51",
   "photos": {
     "ella": {
       "src": "images/site/360-f-282917078-wq0zv6tf-mxhfiacw0.jpg",
@@ -613,6 +613,31 @@
     },
     "jaffna": {
       "src": "images/site/360-f-275018136-kkylgd0w-mxom3cp90.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "liptonsSeat": {
+      "src": "images/site/caption-mxpy4z8l0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "ravanaFalls": {
+      "src": "images/site/ls-ravanafalls-mob-800x1-mxpy7a4i0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "hortonPlains": {
+      "src": "images/site/images-5-mxpy8b6q0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "kitulgala": {
+      "src": "images/site/caption-1-mxpy8ruy0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "adamsPeak": {
+      "src": "images/site/caption-2-mxpya7x40.jpg",
       "title": "",
       "caption": ""
     }
