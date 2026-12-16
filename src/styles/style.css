@@ -461,6 +461,7 @@ a.c-card:hover{border-color:var(--green);box-shadow:var(--shadow-sm)}
 .c-card .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green);flex-shrink:0}
 .c-card .ic.wa{background:var(--wa);color:#fff}
 .c-card .ic.fb{background:#1877f2;color:#fff}
+.c-card .ic.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);color:#fff}
 .c-card small{display:block;color:var(--muted);font-size:.85rem}
 .c-card b{color:var(--ink);font-size:1.08rem;word-break:break-word}
 .form-card{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--shadow);border:1px solid var(--line)}

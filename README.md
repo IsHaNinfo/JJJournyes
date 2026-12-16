@@ -39,7 +39,7 @@ All content lives in `public/data/` (on the web host: `data/`). Each file starts
 
 | File | What it holds |
 |---|---|
-| `site.json` | Business details: name, phone, WhatsApp, Facebook, location, map |
+| `site.json` | Business details: name, phone, WhatsApp, Facebook, Instagram, location, map |
 | `destinations.json` | Places (description, attractions, experience, map position), destination groups, trip map pickup points |
 | `tours.json` | Tour packages (description, duration, itinerary) |
 | `reviews.json` | Real customer reviews |

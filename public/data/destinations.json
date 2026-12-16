@@ -509,10 +509,148 @@
       "lng": 79.8358
     },
     {
+      "id": "ampara",
+      "name": "Ampara",
+      "lat": 7.2975,
+      "lng": 81.682
+    },
+    {
+      "id": "anuradhapura",
+      "name": "Anuradhapura",
+      "lat": 8.3114,
+      "lng": 80.4037
+    },
+    {
+      "id": "badulla",
+      "name": "Badulla",
+      "lat": 6.9934,
+      "lng": 81.055
+    },
+    {
+      "id": "batticaloa",
+      "name": "Batticaloa",
+      "lat": 7.731,
+      "lng": 81.6747
+    },
+    {
       "id": "galle",
       "name": "Galle",
       "lat": 6.0329,
       "lng": 80.2168
+    },
+    {
+      "id": "gampaha",
+      "name": "Gampaha",
+      "lat": 7.0873,
+      "lng": 79.999
+    },
+    {
+      "id": "hambantota",
+      "name": "Hambantota",
+      "lat": 6.1241,
+      "lng": 81.1185
+    },
+    {
+      "id": "jaffna",
+      "name": "Jaffna",
+      "lat": 9.6615,
+      "lng": 80.0255
+    },
+    {
+      "id": "kalutara",
+      "name": "Kalutara",
+      "lat": 6.5854,
+      "lng": 79.9607
+    },
+    {
+      "id": "kandy",
+      "name": "Kandy",
+      "lat": 7.2906,
+      "lng": 80.6337
+    },
+    {
+      "id": "kegalle",
+      "name": "Kegalle",
+      "lat": 7.2513,
+      "lng": 80.3464
+    },
+    {
+      "id": "kilinochchi",
+      "name": "Kilinochchi",
+      "lat": 9.3803,
+      "lng": 80.377
+    },
+    {
+      "id": "kurunegala",
+      "name": "Kurunegala",
+      "lat": 7.4863,
+      "lng": 80.3623
+    },
+    {
+      "id": "mannar",
+      "name": "Mannar",
+      "lat": 8.981,
+      "lng": 79.9044
+    },
+    {
+      "id": "matale",
+      "name": "Matale",
+      "lat": 7.4675,
+      "lng": 80.6234
+    },
+    {
+      "id": "matara",
+      "name": "Matara",
+      "lat": 5.9549,
+      "lng": 80.555
+    },
+    {
+      "id": "monaragala",
+      "name": "Monaragala",
+      "lat": 6.8728,
+      "lng": 81.3507
+    },
+    {
+      "id": "mullaitivu",
+      "name": "Mullaitivu",
+      "lat": 9.2671,
+      "lng": 80.8142
+    },
+    {
+      "id": "nuwara-eliya",
+      "name": "Nuwara Eliya",
+      "lat": 6.9497,
+      "lng": 80.7891
+    },
+    {
+      "id": "polonnaruwa",
+      "name": "Polonnaruwa",
+      "lat": 7.9403,
+      "lng": 81.0188
+    },
+    {
+      "id": "puttalam",
+      "name": "Puttalam",
+      "lat": 8.0362,
+      "lng": 79.8283
+    },
+    {
+      "id": "ratnapura",
+      "name": "Ratnapura",
+      "lat": 6.6828,
+      "lng": 80.3992
+    },
+    {
+      "id": "trincomalee",
+      "name": "Trincomalee",
+      "lat": 8.5874,
+      "lng": 81.2152
+    },
+    {
+      "id": "vavuniya",
+      "name": "Vavuniya",
+      "lat": 8.7514,
+      "lng": 80.4971
     }
   ]
 }
