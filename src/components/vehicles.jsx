@@ -33,7 +33,7 @@ export function VSlider({ v, list, sizes, big = false, index, onIndex }) {
   const go = k => { const j = (k + n) % n; setOwn(j); onIndex && onIndex(j); };
   const touch = useRef({ x: null, y: 0, moved: false });
   if (!n) return <div className="vslider empty"><div className="ph err" /></div>;
-  const items = list.map(p => ({ key: p.src, caption: photoCap(v, p) }));
+  const items = list.map(p => ({ key: p.src, caption: photoCap(v, p), noCredit: true }));
   const enlarge = j => openLightbox(items, j);
   return (
     <div className={`vslider${big ? " big" : ""}`} tabIndex={0} aria-roledescription="carousel" aria-label={`Photos of ${v.name}`}
@@ -120,7 +120,7 @@ export function VehicleDetail({ v }) {
   }, [idx]);
   const grid = (arr, label) => arr.length
     ? <div className="vd-photos">{arr.map((p, j) => (
-      <button key={p.src + j} className="vd-photo" aria-label={`Open photo: ${p.caption || v.name}`} onClick={() => openLightbox(arr.map(q => ({ key: q.src, caption: photoCap(v, q) })), j)}>
+      <button key={p.src + j} className="vd-photo" aria-label={`Open photo: ${p.caption || v.name}`} onClick={() => openLightbox(arr.map(q => ({ key: q.src, caption: photoCap(v, q), noCredit: true })), j)}>
         <Img k={p.src} alt={photoCap(v, p)} sizes="(max-width:640px) 50vw, 25vw" /><span>{p.caption || VIEW_NAMES[p.view] || ""}</span>
       </button>))}</div>
     : <Note icon="camera">{label === "interior" ? "Interior" : "Exterior"} photos coming soon. Ask us on WhatsApp and we'll send you some.</Note>;
