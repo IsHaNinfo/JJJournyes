@@ -223,7 +223,7 @@
       "id": "airport",
       "title": "Airport Pickup / Drop-off",
       "category": "Transfers",
-      "img": "own_mxr1xq5115",
+      "img": "own_mxr54vzh0",
       "gallery": [
         "airport",
         "hillScenery",
@@ -283,7 +283,7 @@
       "gallery": [
         "minneriya",
         "wilpattu",
-        "udawalawe"
+        "own_mxr67s4y0"
       ],
       "duration": "2–4 Days (Customizable)",
       "description": "Experience Sri Lanka's incredible wildlife, elephants, beautiful landscapes and exciting safari adventures.",
@@ -337,7 +337,8 @@
         "nuwaraEliya",
         "ravanaFalls",
         "liptonsSeat",
-        "hillTrain"
+        "hillTrain",
+        "own_mxr6ab1k1"
       ],
       "duration": "3–6 Days (Customizable)",
       "description": "Enjoy misty mountains, spectacular waterfalls, tea plantations and unforgettable scenic journeys.",
@@ -386,12 +387,14 @@
       "id": "beach",
       "title": "Beach Holiday Package",
       "category": "Beach",
-      "img": "mirissaSecret",
+      "img": "own_mxr6c5912",
       "gallery": [
+        "mirissaSecret",
         "bentota",
-        "hikkaduwa",
-        "galle",
-        "unawatuna"
+        "unawatuna",
+        "own_mxr6e73g3",
+        "own_mxr6e74o4",
+        "own_mxr6ez5k5"
       ],
       "duration": "3–7 Days (Customizable)",
       "description": "Relax on golden beaches, explore coastal towns and enjoy beautiful tropical scenery.",
@@ -446,7 +449,9 @@
         "anuradhapura",
         "polonnaruwa",
         "dambulla",
-        "kandy"
+        "kandy",
+        "own_mxr6g6gm6",
+        "own_mxr6gdeq7"
       ],
       "duration": "3–6 Days (Customizable)",
       "description": "Explore ancient kingdoms, historical monuments, sacred temples and Sri Lanka's rich cultural heritage.",
@@ -489,6 +494,253 @@
           "day": "Day 4",
           "title": "Dambulla & Kandy",
           "text": "Dambulla Cave Temple, then the Temple of the Tooth in Kandy."
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "title": "Party Vibes Tour",
+      "category": "Party Vibes",
+      "img": "arugamBay",
+      "gallery": [
+        "weligama",
+        "ahangama",
+        "ella",
+        "mirissaSecret"
+      ],
+      "duration": "5–8 Days (Customizable)",
+      "description": "Surf by day and party by night on Sri Lanka's liveliest coastlines. Beach bars, sunset sessions, surf towns and the buzzing backpacker scene in Ella.",
+      "destinations": [
+        "Weligama",
+        "Ahangama",
+        "Hiriketiya",
+        "Ella",
+        "Arugam Bay"
+      ],
+      "highlights": [
+        "Surf lessons and surf breaks",
+        "Beach bars and sunset parties",
+        "Cafés and nightlife in surf towns",
+        "Ella's lively backpacker scene",
+        "Flexible pickups after late nights"
+      ],
+      "travellers": [
+        "Friends",
+        "Groups",
+        "Couples",
+        "Solo travellers"
+      ],
+      "itinerary": [
+        {
+          "day": "Day 1",
+          "title": "Weligama",
+          "text": "Beginner-friendly surf lessons on the long sandy bay, then sunset drinks by the beach."
+        },
+        {
+          "day": "Day 2",
+          "title": "Ahangama",
+          "text": "Surf cafés, stilt fishermen and Ahangama's relaxed beach-bar evenings."
+        },
+        {
+          "day": "Day 3",
+          "title": "Hiriketiya",
+          "text": "Swim and surf in the horseshoe-shaped bay, with music nights along the beach."
+        },
+        {
+          "day": "Day 4",
+          "title": "Ella",
+          "text": "Head up to the hills for Ella's cafés, bars and live-music nights."
+        },
+        {
+          "day": "Day 5",
+          "title": "Arugam Bay",
+          "text": "Sri Lanka's surf capital on the east coast, famous for its beach parties (best April to October)."
+        },
+        {
+          "day": "Final day",
+          "title": "Onward travel",
+          "text": "Transfer to the airport or your next stop, at a time that suits you."
+        }
+      ]
+    },
+    {
+      "id": "religious",
+      "title": "Sacred & Religious Places Tour",
+      "category": "Religious",
+      "img": "koneswaram",
+      "gallery": [
+        "sriMahaBodhi",
+        "kataragama",
+        "ruwanwelisaya",
+        "kandy",
+        "jaffna"
+      ],
+      "duration": "5–9 Days (Customizable)",
+      "description": "Visit Sri Lanka's most sacred Buddhist, Hindu and multi-faith sites, with a private driver who plans around pujas, poya days and festival times.",
+      "destinations": [
+        "Sri Maha Bodhi (Anuradhapura)",
+        "Koneswaram (Trincomalee)",
+        "Temple of the Tooth (Kandy)",
+        "Kataragama"
+      ],
+      "highlights": [
+        "The sacred Jaya Sri Maha Bodhi tree",
+        "Koneswaram temple above the sea",
+        "Temple of the Tooth Relic",
+        "Evening puja at Kataragama",
+        "Respectful, unhurried pace"
+      ],
+      "travellers": [
+        "Families",
+        "Pilgrims",
+        "Groups",
+        "Couples"
+      ],
+      "itinerary": [
+        {
+          "day": "Day 1",
+          "title": "Anuradhapura",
+          "text": "Jaya Sri Maha Bodhi, Ruwanwelisaya and the great stupas of the ancient capital."
+        },
+        {
+          "day": "Day 2",
+          "title": "Trincomalee",
+          "text": "Koneswaram temple on Swami Rock, overlooking the ocean."
+        },
+        {
+          "day": "Day 3",
+          "title": "Kandy",
+          "text": "Temple of the Tooth Relic and the evening offering ceremony."
+        },
+        {
+          "day": "Day 4",
+          "title": "Kataragama",
+          "text": "Drive south to the sacred city of Kataragama for the evening puja and Kiri Vehera."
+        },
+        {
+          "day": "Optional",
+          "title": "Jaffna & Nainativu",
+          "text": "Add Nallur Kandaswamy Temple and the island temples of Nainativu."
+        },
+        {
+          "day": "Final day",
+          "title": "Return",
+          "text": "Transfer to the airport or your hotel."
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": "Fun & Play Adventure Package",
+      "category": "Play & Adventure",
+      "img": "gregoryLake",
+      "gallery": [
+        "nineArch"
+      ],
+      "duration": "3–5 Days (Customizable)",
+      "description": "Action-packed days for families and friends: water parks, jet skis on Gregory Lake, paintball battles and the Flying Ravana mega zipline in Ella.",
+      "destinations": [
+        "Pearl Bay",
+        "Nuwara Eliya (Gregory Lake)",
+        "Splatter Paintball",
+        "Flying Ravana (Ella)"
+      ],
+      "highlights": [
+        "Pearl Bay adventure and water park",
+        "Jet ski and boat rides on Gregory Lake",
+        "Team paintball at Splatter Paintball",
+        "Flying Ravana mega zipline in Ella",
+        "Fun for kids, teens and adults"
+      ],
+      "travellers": [
+        "Families",
+        "Friends",
+        "Groups"
+      ],
+      "itinerary": [
+        {
+          "day": "Day 1",
+          "title": "Pearl Bay",
+          "text": "A full day of rides, water play and adventure activities at Pearl Bay."
+        },
+        {
+          "day": "Day 2",
+          "title": "Splatter Paintball",
+          "text": "Team up for a paintball battle, then drive towards the hill country."
+        },
+        {
+          "day": "Day 3",
+          "title": "Nuwara Eliya",
+          "text": "Jet ski, speed boat and swan-pedal rides on Gregory Lake."
+        },
+        {
+          "day": "Day 4",
+          "title": "Ella",
+          "text": "Fly over the jungle on the Flying Ravana zipline, then visit the Nine Arch Bridge."
+        },
+        {
+          "day": "Final day",
+          "title": "Return",
+          "text": "Comfortable drive back to Colombo or the airport."
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "title": "Rainforest & Nature Trails",
+      "category": "Forest",
+      "img": "knuckles",
+      "gallery": [
+        "kanneliya",
+        "kanneliyaFalls",
+        "sinharaja"
+      ],
+      "duration": "4–6 Days (Customizable)",
+      "description": "Explore Sri Lanka's wild rainforests and misty mountain reserves, with guided treks, hidden waterfalls and rare birds and wildlife found nowhere else.",
+      "destinations": [
+        "Kanneliya",
+        "Sinharaja",
+        "Knuckles Forest Reserve",
+        "Kottawa Reserve Forest"
+      ],
+      "highlights": [
+        "Guided rainforest treks",
+        "Waterfalls and natural pools",
+        "Endemic birds and wildlife",
+        "Knuckles mountain viewpoints",
+        "Quiet eco-stays in nature"
+      ],
+      "travellers": [
+        "Couples",
+        "Friends",
+        "Groups",
+        "Solo travellers"
+      ],
+      "itinerary": [
+        {
+          "day": "Day 1",
+          "title": "Kottawa Reserve Forest",
+          "text": "Easy walk through the lowland forest and arboretum near Galle."
+        },
+        {
+          "day": "Day 2",
+          "title": "Kanneliya",
+          "text": "Rainforest trails, streams and waterfalls with a local guide."
+        },
+        {
+          "day": "Day 3",
+          "title": "Sinharaja",
+          "text": "Trek the UNESCO-listed rainforest in search of endemic birds."
+        },
+        {
+          "day": "Day 4",
+          "title": "Knuckles Forest Reserve",
+          "text": "Mountain trails, cloud forest and wide views over the Knuckles range."
+        },
+        {
+          "day": "Final day",
+          "title": "Return",
+          "text": "Drive back to Kandy, Colombo or the airport."
         }
       ]
     }

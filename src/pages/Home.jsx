@@ -1,6 +1,6 @@
 /* Home page. Its text is in public/data/pages/home.json */
 import { Link } from "react-router-dom";
-import { Rich, usePageText } from "../lib/data.jsx";
+import { Rich, useData, usePageText } from "../lib/data.jsx";
 import { usePage } from "../components/ui.jsx";
 import { Hero, CtaBand, Collage, SplitText, SectionHead, Steps, Packages, CustomTourBanner, DestinationsFeatured, Features, Reviews, Gallery, ContactCards } from "../components/sections.jsx";
 import { BookingForm, useUi } from "../components/Modals.jsx";
@@ -12,6 +12,7 @@ export default function HomePage() {
   const t = usePageText("home");
   usePage(t.seo.title, t.seo.description);
   const { book } = useUi();
+  const { reviews } = useData();
   return (
     <>
       <Hero d={t.hero} />
@@ -75,7 +76,8 @@ export default function HomePage() {
       <section className="section" id="reviews">
         <div className="container">
           <SectionHead d={t.reviews} />
-          <Reviews />
+          <Reviews limit={t.reviews.count || 3} />
+          {reviews.length > 0 && <div className="btn-row mt-40" style={{ justifyContent: "center" }}><Link className="btn btn-line" to="/reviews">Read All Reviews <Icon n="arrow" /></Link></div>}
         </div>
       </section>
 

@@ -1,4 +1,4 @@
 {
-  "_help": "Only real customer reviews. Example: {\"name\": \"Anna\", \"country\": \"Germany\", \"text\": \"...\", \"rating\": 5, \"vehicle\": \"kdh-high-roof\", \"route\": \"Airport → Kandy → Ella\"}. vehicle and route are optional.",
+  "_help": "Real customer reviews only. Edit on the admin page (/admin, Reviews tab). Fields: name, country, rating (1-5), text, photo (optional image path), date (optional, e.g. 2026-11), trip (optional tour or vehicle), vehicle (optional vehicle id, shown in the trip planner), route (optional).",
   "reviews": []
 }

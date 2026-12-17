@@ -85,7 +85,8 @@
   },
   "reviews": {
     "eyebrow": "Customer Testimonials",
-    "title": "What Our Travellers Say"
+    "title": "What Our Travellers Say",
+    "count": 3
   },
   "gallery": {
     "eyebrow": "Photo Gallery",

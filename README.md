@@ -42,13 +42,14 @@ All content lives in `public/data/` (on the web host: `data/`). Each file starts
 | `site.json` | Business details: name, phone, WhatsApp, Facebook, Instagram, location, map |
 | `destinations.json` | Places (description, attractions, experience, map position), destination groups, trip map pickup points |
 | `tours.json` | Tour packages (description, duration, itinerary). Photos: edit on the admin page |
-| `reviews.json` | Real customer reviews |
+| `reviews.json` | Real customer reviews (name, country, stars, text, photo). Edit on the admin page |
 | `vehicles.json` | Vehicles. Edit on the admin page |
 | `photos.json` | Website photos, gallery, slideshow. Edit on the admin page |
 | `pages/home.json` | Home page text |
 | `pages/about.json` | About Us page text |
 | `pages/vehicles.json` | Vehicles page text |
 | `pages/tours.json` | Tour Packages page text |
+| `pages/reviews.json` | Reviews page text |
 | `pages/destinations.json` | Destinations page text |
 | `pages/contact.json` | Contact page text |
 | `pages/credits.json` | Photo Credits page text |
@@ -87,7 +88,7 @@ the whole trip can be sent on WhatsApp.
 
 ## Using the admin page (/admin)
 
-The admin page has three tabs:
+The admin page has four tabs:
 
 - **Vehicles**: add, edit and remove vehicles, their photos, specifications and availability.
 - **Website Photos**: the home slideshow and gallery, page banners and destination photos.
@@ -98,6 +99,9 @@ The admin page has three tabs:
   Each photo has a name (for example `trincomalee`): copy it into an `"img"` or `"image"` field
   in a page file to use it there. A photo that is in use can't be deleted, and a name used in the
   page files can't be renamed in the admin.
+- **Reviews**: add customer reviews with the customer's photo, name, country, star rating and
+  review text (plus optional travel month, tour and vehicle). They show on the Reviews page and
+  the home page in the order of the list.
 
 1. Changes are kept as a draft in your browser. **Preview Website** shows them.
 2. **Publish Changes** gives you the changed files:

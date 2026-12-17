@@ -1,0 +1,23 @@
+{
+  "_help": "Reviews page text. The reviews themselves are in data/reviews.json (edit them on the admin page, Reviews tab). Text can use *italic* and **bold**. image = a photo key from photos.json.",
+  "seo": {
+    "title": "Traveller Reviews | JJ Journeys Sri Lanka",
+    "description": "Read what travellers say about their Sri Lanka tours, transfers and private drivers with JJ Journeys."
+  },
+  "hero": {
+    "image": "ella",
+    "eyebrow": "Reviews",
+    "title": "What Our Travellers Say",
+    "text": "Real experiences from guests who explored Sri Lanka with JJ Journeys.",
+    "crumb": "Reviews"
+  },
+  "list": {
+    "eyebrow": "Customer Testimonials",
+    "title": "Stories From the *Road*",
+    "text": "Every review here comes from a real JJ Journeys guest."
+  },
+  "share": {
+    "title": "Travelled with JJ Journeys?",
+    "text": "We'd love to hear about your journey. Send us your review and a photo on WhatsApp, or leave a review on our Facebook page."
+  }
+}

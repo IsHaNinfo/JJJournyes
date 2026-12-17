@@ -303,24 +303,57 @@ export function Steps() {
   );
 }
 
-/* ---------- Reviews (only real reviews; an invitation while there are none) ---------- */
-export function Reviews() {
-  const { reviews, waLink, S } = useData();
-  if (reviews && reviews.length) return (
-    <div className="reviews">{reviews.map((r, i) => (
-      <figure className="review reveal" key={i}><span className="q">&ldquo;</span><div className="stars" aria-label={`${r.rating || 5} out of 5`}>{"★".repeat(r.rating || 5)}</div>
-        <blockquote><p>{r.text}</p></blockquote><figcaption className="who">{r.name}<small>{r.country || ""}</small></figcaption></figure>))}</div>
+/* ---------- Reviews (only real reviews from data/reviews.json, added on the admin page) ---------- */
+const reviewDate = d => { const m = /^(\d{4})-(\d{2})/.exec(d || ""); return m ? new Date(+m[1], +m[2] - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : d || ""; };
+export function Stars({ n = 5, className = "stars" }) {
+  const r = Math.max(1, Math.min(5, Math.round(n)));
+  return <span className={className} role="img" aria-label={`${r} out of 5 stars`}>{"★".repeat(r)}<span className="off">{"★".repeat(5 - r)}</span></span>;
+}
+export function ReviewCard({ r }) {
+  const { srcOf } = useData();
+  const initials = String(r.name || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+  const meta = [r.trip, reviewDate(r.date)].filter(Boolean).join(" · ");
+  return (
+    <figure className="review reveal">
+      <span className="q" aria-hidden="true">&ldquo;</span>
+      <Stars n={r.rating || 5} />
+      <blockquote><p>{r.text}</p></blockquote>
+      <figcaption className="who">
+        {r.photo ? <img className="avatar" src={srcOf(r.photo, 500)} alt="" loading="lazy" /> : <span className="avatar ini" aria-hidden="true">{initials}</span>}
+        <span><b>{r.name}</b>{r.country && <small><Icon n="pin" />{r.country}</small>}{meta && <small className="trip">{meta}</small>}</span>
+      </figcaption>
+    </figure>
   );
+}
+export function ReviewInvite({ d = {} }) {
+  const { waLink, S } = useData();
   return (
     <div className="review-invite reveal"><div className="stars" aria-hidden="true">★★★★★</div>
-      <h3>Travelled with JJ Journeys?</h3>
-      <p>We'd love to hear about your journey. Share your experience with us and help other travellers discover Sri Lanka with confidence.</p>
+      <h3>{d.title || "Travelled with JJ Journeys?"}</h3>
+      <p>{d.text || "We'd love to hear about your journey. Share your experience with us and help other travellers discover Sri Lanka with confidence."}</p>
       <div className="btn-row" style={{ justifyContent: "center" }}>
-        <a className="btn btn-wa" href={waLink("Hello JJ Journeys! I'd like to share a review of my trip: ")} target="_blank" rel="noopener"><WaIcon />Share on WhatsApp</a>
-        <a className="btn btn-line" href={S.facebook} target="_blank" rel="noopener"><FbIcon />Review on Facebook</a>
+        <a className="btn btn-wa" href={waLink("Hello JJ Journeys! I'd like to share a review of my trip.\n\n*Name:* \n*Country:* \n*Rating (1-5):* \n*My review:* \n\n(I can also send a photo of myself for the website.)")} target="_blank" rel="noopener"><WaIcon />Send Your Review</a>
+        {S.facebook && <a className="btn btn-line" href={S.facebook} target="_blank" rel="noopener"><FbIcon />Review on Facebook</a>}
       </div>
     </div>
   );
+}
+/* Average rating and count, shown on the Reviews page */
+export function ReviewSummary() {
+  const { reviews } = useData();
+  if (!reviews || !reviews.length) return null;
+  const avg = reviews.reduce((t, r) => t + (Number(r.rating) || 5), 0) / reviews.length;
+  return (
+    <div className="review-summary reveal">
+      <b>{avg.toFixed(1)}</b>
+      <span><Stars n={avg} /><small>Based on {reviews.length} review{reviews.length === 1 ? "" : "s"} from our travellers</small></span>
+    </div>
+  );
+}
+export function Reviews({ limit, invite }) {
+  const { reviews } = useData();
+  if (!reviews || !reviews.length) return <ReviewInvite d={invite} />;
+  return <div className="reviews">{reviews.slice(0, limit || reviews.length).map((r, i) => <ReviewCard key={r.id || i} r={r} />)}</div>;
 }
 
 /* ---------- Home photo gallery ---------- */

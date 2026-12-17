@@ -1,5 +1,5 @@
 {
-  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-17 04:21",
+  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-17 06:28",
   "photos": {
     "ella": {
       "src": "images/site/360-f-282917078-wq0zv6tf-mxhfiacw0.jpg",
@@ -36,12 +36,9 @@
       "caption": ""
     },
     "wilpattu": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sambar_Deer_at_Wilpattu_National_Park.jpg/1280px-Sambar_Deer_at_Wilpattu_National_Park.jpg",
-      "title": "Sambar Deer at Wilpattu National Park.jpg",
-      "artist": "Manelka Jayasundara",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Sambar_Deer_at_Wilpattu_National_Park.jpg"
+      "src": "images/site/istockphoto-2224629361-6-mxr66xj60.jpg",
+      "title": "",
+      "caption": ""
     },
     "udawalawe": {
       "src": "images/site/istockphoto-181665005-61-mxhfiqs30.jpg",
@@ -701,15 +698,135 @@
       "title": "",
       "caption": ""
     },
-    "own_mxr1xq5115": {
-      "src": "images/site/8b31c9fe-616b-46d8-a86f--mxr1xq510.jpg",
-      "title": "",
-      "caption": ""
-    },
     "own_mxr1yje716": {
       "src": "images/site/b3-mxr1yje70.jpg",
       "title": "",
       "caption": ""
+    },
+    "own_mxr54vzh0": {
+      "src": "images/site/8b31c9fe-616b-46d8-a86f--mxr54vzh0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxr67s4y0": {
+      "src": "images/site/3c593418b60b51595237ab05-mxr67s4y0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxr6ab1k1": {
+      "src": "images/site/liptons-seat-haputale-gu-mxr6ab1k0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxr6c5912": {
+      "src": "images/site/sri-lanka-wildlife-bliss-mxr6c5910.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxr6e73g3": {
+      "src": "images/site/coconuthill-7-of-12-2-sc-mxr6e73g0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxr6e74o4": {
+      "src": "images/site/images-6-mxr6e74o1.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxr6ez5k5": {
+      "src": "images/site/515879655-mxr6ez5k0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxr6g6gm6": {
+      "src": "images/site/dambulla-cave-temple-vis-mxr6g6gm0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxr6gdeq7": {
+      "src": "images/site/polonnaruwa-mxr6gdeq0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "weligama": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Weligama_Beach_in_Sri_Lanka.jpg/1280px-Weligama_Beach_in_Sri_Lanka.jpg",
+      "title": "Weligama Beach in Sri Lanka.jpg",
+      "artist": "Honeplus",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Weligama_Beach_in_Sri_Lanka.jpg"
+    },
+    "ahangama": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Stilt_Fishing_in_Ahangama.jpg/1280px-Stilt_Fishing_in_Ahangama.jpg",
+      "title": "Stilt Fishing in Ahangama.jpg",
+      "artist": "Diluckshan Puviraj",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Stilt_Fishing_in_Ahangama.jpg"
+    },
+    "koneswaram": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Koneswaram_temple_of_Trincomalee_01.jpg/1280px-Koneswaram_temple_of_Trincomalee_01.jpg",
+      "title": "Koneswaram temple of Trincomalee 01.jpg",
+      "artist": "Dr.S.Rajivraja",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Koneswaram_temple_of_Trincomalee_01.jpg"
+    },
+    "sriMahaBodhi": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/SL_Anuradhapura_asv2020-01_img01_Jaya_Sri_Maha_Bodhi.jpg/1280px-SL_Anuradhapura_asv2020-01_img01_Jaya_Sri_Maha_Bodhi.jpg",
+      "title": "SL Anuradhapura asv2020-01 img01 Jaya Sri Maha Bodhi.jpg",
+      "artist": "A.Savin",
+      "license": "FAL",
+      "licenseUrl": "http://artlibre.org/licence/lal/en",
+      "page": "https://commons.wikimedia.org/wiki/File:SL_Anuradhapura_asv2020-01_img01_Jaya_Sri_Maha_Bodhi.jpg"
+    },
+    "ruwanwelisaya": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg/1280px-SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg",
+      "title": "SL Anuradhapura asv2020-01 img11 Ruwanwelisaya Stupa.jpg",
+      "artist": "A.Savin",
+      "license": "FAL",
+      "licenseUrl": "http://artlibre.org/licence/lal/en",
+      "page": "https://commons.wikimedia.org/wiki/File:SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg"
+    },
+    "kataragama": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kataragama_Maha_Devale.jpg/1280px-Kataragama_Maha_Devale.jpg",
+      "title": "Kataragama Maha Devale.jpg",
+      "artist": "Ghostface Buddha",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kataragama_Maha_Devale.jpg"
+    },
+    "gregoryLake": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Lake_Gregory_1.jpg/1280px-Lake_Gregory_1.jpg",
+      "title": "Lake Gregory 1.jpg",
+      "artist": "Dan arndt",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Gregory_1.jpg"
+    },
+    "knuckles": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/The_Knuckles_Mountain_Range.jpg/1280px-The_Knuckles_Mountain_Range.jpg",
+      "title": "The Knuckles Mountain Range.jpg",
+      "artist": "Nethupa Lekamge",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Knuckles_Mountain_Range.jpg"
+    },
+    "kanneliya": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Kanneliya_rain_forest.jpg/1280px-Kanneliya_rain_forest.jpg",
+      "title": "Kanneliya rain forest.jpg",
+      "artist": "Asith costa",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kanneliya_rain_forest.jpg"
+    },
+    "kanneliyaFalls": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Waterfall_in_kanneliya.jpg/1280px-Waterfall_in_kanneliya.jpg",
+      "title": "Waterfall in kanneliya.jpg",
+      "artist": "Leeno2001",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Waterfall_in_kanneliya.jpg"
     }
   },
   "gallery": [

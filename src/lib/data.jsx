@@ -15,7 +15,7 @@ async function getJSON(name) {
 }
 
 // Each page's text has its own file in data/pages/
-export const PAGES = ["common", "home", "about", "vehicles", "tours", "destinations", "contact", "credits"];
+export const PAGES = ["common", "home", "about", "vehicles", "tours", "destinations", "contact", "credits", "reviews"];
 
 // Tour package photos edited in the admin: { packageId: { img, gallery } }
 export const withPkPhotos = (packages, map) => !map ? packages
@@ -27,7 +27,7 @@ export async function loadPublished() {
   return {
     site, photos: photos.photos, gallery: photos.gallery, hero: photos.hero, vehicles: vehicles.vehicles,
     destinations: dest.destinations || [], destinationGroups: dest.groups || {}, tripStarts: dest.tripStarts || [],
-    packages: tours.packages || [], toursHelp: tours._help, reviews: reviews.reviews || [],
+    packages: tours.packages || [], toursHelp: tours._help, reviews: reviews.reviews || [], reviewsHelp: reviews._help,
     pages: Object.fromEntries(PAGES.map((p, i) => [p, pages[i]])),
   };
 }
@@ -49,6 +49,7 @@ export function DataProvider({ children }) {
               if (d.photos) data.photos = d.photos;
               if (d.gallery) data.gallery = d.gallery;
               if (d.hero) data.hero = d.hero;
+              if (Array.isArray(d.reviews)) data.reviews = d.reviews;
               if (d.pkPhotos) data.packages = withPkPhotos(data.packages, d.pkPhotos);
               Object.entries(d.files || {}).forEach(([p, blob]) => { files[p] = URL.createObjectURL(blob); });
             }

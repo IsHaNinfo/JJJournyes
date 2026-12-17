@@ -259,7 +259,7 @@ export default function TripMap() {
         <div className="tm-reviews">
           <h4><Icon n="star" />Traveller reviews{v ? `: ${v.name}` : ""}</h4>
           {vr.length ? vr.map((r, i) => (
-            <figure key={i} className="tm-review">
+            <figure key={r.id || i} className="tm-review">
               <div className="stars" aria-label={`${r.rating || 5} out of 5`}>{"★".repeat(r.rating || 5)}</div>
               <blockquote>{r.text}</blockquote>
               <figcaption>{r.name}{r.country ? `, ${r.country}` : ""}{r.route ? <small>{r.route}</small> : null}</figcaption>

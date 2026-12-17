@@ -7,7 +7,7 @@ import { useRevealObserver } from "./ui.jsx";
 
 export const NAV = [
   ["/", "Home"], ["/about", "About Us"], ["/vehicles", "Vehicles"],
-  ["/tours", "Tour Packages"], ["/destinations", "Destinations"], ["/contact", "Contact Us"],
+  ["/tours", "Tour Packages"], ["/destinations", "Destinations"], ["/reviews", "Reviews"], ["/contact", "Contact Us"],
 ];
 
 function Logo() {

@@ -32,7 +32,7 @@ const stamp = () => new Date().toISOString().slice(0, 16).replace("T", " ");
 const ACCEPT = "image/jpeg,image/png,image/webp,image/*";
 
 // Photo spots in the pages, found in data/pages/*.json ("image" and "images" fields)
-const PAGE_NAMES = { home: "Home page", about: "About Us page", vehicles: "Vehicles page", tours: "Tour Packages page", destinations: "Destinations page", contact: "Contact page", credits: "Photo Credits page" };
+const PAGE_NAMES = { home: "Home page", about: "About Us page", vehicles: "Vehicles page", tours: "Tour Packages page", destinations: "Destinations page", contact: "Contact page", credits: "Photo Credits page", reviews: "Reviews page" };
 // Vehicle photos are managed in the Vehicles tab, so they are never listed as page photos
 function pageSlots(pages = {}, vehicles = []) {
   const carKeys = new Set(vehicles.flatMap(v => (v.photos || []).map(p => p && p.src)).filter(Boolean));
@@ -49,6 +49,17 @@ function pageSlots(pages = {}, vehicles = []) {
   });
   return out.filter(([k]) => !carKeys.has(k));
 }
+// Customer reviews (data/reviews.json). Empty optional fields are left out.
+const REVIEW_FIELDS = ["id", "name", "country", "rating", "text", "photo", "date", "trip", "vehicle", "route"];
+const newReviewId = () => "r-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const normReview = r => {
+  const o = {};
+  REVIEW_FIELDS.forEach(k => {
+    if (k === "rating") o.rating = Math.max(1, Math.min(5, parseInt(r.rating, 10) || 5));
+    else { const v = String(r[k] ?? "").trim(); if (v || k === "name" || k === "text") o[k] = v; }
+  });
+  return o;
+};
 const pkMap = pkgs => Object.fromEntries(pkgs.map(p => [p.id, { img: p.img, gallery: [...(p.gallery || [])] }]));
 const keySlug = s => String(s).normalize("NFKD").replace(/\.[a-z0-9]+$/i, "").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").toLowerCase().slice(0, 40);
 
@@ -102,6 +113,16 @@ async function resize(file) {
   if (im.close) im.close();
   return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", 0.84));
 }
+// Square crop for review photos (customer portraits)
+async function resizeSquare(file, size = 480) {
+  const im = await decode(file);
+  const s = Math.min(im.width, im.height), out = Math.min(size, s);
+  const c = document.createElement("canvas"); c.width = c.height = out;
+  const ctx = c.getContext("2d"); ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, out, out);
+  if (im.close) im.close();
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", 0.86));
+}
 const guessView = name => /interior|inside|seat|cabin|dash/i.test(name) ? "interior" : /rear|back/i.test(name) ? "rear" : /side/i.test(name) ? "side" : /front/i.test(name) ? "front" : "other";
 
 const UploadIcon = () => <svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" /></svg>;
@@ -130,7 +151,7 @@ export default function Admin() {
   const R = useRef(null);                   // mutable admin state
   const [ready, setReady] = useState(false);
   const [loadErr, setLoadErr] = useState(null);
-  const [mode, setModeState] = useState(location.hash === "#photos" ? "photos" : location.hash === "#library" ? "library" : "vehicles");
+  const [mode, setModeState] = useState(location.hash === "#photos" ? "photos" : location.hash === "#library" ? "library" : location.hash === "#reviews" ? "reviews" : "vehicles");
   const [section, setSection] = useState("hero");
   const [saving, setSaving] = useState(false);
   const [toastS, setToastS] = useState(null);
@@ -149,11 +170,12 @@ export default function Admin() {
 
   /* ---------- State helpers ---------- */
   const st = R.current;
-  const freshDraft = () => ({ vehicles: clone(R.current.live), files: {}, photos: clone(R.current.liveSite.photos), gallery: clone(R.current.liveSite.gallery), hero: clone(R.current.liveSite.hero), pkPhotos: clone(R.current.livePk) });
+  const freshDraft = () => ({ vehicles: clone(R.current.live), files: {}, photos: clone(R.current.liveSite.photos), gallery: clone(R.current.liveSite.gallery), hero: clone(R.current.liveSite.hero), pkPhotos: clone(R.current.livePk), reviews: clone(R.current.liveReviews) });
   const vehiclesDirty = () => JSON.stringify(R.current.draft.vehicles.map(normalize)) !== JSON.stringify(R.current.live);
   const siteDirty = () => ["photos", "gallery", "hero"].some(k => JSON.stringify(R.current.draft[k]) !== JSON.stringify(R.current.liveSite[k]));
   const pkDirty = () => JSON.stringify(R.current.draft.pkPhotos) !== JSON.stringify(R.current.livePk);
-  const isDirty = () => vehiclesDirty() || siteDirty() || pkDirty();
+  const reviewsDirty = () => JSON.stringify(R.current.draft.reviews.map(normReview)) !== JSON.stringify(R.current.liveReviews);
+  const isDirty = () => vehiclesDirty() || siteDirty() || pkDirty() || reviewsDirty();
   const save = now => {
     clearTimeout(saveT.current);
     const run = () => (isDirty() ? idbPut("draft", R.current.draft) : idbDel("draft"))
@@ -163,7 +185,7 @@ export default function Admin() {
     setSaving(true);
     saveT.current = setTimeout(run, 350);
   };
-  const usedPaths = () => { const d = R.current.draft; return new Set([...d.vehicles.flatMap(v => (v.photos || []).map(p => p.src)), ...Object.values(d.photos).map(p => p.src)]); };
+  const usedPaths = () => { const d = R.current.draft; return new Set([...d.vehicles.flatMap(v => (v.photos || []).map(p => p.src)), ...Object.values(d.photos).map(p => p.src), ...d.reviews.map(r => r.photo).filter(Boolean)]); };
   const cleanupFiles = () => {
     const used = usedPaths(), d = R.current.draft, c = urlCache.current;
     Object.keys(d.files).forEach(k => { if (!used.has(k)) { delete d.files[k]; if (c[k]) { URL.revokeObjectURL(c[k]); delete c[k]; } } });
@@ -185,6 +207,7 @@ export default function Admin() {
         liveSite: { photos: clone(pub.photos || {}), gallery: clone(pub.gallery || []), hero: clone(pub.hero || []) },
         DEST: pub.destinations || [], PKGS: pub.packages || [], PAGE_SLOTS: pageSlots(pub.pages, pub.vehicles || []),
         livePk: pkMap(pub.packages || []), toursHelp: pub.toursHelp,
+        liveReviews: (pub.reviews || []).map(r => normReview({ ...r, id: r.id || newReviewId() })), reviewsHelp: pub.reviewsHelp,
       };
       R.current.draft = freshDraft();
       try {
@@ -193,6 +216,7 @@ export default function Admin() {
           R.current.draft = Object.assign(freshDraft(), { vehicles: d.vehicles, files: d.files || {} },
             d.photos ? { photos: d.photos } : {}, d.gallery ? { gallery: d.gallery } : {}, d.hero ? { hero: d.hero } : {});
           // Keep saved package photos only for packages that still exist
+          if (Array.isArray(d.reviews)) R.current.draft.reviews = d.reviews;
           if (d.pkPhotos) Object.keys(R.current.draft.pkPhotos).forEach(id => { if (d.pkPhotos[id]) R.current.draft.pkPhotos[id] = d.pkPhotos[id]; });
           if (!isDirty()) { R.current.draft = freshDraft(); await idbDel("draft"); }
           else toast("Loaded your unpublished draft");
@@ -201,6 +225,7 @@ export default function Admin() {
         toast("This browser can't keep drafts, so changes will be lost if you close the page. Publish before leaving.", true);
       }
       R.current.sel = (R.current.draft.vehicles[0] || {}).id || null;
+      R.current.selR = (R.current.draft.reviews[0] || {}).id || null;
       setReady(true);
     })();
   }, []);
@@ -339,6 +364,38 @@ export default function Admin() {
   };
   const undoKey = key => { draft.photos[key] = clone(st.liveSite.photos[key]); cleanupFiles(); save(); };
 
+  /* ---------- Reviews ---------- */
+  const initialsOf = name => String(name || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "?";
+  const curR = () => draft.reviews.find(r => r.id === st.selR);
+  const addReview = () => {
+    const r = { id: newReviewId(), name: "", country: "", rating: 5, text: "" };
+    draft.reviews.unshift(r); st.selR = r.id; save();
+    setTimeout(() => { const f = document.getElementById("r-name"); if (f) f.focus(); scrollToEditor(); }, 30);
+  };
+  const moveReview = (i, d) => {
+    const j = i + d; if (j < 0 || j >= draft.reviews.length) return;
+    [draft.reviews[i], draft.reviews[j]] = [draft.reviews[j], draft.reviews[i]]; save();
+  };
+  const setR = (r, k, val) => { r[k] = val; save(); };
+  const removeReview = r => {
+    if (!confirm(`Remove the review by "${r.name || "this customer"}"? It will disappear from the website when you publish.`)) return;
+    const i = draft.reviews.indexOf(r);
+    draft.reviews.splice(i, 1); cleanupFiles();
+    st.selR = (draft.reviews[i] || draft.reviews[i - 1] || {}).id || null;
+    save(); toast("Review removed (not published yet)");
+  };
+  const setReviewPhoto = async (r, file) => {
+    if (file.size > 30 * 1024 * 1024) { toast("That photo is larger than 30 MB.", true); return; }
+    try {
+      setProgress("Processing photo...");
+      const blob = await resizeSquare(file);
+      const path = `images/reviews/${r.id}-${Date.now().toString(36)}.jpg`;
+      draft.files[path] = blob; r.photo = path; cleanupFiles(); save(); toast("Photo added");
+    } catch { toast("This photo format can't be read here; use JPG or PNG.", true); }
+    setProgress("");
+  };
+  const removeReviewPhoto = r => { delete r.photo; cleanupFiles(); save(); };
+
   /* ---------- Tour package photos (first photo = card photo, the rest = details gallery) ---------- */
   const pkList = id => { const m = draft.pkPhotos[id]; return m ? [m.img, ...m.gallery].filter(Boolean) : []; };
   const pkSet = (id, arr) => { draft.pkPhotos[id] = { img: arr[0] || "", gallery: arr.slice(1) }; };
@@ -412,7 +469,7 @@ export default function Admin() {
 
   /* ---------- Discard / preview ---------- */
   const discard = async () => {
-    if (!confirm("Discard all unpublished changes (vehicles, website photos and tour package photos) and go back to the published website?")) return;
+    if (!confirm("Discard all unpublished changes (vehicles, website photos, tour package photos and reviews) and go back to the published website?")) return;
     st.draft = freshDraft();
     Object.values(urlCache.current).forEach(u => URL.revokeObjectURL(u)); urlCache.current = {};
     if (!st.draft.vehicles.some(v => v.id === st.sel)) st.sel = (st.draft.vehicles[0] || {}).id || null;
@@ -421,7 +478,7 @@ export default function Admin() {
   const preview = async () => {
     const w = window.open("about:blank", "_blank");
     await save(true);
-    const page = asset(mode === "vehicles" ? "vehicles" : "");
+    const page = asset(mode === "vehicles" ? "vehicles" : mode === "reviews" ? "reviews" : "");
     const url = isDirty() ? page + "?preview=1" : page;
     if (w) w.location.href = url; else location.href = url;
   };
@@ -432,12 +489,19 @@ export default function Admin() {
     draft.vehicles.forEach((v, i) => { if (!String(v.name || "").trim()) problems.push(`Vehicle ${i + 1} has no name.`); });
     const ids = draft.vehicles.map(v => v.id);
     if (new Set(ids).size !== ids.length) problems.push("Two vehicles have the same page address.");
-    if (problems.length) { toast(problems.join(" "), true); const bad = draft.vehicles.find(v => !String(v.name || "").trim()); if (bad) { st.sel = bad.id; setMode("vehicles"); rerender(); } return false; }
+    draft.reviews.forEach((r, i) => { if (!String(r.name || "").trim() || !String(r.text || "").trim()) problems.push(`Review ${i + 1} needs a name and review text.`); });
+    if (problems.length) {
+      toast(problems.join(" "), true);
+      const bad = draft.vehicles.find(v => !String(v.name || "").trim()), badR = draft.reviews.find(r => !String(r.name || "").trim() || !String(r.text || "").trim());
+      if (bad) { st.sel = bad.id; setMode("vehicles"); } else if (badR) { st.selR = badR.id; setMode("reviews"); }
+      rerender(); return false;
+    }
     return true;
   };
   const outFiles = () => {
     const out = [];
     if (vehiclesDirty()) out.push(["data/vehicles.json", JSON.stringify({ _note: `Vehicle list. Edit with the admin page (/admin). Blank specifications show as "Ask us". Last published: ${stamp()}`, vehicles: draft.vehicles.map(normalize) }, null, 2) + "\n"]);
+    if (reviewsDirty()) out.push(["data/reviews.json", JSON.stringify({ _help: st.reviewsHelp, reviews: draft.reviews.map(normReview) }, null, 2) + "\n"]);
     if (pkDirty()) out.push(["data/tours.json", JSON.stringify({ _help: st.toursHelp, packages: withPkPhotos(st.PKGS, draft.pkPhotos) }, null, 2) + "\n"]);
     if (siteDirty()) out.push(["data/photos.json", JSON.stringify({ _note: `Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: ${stamp()}`, photos: draft.photos, gallery: draft.gallery, hero: draft.hero }, null, 2) + "\n"]);
     return out;
@@ -447,7 +511,7 @@ export default function Admin() {
     const folders = [...new Set(imgs.map(([p]) => p.split("/").slice(0, -1).join("/")))];
     return andList(data.map(([n]) => n).concat(folders.map(f => `the ${f} folder`)));
   };
-  const summary = imgs => andList([vehiclesDirty() ? "the vehicle list" : "", siteDirty() ? "the website photos" : "", pkDirty() ? "the tour package photos" : "", imgs.length ? `${imgs.length} new photo file${imgs.length > 1 ? "s" : ""}` : ""].filter(Boolean));
+  const summary = imgs => andList([vehiclesDirty() ? "the vehicle list" : "", siteDirty() ? "the website photos" : "", pkDirty() ? "the tour package photos" : "", reviewsDirty() ? "the reviews" : "", imgs.length ? `${imgs.length} new photo file${imgs.length > 1 ? "s" : ""}` : ""].filter(Boolean));
   const openPublish = () => { if (!isDirty()) { toast("There are no changes to publish."); return; } if (validate()) setDlg("publish"); };
 
   const publishZip = async () => {
@@ -485,7 +549,7 @@ export default function Admin() {
       for (const [path, text] of data) await writePath(dir, path, text);
       st.live = draft.vehicles.map(normalize);
       st.liveSite = { photos: clone(draft.photos), gallery: clone(draft.gallery), hero: clone(draft.hero) };
-      st.PKGS = withPkPhotos(st.PKGS, draft.pkPhotos); st.livePk = clone(draft.pkPhotos);
+      st.PKGS = withPkPhotos(st.PKGS, draft.pkPhotos); st.livePk = clone(draft.pkPhotos); st.liveReviews = draft.reviews.map(normReview);
       st.draft = freshDraft();
       await save(true);
       setDlg({ done: <><p>Saved into the folder "{dir.name}": {what}.</p>
@@ -665,6 +729,52 @@ export default function Admin() {
     );
   })();
 
+  const reviewEditor = (() => {
+    const r = curR();
+    if (!r) return <div className="adm-card adm-empty"><h2>No review selected</h2><p>Click <b>+ Add Review</b> to add a customer review. Only add real reviews from your customers.</p></div>;
+    return (<>
+      <section className="adm-card">
+        <h2>Customer review</h2>
+        <p className="hint">Add reviews your customers sent you (WhatsApp, email, Facebook). They show on the Reviews page and the home page, in the order of the list. Only publish a customer's name and photo with their permission.</p>
+        <div className="rv-photo">
+          {r.photo ? <img src={photoURL(r.photo, true)} alt="" /> : <span className="ini">{initialsOf(r.name)}</span>}
+          <div>
+            <b>Customer photo</b> <span className="opt">(optional)</span>
+            <p className="help">A square crop is made automatically. Without a photo, the customer's initials are shown.</p>
+            <div className="btn-row">
+              <label className="btn btn-line btn-sm">{r.photo ? "Change photo" : "Upload photo"}<input type="file" accept={ACCEPT} hidden onChange={e => { if (e.target.files.length) setReviewPhoto(r, e.target.files[0]); e.target.value = ""; }} /></label>
+              {r.photo && <button className="btn btn-danger btn-sm" onClick={() => removeReviewPhoto(r)}>Remove photo</button>}
+            </div>
+          </div>
+        </div>
+        <div className={`progress${progress ? " show" : ""}`} role="status" aria-live="polite">{progress}</div>
+        <div className="adm-grid" style={{ marginTop: 20 }}>
+          <div className="field"><label htmlFor="r-name">Customer name *</label><input id="r-name" value={r.name || ""} placeholder="e.g. Anna M." onChange={e => setR(r, "name", e.target.value)} /></div>
+          <div className="field"><label htmlFor="r-country">Country</label><input id="r-country" value={r.country || ""} list="rv-countries" placeholder="e.g. Germany" onChange={e => setR(r, "country", e.target.value)} /></div>
+          <div className="field"><span className="lbl" id="r-rating-l">Star rating *</span>
+            <div className="rv-rate" role="radiogroup" aria-labelledby="r-rating-l">{[1, 2, 3, 4, 5].map(n => (
+              <button key={n} type="button" role="radio" aria-checked={(r.rating || 5) === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} className={n <= (r.rating || 5) ? "on" : ""} onClick={() => setR(r, "rating", n)}>★</button>))}
+              <span>{r.rating || 5} / 5</span></div></div>
+          <div className="field full"><label htmlFor="r-text">Review *</label><textarea id="r-text" rows={5} value={r.text || ""} placeholder="The customer's own words" onChange={e => setR(r, "text", e.target.value)} /></div>
+          <div className="field"><label htmlFor="r-date">Travel month</label><input id="r-date" type="month" value={r.date || ""} onChange={e => setR(r, "date", e.target.value)} /></div>
+          <div className="field span2"><label htmlFor="r-trip">Tour or service</label><input id="r-trip" value={r.trip || ""} list="rv-trips" placeholder="e.g. Sri Lanka Round Tour" onChange={e => setR(r, "trip", e.target.value)} /></div>
+          <div className="field"><label htmlFor="r-vehicle">Vehicle</label>
+            <select id="r-vehicle" value={r.vehicle || ""} onChange={e => setR(r, "vehicle", e.target.value)}>
+              <option value="">Not specified</option>{draft.vehicles.map(v => <option key={v.id} value={v.id}>{v.name || v.id}</option>)}
+            </select><span className="help">Also shows the review in the trip planner for this vehicle.</span></div>
+          <div className="field span2"><label htmlFor="r-route">Route</label><input id="r-route" value={r.route || ""} placeholder="e.g. Airport → Kandy → Ella" onChange={e => setR(r, "route", e.target.value)} /></div>
+        </div>
+        <datalist id="rv-trips">{st.PKGS.map(p => <option key={p.id}>{p.title}</option>)}<option>Airport transfer</option><option>Private vehicle hire</option></datalist>
+        <datalist id="rv-countries">{["Sri Lanka", "United Kingdom", "Germany", "France", "Netherlands", "Australia", "India", "United States", "Canada", "Italy", "Switzerland", "Russia", "China", "Japan", "Maldives"].map(c => <option key={c}>{c}</option>)}</datalist>
+      </section>
+      <section className="adm-card danger">
+        <h2>Remove review</h2>
+        <p className="hint">Removes this review from the website when you publish.</p>
+        <button className="btn btn-danger" onClick={() => removeReview(r)}>Remove this review</button>
+      </section>
+    </>);
+  })();
+
   const libKeys = Object.keys(draft.photos);
   const LIB_FILTERS = [
     ["all", "All photos", libKeys],
@@ -729,6 +839,7 @@ export default function Admin() {
             <button role="tab" className={mode === "vehicles" ? "on" : ""} aria-selected={mode === "vehicles"} onClick={() => setMode("vehicles")}>Vehicles</button>
             <button role="tab" className={mode === "photos" ? "on" : ""} aria-selected={mode === "photos"} onClick={() => setMode("photos")}>Website Photos</button>
             <button role="tab" className={mode === "library" ? "on" : ""} aria-selected={mode === "library"} onClick={() => setMode("library")}>Photo Library</button>
+            <button role="tab" className={mode === "reviews" ? "on" : ""} aria-selected={mode === "reviews"} onClick={() => setMode("reviews")}>Reviews</button>
           </div>
           {mode === "vehicles" ? (<div>
             <h2>Vehicles</h2>
@@ -747,6 +858,22 @@ export default function Admin() {
                 </div>);
             }) : <p style={{ color: "var(--muted)", padding: 6 }}>No vehicles yet.</p>}</div>
             <button className="btn btn-primary btn-block" onClick={addVehicle}>+ Add Vehicle</button>
+          </div>) : mode === "reviews" ? (<div>
+            <h2>Reviews</h2>
+            <div className="adm-list">{draft.reviews.length ? draft.reviews.map((x, i) => {
+              const pick = () => { st.selR = x.id; rerender(); scrollToEditor(); };
+              return (
+                <div key={x.id} className={`adm-item${x.id === st.selR ? " on" : ""}`} role="button" tabIndex={0} aria-pressed={x.id === st.selR}
+                  onClick={pick} onKeyDown={e => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); pick(); } }}>
+                  {x.photo ? <img className="th rv" src={photoURL(x.photo, true)} alt="" /> : <span className="th rv ini">{initialsOf(x.name)}</span>}
+                  <span><b>{x.name || "New review"}</b><small className="nodot rv-stars">{"★".repeat(x.rating || 5)}{x.country ? " · " + x.country : ""}</small></span>
+                  <span className="mv">
+                    <button disabled={!i} aria-label="Move up" onClick={e => { e.stopPropagation(); moveReview(i, -1); }}>&#9650;</button>
+                    <button disabled={i >= draft.reviews.length - 1} aria-label="Move down" onClick={e => { e.stopPropagation(); moveReview(i, 1); }}>&#9660;</button>
+                  </span>
+                </div>);
+            }) : <p style={{ color: "var(--muted)", padding: 6 }}>No reviews yet.</p>}</div>
+            <button className="btn btn-primary btn-block" onClick={addReview}>+ Add Review</button>
           </div>) : mode === "library" ? (<div>
             <h2>Photo Library</h2>
             <div className="adm-list">{LIB_FILTERS.map(([id, name, list]) => (
@@ -765,7 +892,7 @@ export default function Admin() {
               </div>))}</div>
           </div>)}
         </aside>
-        <main className="adm-main" ref={editorRef}>{mode === "vehicles" ? vehicleEditor : mode === "library" ? libraryEditor : siteEditor}</main>
+        <main className="adm-main" ref={editorRef}>{mode === "vehicles" ? vehicleEditor : mode === "library" ? libraryEditor : mode === "reviews" ? reviewEditor : siteEditor}</main>
       </div>
 
       <div className={`adm-dialog${dlg === "publish" ? " open" : ""}`} role="dialog" aria-modal="true" aria-label="Publish your changes" onClick={e => { if (e.target === e.currentTarget) setDlg(null); }}>
