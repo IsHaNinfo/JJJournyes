@@ -32,7 +32,7 @@ const stamp = () => new Date().toISOString().slice(0, 16).replace("T", " ");
 const ACCEPT = "image/jpeg,image/png,image/webp,image/*";
 
 // Photo spots in the pages, found in data/pages/*.json ("image" and "images" fields)
-const PAGE_NAMES = { home: "Home page", about: "About Us page", vehicles: "Vehicles page", tours: "Tour Packages page", destinations: "Destinations page", contact: "Contact page", credits: "Photo Credits page", reviews: "Reviews page" };
+const PAGE_NAMES = { home: "Home page", about: "About Us page", vehicles: "Vehicles page", tours: "Tour Packages page", destinations: "Destinations page", contact: "Contact page", reviews: "Reviews page" };
 // Vehicle photos are managed in the Vehicles tab, so they are never listed as page photos
 function pageSlots(pages = {}, vehicles = []) {
   const carKeys = new Set(vehicles.flatMap(v => (v.photos || []).map(p => p && p.src)).filter(Boolean));
@@ -822,7 +822,7 @@ export default function Admin() {
           const p = draft.photos[k], u = uses(k), locked = fileUses(k).length > 0;
           return (
             <div className="ph-card" key={k}>
-              <div className="im"><img src={photoURL(k, true)} alt="" loading="lazy" />{isNewFile(k) && <span className="new-tag">New</span>}{!isLocal(k) && <span className="main-tag" title="From Wikimedia Commons, credited on the Photo Credits page">Commons</span>}</div>
+              <div className="im"><img src={photoURL(k, true)} alt="" loading="lazy" />{isNewFile(k) && <span className="new-tag">New</span>}{!isLocal(k) && <span className="main-tag" title="From Wikimedia Commons">Commons</span>}</div>
               <div className="meta2">
                 <input key={k} defaultValue={k} aria-label="Photo name" title={locked ? "Used in the page files, so it can't be renamed here" : "Photo name (used in the page files)"} readOnly={locked}
                   onBlur={e => renameKey(k, e.target.value)} onKeyDown={e => { if (e.key === "Enter") e.target.blur(); }} className="keyname" />

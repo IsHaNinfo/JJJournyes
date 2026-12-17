@@ -11,7 +11,6 @@ import Tours from "./pages/Tours.jsx";
 import Destinations from "./pages/Destinations.jsx";
 import Contact from "./pages/Contact.jsx";
 import ReviewsPage from "./pages/Reviews.jsx";
-import Credits from "./pages/Credits.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 // The admin page is loaded only when someone opens /admin
@@ -43,7 +42,6 @@ function Site() {
           <Route path="destinations" element={<Destinations />} />
           <Route path="reviews" element={<ReviewsPage />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="credits" element={<Credits />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

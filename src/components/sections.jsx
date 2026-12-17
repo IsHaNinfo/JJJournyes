@@ -429,17 +429,6 @@ export function Gallery() {
   );
 }
 
-/* ---------- Photo credits (Wikimedia Commons photos only) ---------- */
-export function Credits() {
-  const { photos } = useData();
-  return (
-    <div className="credits">{Object.entries(photos).filter(([, p]) => p.page).map(([k, p]) => (
-      <div className="credit" key={k}><Img k={k} alt={p.title} sizes="96px" />
-        <div><b>{p.title}</b><br />By {p.artist || "Unknown"}, {p.licenseUrl ? <a href={p.licenseUrl} target="_blank" rel="noopener">{p.license}</a> : p.license}, via <a href={p.page} target="_blank" rel="noopener">Wikimedia Commons</a></div>
-      </div>))}
-    </div>
-  );
-}
 
 export function MapEmbed() {
   const { S } = useData();

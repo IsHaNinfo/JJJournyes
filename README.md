@@ -52,7 +52,6 @@ All content lives in `public/data/` (on the web host: `data/`). Each file starts
 | `pages/reviews.json` | Reviews page text |
 | `pages/destinations.json` | Destinations page text |
 | `pages/contact.json` | Contact page text |
-| `pages/credits.json` | Photo Credits page text |
 | `pages/common.json` | Shared text: booking steps, "Why choose us" features, footer |
 
 Each page file has `seo` (browser tab title and Google description), `hero` (top banner) and one

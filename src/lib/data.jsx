@@ -15,7 +15,7 @@ async function getJSON(name) {
 }
 
 // Each page's text has its own file in data/pages/
-export const PAGES = ["common", "home", "about", "vehicles", "tours", "destinations", "contact", "credits", "reviews"];
+export const PAGES = ["common", "home", "about", "vehicles", "tours", "destinations", "contact", "reviews"];
 
 // Tour package photos edited in the admin: { packageId: { img, gallery } }
 export const withPkPhotos = (packages, map) => !map ? packages

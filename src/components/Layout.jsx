@@ -126,7 +126,6 @@ export default function Layout() {
       </div>
       <div className="container foot-bottom">
         <span>&copy; {new Date().getFullYear()} {S.name}. All rights reserved.</span>
-        <span><Link to="/credits">Photo credits</Link></span>
       </div>
     </footer>
 
