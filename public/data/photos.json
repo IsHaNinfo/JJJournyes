@@ -1,5 +1,5 @@
 {
-  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-17 13:13",
+  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-17 13:19",
   "photos": {
     "ella": {
       "src": "images/site/360-f-282917078-wq0zv6tf-mxhfiacw0.jpg",
@@ -1020,6 +1020,11 @@
     },
     "own_mxrkre0q12": {
       "src": "images/site/day-tour-240814-7sykr2-mxrkre0q0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrl5lnj14": {
+      "src": "images/site/eab551c472de16df9f3af59e-mxrl5lnj0.jpg",
       "title": "",
       "caption": ""
     }
