@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Rich, useData, usePageText } from "../lib/data.jsx";
+import { Rich, asset, useData, usePageText } from "../lib/data.jsx";
 import { FbIcon, Icon, IgIcon, WaIcon } from "../lib/icons.jsx";
 import { useUi } from "./Modals.jsx";
 import { Chips, Img } from "./ui.jsx";
@@ -304,23 +304,21 @@ export function Steps() {
 }
 
 /* ---------- Reviews (only real reviews from data/reviews.json, added on the admin page) ---------- */
-const reviewDate = d => { const m = /^(\d{4})-(\d{2})/.exec(d || ""); return m ? new Date(+m[1], +m[2] - 1, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : d || ""; };
 export function Stars({ n = 5, className = "stars" }) {
   const r = Math.max(1, Math.min(5, Math.round(n)));
   return <span className={className} role="img" aria-label={`${r} out of 5 stars`}>{"★".repeat(r)}<span className="off">{"★".repeat(5 - r)}</span></span>;
 }
 export function ReviewCard({ r }) {
   const { srcOf } = useData();
-  const initials = String(r.name || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
-  const meta = [r.trip, reviewDate(r.date)].filter(Boolean).join(" · ");
   return (
     <figure className="review reveal">
       <span className="q" aria-hidden="true">&ldquo;</span>
       <Stars n={r.rating || 5} />
       <blockquote><p>{r.text}</p></blockquote>
       <figcaption className="who">
-        {r.photo ? <img className="avatar" src={srcOf(r.photo, 500)} alt="" loading="lazy" /> : <span className="avatar ini" aria-hidden="true">{initials}</span>}
-        <span><b>{r.name}</b>{r.country && <small><Icon n="pin" />{r.country}</small>}{meta && <small className="trip">{meta}</small>}</span>
+        <img className="avatar" src={r.photo ? srcOf(r.photo, 500) : asset("images/review-avatar.svg")} alt="" loading="lazy"
+          onError={e => { const d = asset("images/review-avatar.svg"); if (!e.currentTarget.src.endsWith("review-avatar.svg")) e.currentTarget.src = d; }} />
+        <span><b>{r.name}</b>{r.country && <small><Icon n="pin" />{r.country}</small>}</span>
       </figcaption>
     </figure>
   );
@@ -350,10 +348,45 @@ export function ReviewSummary() {
     </div>
   );
 }
-export function Reviews({ limit, invite }) {
+/* sortable: visitors choose the order (Reviews page). "Recommended" = the order set on the admin page. */
+const REVIEW_SORTS = [
+  ["recommended", "Recommended"],
+  ["newest", "Newest first"],
+  ["high", "Highest rating"],
+  ["low", "Lowest rating"],
+];
+function sortReviews(list, by) {
+  const rows = list.map((r, i) => ({ r, i, n: Number(r.rating) || 5 }));
+  const cmp = {
+    newest: (a, b) => (b.r.added || "").localeCompare(a.r.added || "") || a.i - b.i,
+    high: (a, b) => b.n - a.n || a.i - b.i,
+    low: (a, b) => a.n - b.n || a.i - b.i,
+  }[by];
+  return (cmp ? rows.sort(cmp) : rows).map(x => x.r);
+}
+/* limit = fixed number (home page). pageSize = show that many first, then a "Show More Reviews" button (Reviews page). */
+export function Reviews({ limit, invite, sortable = false, pageSize }) {
   const { reviews } = useData();
+  const [by, setBy] = useState("recommended");
+  const [shown, setShown] = useState(pageSize || 0);
   if (!reviews || !reviews.length) return <ReviewInvite d={invite} />;
-  return <div className="reviews">{reviews.slice(0, limit || reviews.length).map((r, i) => <ReviewCard key={r.id || i} r={r} />)}</div>;
+  const sorted = sortReviews(reviews, sortable ? by : "recommended");
+  const count = limit || (pageSize ? Math.min(shown, sorted.length) : sorted.length);
+  const list = sorted.slice(0, count), left = sorted.length - count;
+  return (<>
+    {sortable && reviews.length > 1 && <div className="review-sort reveal">
+      <label htmlFor="review-sort">Sort by</label>
+      <select id="review-sort" value={by} onChange={e => { setBy(e.target.value); if (pageSize) setShown(pageSize); }}>
+        {REVIEW_SORTS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+      </select>
+    </div>}
+    <div className="reviews" id="review-list" aria-live="polite">{list.map((r, i) => <ReviewCard key={r.id || i} r={r} />)}</div>
+    {pageSize && !limit && sorted.length > pageSize && <div className="btn-row mt-40" style={{ justifyContent: "center" }}>
+      {left > 0
+        ? <button className="btn btn-primary" aria-controls="review-list" onClick={() => setShown(n => n + pageSize)}>Show More Reviews ({left})<Icon n="arrow" /></button>
+        : <button className="btn btn-line" aria-controls="review-list" onClick={() => { setShown(pageSize); document.getElementById("review-list")?.scrollIntoView({ block: "start" }); }}>Show Fewer Reviews<Icon n="up" /></button>}
+    </div>}
+  </>);
 }
 
 /* ---------- Home photo gallery ---------- */

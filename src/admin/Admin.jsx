@@ -50,7 +50,7 @@ function pageSlots(pages = {}, vehicles = []) {
   return out.filter(([k]) => !carKeys.has(k));
 }
 // Customer reviews (data/reviews.json). Empty optional fields are left out.
-const REVIEW_FIELDS = ["id", "name", "country", "rating", "text", "photo", "date", "trip", "vehicle", "route"];
+const REVIEW_FIELDS = ["id", "name", "country", "rating", "text", "photo", "added"];   // added = date the review was added (for "Newest first")
 const newReviewId = () => "r-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const normReview = r => {
   const o = {};
@@ -60,6 +60,14 @@ const normReview = r => {
   });
   return o;
 };
+// Every country (ISO 3166 codes), named in English by the browser; Sri Lanka first
+const ISO = "AF AX AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BQ BA BW BR IO VG BN BG BF BI CV KH CM CA KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF KP MK MP NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA KR SS ES BL SH KN LC MF PM VC SD SR SJ SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UY VI UZ VU VA VE VN WF EH YE ZM ZW".split(" ");
+const COUNTRIES = (() => {
+  let names;
+  try { const dn = new Intl.DisplayNames(["en"], { type: "region" }); names = ISO.map(c => dn.of(c)).filter(n => n && n !== "LK"); }
+  catch { names = ["Australia", "Canada", "China", "France", "Germany", "India", "Italy", "Japan", "Maldives", "Netherlands", "Russia", "Switzerland", "United Kingdom", "United States"]; }
+  return ["Sri Lanka", ...[...new Set(names)].filter(n => n !== "Sri Lanka").sort((a, b) => a.localeCompare(b))];
+})();
 const pkMap = pkgs => Object.fromEntries(pkgs.map(p => [p.id, { img: p.img, gallery: [...(p.gallery || [])] }]));
 const keySlug = s => String(s).normalize("NFKD").replace(/\.[a-z0-9]+$/i, "").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").toLowerCase().slice(0, 40);
 
@@ -365,10 +373,9 @@ export default function Admin() {
   const undoKey = key => { draft.photos[key] = clone(st.liveSite.photos[key]); cleanupFiles(); save(); };
 
   /* ---------- Reviews ---------- */
-  const initialsOf = name => String(name || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "?";
   const curR = () => draft.reviews.find(r => r.id === st.selR);
   const addReview = () => {
-    const r = { id: newReviewId(), name: "", country: "", rating: 5, text: "" };
+    const r = { id: newReviewId(), name: "", country: "", rating: 5, text: "", added: new Date().toISOString().slice(0, 10) };
     draft.reviews.unshift(r); st.selR = r.id; save();
     setTimeout(() => { const f = document.getElementById("r-name"); if (f) f.focus(); scrollToEditor(); }, 30);
   };
@@ -737,10 +744,10 @@ export default function Admin() {
         <h2>Customer review</h2>
         <p className="hint">Add reviews your customers sent you (WhatsApp, email, Facebook). They show on the Reviews page and the home page, in the order of the list. Only publish a customer's name and photo with their permission.</p>
         <div className="rv-photo">
-          {r.photo ? <img src={photoURL(r.photo, true)} alt="" /> : <span className="ini">{initialsOf(r.name)}</span>}
+          <img src={r.photo ? photoURL(r.photo, true) : asset("images/review-avatar.svg")} alt="" />
           <div>
             <b>Customer photo</b> <span className="opt">(optional)</span>
-            <p className="help">A square crop is made automatically. Without a photo, the customer's initials are shown.</p>
+            <p className="help">A square crop is made automatically. Without a photo, a standard placeholder picture is shown.</p>
             <div className="btn-row">
               <label className="btn btn-line btn-sm">{r.photo ? "Change photo" : "Upload photo"}<input type="file" accept={ACCEPT} hidden onChange={e => { if (e.target.files.length) setReviewPhoto(r, e.target.files[0]); e.target.value = ""; }} /></label>
               {r.photo && <button className="btn btn-danger btn-sm" onClick={() => removeReviewPhoto(r)}>Remove photo</button>}
@@ -750,22 +757,17 @@ export default function Admin() {
         <div className={`progress${progress ? " show" : ""}`} role="status" aria-live="polite">{progress}</div>
         <div className="adm-grid" style={{ marginTop: 20 }}>
           <div className="field"><label htmlFor="r-name">Customer name *</label><input id="r-name" value={r.name || ""} placeholder="e.g. Anna M." onChange={e => setR(r, "name", e.target.value)} /></div>
-          <div className="field"><label htmlFor="r-country">Country</label><input id="r-country" value={r.country || ""} list="rv-countries" placeholder="e.g. Germany" onChange={e => setR(r, "country", e.target.value)} /></div>
+          <div className="field"><label htmlFor="r-country">Country</label><select id="r-country" value={r.country || ""} onChange={e => setR(r, "country", e.target.value)}>
+            <option value="">Choose a country</option>
+            {r.country && !COUNTRIES.includes(r.country) && <option value={r.country}>{r.country}</option>}
+            {COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
+          </select></div>
           <div className="field"><span className="lbl" id="r-rating-l">Star rating *</span>
             <div className="rv-rate" role="radiogroup" aria-labelledby="r-rating-l">{[1, 2, 3, 4, 5].map(n => (
               <button key={n} type="button" role="radio" aria-checked={(r.rating || 5) === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} className={n <= (r.rating || 5) ? "on" : ""} onClick={() => setR(r, "rating", n)}>★</button>))}
               <span>{r.rating || 5} / 5</span></div></div>
           <div className="field full"><label htmlFor="r-text">Review *</label><textarea id="r-text" rows={5} value={r.text || ""} placeholder="The customer's own words" onChange={e => setR(r, "text", e.target.value)} /></div>
-          <div className="field"><label htmlFor="r-date">Travel month</label><input id="r-date" type="month" value={r.date || ""} onChange={e => setR(r, "date", e.target.value)} /></div>
-          <div className="field span2"><label htmlFor="r-trip">Tour or service</label><input id="r-trip" value={r.trip || ""} list="rv-trips" placeholder="e.g. Sri Lanka Round Tour" onChange={e => setR(r, "trip", e.target.value)} /></div>
-          <div className="field"><label htmlFor="r-vehicle">Vehicle</label>
-            <select id="r-vehicle" value={r.vehicle || ""} onChange={e => setR(r, "vehicle", e.target.value)}>
-              <option value="">Not specified</option>{draft.vehicles.map(v => <option key={v.id} value={v.id}>{v.name || v.id}</option>)}
-            </select><span className="help">Also shows the review in the trip planner for this vehicle.</span></div>
-          <div className="field span2"><label htmlFor="r-route">Route</label><input id="r-route" value={r.route || ""} placeholder="e.g. Airport → Kandy → Ella" onChange={e => setR(r, "route", e.target.value)} /></div>
         </div>
-        <datalist id="rv-trips">{st.PKGS.map(p => <option key={p.id}>{p.title}</option>)}<option>Airport transfer</option><option>Private vehicle hire</option></datalist>
-        <datalist id="rv-countries">{["Sri Lanka", "United Kingdom", "Germany", "France", "Netherlands", "Australia", "India", "United States", "Canada", "Italy", "Switzerland", "Russia", "China", "Japan", "Maldives"].map(c => <option key={c}>{c}</option>)}</datalist>
       </section>
       <section className="adm-card danger">
         <h2>Remove review</h2>
@@ -865,7 +867,7 @@ export default function Admin() {
               return (
                 <div key={x.id} className={`adm-item${x.id === st.selR ? " on" : ""}`} role="button" tabIndex={0} aria-pressed={x.id === st.selR}
                   onClick={pick} onKeyDown={e => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); pick(); } }}>
-                  {x.photo ? <img className="th rv" src={photoURL(x.photo, true)} alt="" /> : <span className="th rv ini">{initialsOf(x.name)}</span>}
+                  <img className="th rv" src={x.photo ? photoURL(x.photo, true) : asset("images/review-avatar.svg")} alt="" />
                   <span><b>{x.name || "New review"}</b><small className="nodot rv-stars">{"★".repeat(x.rating || 5)}{x.country ? " · " + x.country : ""}</small></span>
                   <span className="mv">
                     <button disabled={!i} aria-label="Move up" onClick={e => { e.stopPropagation(); moveReview(i, -1); }}>&#9650;</button>

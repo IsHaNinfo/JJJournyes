@@ -100,7 +100,7 @@ The admin page has four tabs:
   in a page file to use it there. A photo that is in use can't be deleted, and a name used in the
   page files can't be renamed in the admin.
 - **Reviews**: add customer reviews with the customer's photo, name, country, star rating and
-  review text (plus optional travel month, tour and vehicle). They show on the Reviews page and
+  review text. They show on the Reviews page and
   the home page in the order of the list.
 
 1. Changes are kept as a draft in your browser. **Preview Website** shows them.

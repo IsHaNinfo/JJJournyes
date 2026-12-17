@@ -149,10 +149,9 @@
 
 /* Reviews */
 .adm-item .th.rv{width:42px;height:42px;border-radius:50%}
-.adm-item .th.ini,.rv-photo .ini{display:grid;place-items:center;background:var(--green);color:#fff;font-weight:700;font-size:.9rem}
 .adm-item small.rv-stars{color:var(--gold);letter-spacing:1px}
 .rv-photo{display:flex;align-items:center;gap:20px;padding:16px;background:var(--cream);border-radius:var(--radius-sm)}
-.rv-photo>img,.rv-photo>.ini{width:92px;height:92px;border-radius:50%;object-fit:cover;flex-shrink:0;font-size:1.6rem;border:3px solid #fff;box-shadow:var(--shadow-sm)}
+.rv-photo>img{width:92px;height:92px;border-radius:50%;object-fit:cover;flex-shrink:0;font-size:1.6rem;border:3px solid #fff;box-shadow:var(--shadow-sm)}
 .rv-photo b{color:var(--ink)}
 .rv-photo .opt{color:var(--muted);font-size:.88rem}
 .rv-photo .help{margin:2px 0 10px;color:var(--muted);font-size:.85rem}

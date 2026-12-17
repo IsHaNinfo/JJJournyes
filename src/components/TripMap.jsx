@@ -115,7 +115,7 @@ export default function TripMap() {
 
   const route = [start.name, ...pts.slice(1).map(p => p.name)].join(" → ");
   const msg = v ? `Hello JJ Journeys, I am interested in booking the ${v.name}. Please provide availability and rental details.\n\n*Pickup:* ${start.name}${stops.length ? `\n*Route:* ${route}\n*Estimated distance:* about ${totalKm} km` : ""}\n\n(Planned on the JJ Journeys website trip map)` : "Hello JJ Journeys!";
-  const vr = (reviews || []).filter(r => v && r.vehicle && (r.vehicle === v.id || r.vehicle === v.name));
+  const vr = (reviews || []).slice(0, 2);   // latest reviews (order set on the admin page)
 
   return (
     <div className="tripmap">
@@ -257,16 +257,16 @@ export default function TripMap() {
           <div className="tm-empty"><Icon n="route" /><p>Your journey cards appear here, with the approximate driving time to each place.</p></div>
         )}
         <div className="tm-reviews">
-          <h4><Icon n="star" />Traveller reviews{v ? `: ${v.name}` : ""}</h4>
+          <h4><Icon n="star" />Traveller reviews</h4>
           {vr.length ? vr.map((r, i) => (
             <figure key={r.id || i} className="tm-review">
               <div className="stars" aria-label={`${r.rating || 5} out of 5`}>{"★".repeat(r.rating || 5)}</div>
               <blockquote>{r.text}</blockquote>
-              <figcaption>{r.name}{r.country ? `, ${r.country}` : ""}{r.route ? <small>{r.route}</small> : null}</figcaption>
+              <figcaption>{r.name}{r.country ? `, ${r.country}` : ""}</figcaption>
             </figure>
           )) : (
-            <p className="tm-noreview">No reviews for this vehicle yet. Travelled with us in the {v ? v.name : "vehicle"}?{" "}
-              <a href={waLink(`Hello JJ Journeys! I'd like to share a review of my trip in the ${v ? v.name : "vehicle"}: `)} target="_blank" rel="noopener">Share your experience</a></p>
+            <p className="tm-noreview">No reviews yet. Travelled with us?{" "}
+              <a href={waLink("Hello JJ Journeys! I'd like to share a review of my trip: ")} target="_blank" rel="noopener">Share your experience</a></p>
           )}
         </div>
       </div>

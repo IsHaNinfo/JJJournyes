@@ -14,7 +14,8 @@
   "list": {
     "eyebrow": "Customer Testimonials",
     "title": "Stories From the *Road*",
-    "text": "Every review here comes from a real JJ Journeys guest."
+    "text": "Every review here comes from a real JJ Journeys guest.",
+    "perPage": 6
   },
   "share": {
     "title": "Travelled with JJ Journeys?",

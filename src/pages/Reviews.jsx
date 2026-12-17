@@ -15,7 +15,7 @@ export default function ReviewsPage() {
         <div className="container">
           {reviews.length > 0 && <SectionHead d={t.list} />}
           <ReviewSummary />
-          <Reviews invite={t.share} />
+          <Reviews invite={t.share} sortable pageSize={t.list.perPage || 6} />
         </div>
       </section>
       {reviews.length > 0 && <section className="section bg-cream" id="write">

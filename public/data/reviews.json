@@ -1,4 +1,73 @@
 {
   "_help": "Real customer reviews only. Edit on the admin page (/admin, Reviews tab). Fields: name, country, rating (1-5), text, photo (optional image path), date (optional, e.g. 2026-11), trip (optional tour or vehicle), vehicle (optional vehicle id, shown in the trip planner), route (optional).",
-  "reviews": []
+  "reviews": [
+    {
+      "id": "r-mxrfuvabdaz",
+      "name": "Zoe & Jacque",
+      "country": "Qatar",
+      "rating": 5,
+      "text": "Thank you so much we had wonderful time. Asanka was very nice and we were very happy with his service. Will definitely recommend JJ to any people I know coming this way!",
+      "photo": "images/reviews/r-mxrfuvabdaz-mxrgnuj1.jpg"
+    },
+    {
+      "id": "r-mxrgc9xchpk",
+      "name": "Lilli Neubelt",
+      "country": "United Arab Emirates",
+      "rating": 5,
+      "text": "Very helpful and communicative",
+      "photo": "images/reviews/r-mxrgc9xchpk-mxrgegsy.jpg"
+    },
+    {
+      "id": "r-mxreq6gq0um",
+      "name": "Maria Guevara",
+      "country": "Switzerland",
+      "rating": 5,
+      "text": "Thank you for everything and making my trip south so smooth and safe! Supper lovely time ! Will definitely keep you in mind and make referrals when possible. Hope to visit again soon ! Bohoma stuthi !",
+      "photo": "images/reviews/r-mxreq6gq0um-mxrez930.jpg"
+    },
+    {
+      "id": "r-mxrfrzi4aul",
+      "name": "Andreas Bjornsen",
+      "country": "Norway",
+      "rating": 5,
+      "text": "Wes vary good ! Friendly and nice drive the car were also very nice",
+      "photo": "images/reviews/r-mxrfrzi4aul-mxrfunal.jpg"
+    },
+    {
+      "id": "r-mxrf8l766jm",
+      "name": "Jan Ritzer",
+      "country": "Germany",
+      "rating": 5,
+      "text": "We had a really great journey with JJ Journeys. Met them randomly through uber end did our whole trip since then with them. The communication was great, driver always on time on the cars were super comfortable. Can really recommend, from pic up from the airport to drop off. Thanks a lot again Ravindu, see you again! :) 🫶🏼",
+      "photo": "images/reviews/r-mxrf8l766jm-mxrfci5h.jpg"
+    },
+    {
+      "id": "r-mxrg688isck",
+      "name": "Adrian",
+      "country": "Switzerland",
+      "rating": 5,
+      "text": "That showed me that you have very good values, and therefore i trust you. Thanks ! I will recommend you to my friends"
+    },
+    {
+      "id": "r-mxrg30xu3e3",
+      "name": "Brett",
+      "country": "Australia",
+      "rating": 5,
+      "text": "Thank you. Everything was perfect! He is great driver. I will contact you when we determine we want to come back."
+    },
+    {
+      "id": "r-mxrfmskax2f",
+      "name": "Justin Qr",
+      "country": "Qatar",
+      "rating": 5,
+      "text": "Thank again\nI'm will let you know next time I come back to Sri Lanka Drive Safe"
+    },
+    {
+      "id": "r-mxrfhl0z85k",
+      "name": "Gismo Kim",
+      "country": "Germany",
+      "rating": 5,
+      "text": "Recommend 100%.  Fair prices, comfortable cars and reliable service.  I used many times this month and am very happy!"
+    }
+  ]
 }
