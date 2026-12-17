@@ -1,13 +1,22 @@
 {
-  "_help": "Tour packages. No prices: every package has an 'Ask for price on WhatsApp' button. img = a photo key from photos.json.",
+  "_help": "Tour packages, shown in this order. No prices: every package has WhatsApp enquiry buttons. img = main photo key from photos.json, gallery = extra photo keys shown in the package details. coverLabel = optional heading for the destinations list (default 'Destinations'). travellers = who the package suits. itinerary = suggested day-by-day plan: day, title, text.",
   "packages": [
     {
       "id": "round-tour",
       "title": "Sri Lanka Round Tour",
       "category": "Round Tours",
-      "img": "sigiriyaAerial",
-      "duration": "7 - 14 days (flexible)",
-      "description": "The complete island experience: ancient kingdoms, misty tea country, wildlife and golden southern beaches in one journey.",
+      "img": "own_mxr1lx608",
+      "gallery": [
+        "sigiriyaAerial",
+        "nineArch",
+        "kandy",
+        "yala",
+        "own_mxr164ji1",
+        "own_mxr18m9h2",
+        "own_mxr195zf3"
+      ],
+      "duration": "7–14 Days (Customizable)",
+      "description": "Discover the best of Sri Lanka on an unforgettable island adventure. Explore ancient kingdoms, breathtaking hill-country landscapes, beautiful beaches, tea plantations and incredible wildlife.",
       "destinations": [
         "Sigiriya",
         "Dambulla",
@@ -18,47 +27,142 @@
         "Galle",
         "Bentota"
       ],
+      "highlights": [
+        "Ancient cultural attractions",
+        "Scenic hill-country train journeys",
+        "Tea plantation experiences",
+        "Wildlife safari adventures",
+        "Beautiful southern beaches"
+      ],
+      "travellers": [
+        "Couples",
+        "Families",
+        "Groups",
+        "Solo travellers"
+      ],
       "itinerary": [
-        "Arrival at the airport and transfer to the Cultural Triangle",
-        "Climb Sigiriya Rock Fortress and visit Dambulla Cave Temple",
-        "Explore the ancient city of Polonnaruwa",
-        "Travel to Kandy and visit the Temple of the Tooth",
-        "Scenic drive to Nuwara Eliya through tea plantations",
-        "Ella: Nine Arch Bridge, Little Adam's Peak and Ravana Falls",
-        "Safari in Yala National Park",
-        "Galle Fort and the southern coast, then beach time",
-        "Transfer back to the airport"
+        {
+          "day": "Day 1",
+          "title": "Arrival & Cultural Triangle",
+          "text": "Airport pickup and a comfortable drive to your hotel near Sigiriya or Dambulla."
+        },
+        {
+          "day": "Day 2",
+          "title": "Sigiriya & Dambulla",
+          "text": "Climb Sigiriya Rock Fortress in the morning, then visit the Dambulla Cave Temple."
+        },
+        {
+          "day": "Day 3",
+          "title": "Kandy",
+          "text": "Drive to Kandy via a spice garden. Evening visit to the Temple of the Tooth."
+        },
+        {
+          "day": "Day 4",
+          "title": "Nuwara Eliya",
+          "text": "Tea country drive with waterfalls, a tea factory visit and Gregory Lake."
+        },
+        {
+          "day": "Day 5",
+          "title": "Ella",
+          "text": "Scenic hill-country train to Ella, then the Nine Arch Bridge and Little Adam's Peak."
+        },
+        {
+          "day": "Day 6",
+          "title": "Yala",
+          "text": "Head south for an afternoon jeep safari in Yala National Park."
+        },
+        {
+          "day": "Day 7",
+          "title": "Galle & Bentota",
+          "text": "Walk the historic Galle Fort, then relax on the southern beaches."
+        },
+        {
+          "day": "Final day",
+          "title": "Departure",
+          "text": "Transfer back to the airport. Longer tours add more time at each stop."
+        }
       ]
     },
     {
       "id": "family",
       "title": "Family Holiday Package",
       "category": "Family",
-      "img": "udawalawe",
-      "duration": "5 - 10 days",
-      "description": "Relaxed, kid-friendly travel with spacious vehicles, comfortable stays and fun experiences for every age.",
+      "img": "own_mxr1krka7",
+      "gallery": [
+        "kandy",
+        "bentota",
+        "own_mxr1fhma4",
+        "own_mxr1g0a05",
+        "own_mxr1glj36"
+      ],
+      "duration": "5–10 Days (Customizable)",
+      "description": "Create unforgettable family memories with comfortable transportation, exciting attractions and relaxing holiday experiences. Enjoy a wonderful Sri Lankan adventure suitable for all ages.",
       "destinations": [
-        "Pinnawala / Udawalawe",
+        "Pinnawala",
+        "Udawalawe",
         "Kandy",
         "Nuwara Eliya",
         "Bentota"
       ],
+      "highlights": [
+        "Family-friendly attractions",
+        "Elephant experiences",
+        "Nature and wildlife adventures",
+        "Beach relaxation",
+        "Comfortable family transportation"
+      ],
+      "travellers": [
+        "Families",
+        "Groups"
+      ],
       "itinerary": [
-        "Airport pickup in a spacious family van",
-        "Elephant experience at Udawalawe",
-        "Kandy city, lake and cultural show",
-        "Tea factory visit and boat ride in Nuwara Eliya",
-        "Beach days and river safari in Bentota",
-        "Airport drop-off"
+        {
+          "day": "Day 1",
+          "title": "Arrival & Pinnawala",
+          "text": "Pickup in a spacious family vehicle and a visit to the elephants at Pinnawala."
+        },
+        {
+          "day": "Day 2",
+          "title": "Kandy",
+          "text": "Kandy Lake, the Temple of the Tooth and an evening cultural dance show."
+        },
+        {
+          "day": "Day 3",
+          "title": "Nuwara Eliya",
+          "text": "Tea factory visit, Victoria Park and a boat ride on Gregory Lake."
+        },
+        {
+          "day": "Day 4",
+          "title": "Udawalawe",
+          "text": "Jeep safari to see wild elephants and the Elephant Transit Home."
+        },
+        {
+          "day": "Day 5",
+          "title": "Bentota",
+          "text": "Beach time, a river safari and water sports for older children."
+        },
+        {
+          "day": "Final day",
+          "title": "Departure",
+          "text": "Relaxed drive back to the airport, with rest stops along the way."
+        }
       ]
     },
     {
       "id": "honeymoon",
-      "title": "Honeymoon & Couple Tour",
+      "title": "Honeymoon - Couple Tour",
       "category": "Couples",
-      "img": "galle",
-      "duration": "6 - 10 days",
-      "description": "Romantic hill-country views, sunset walks along Galle Fort and peaceful beach days, planned at your own pace.",
+      "img": "own_mxr1mwhx9",
+      "gallery": [
+        "ella",
+        "unawatuna",
+        "mirissa",
+        "own_mxr1olvz10",
+        "own_mxr1qsbh11",
+        "own_mxr1r8pq12"
+      ],
+      "duration": "6–10 Days (Customizable)",
+      "description": "Celebrate love with a romantic Sri Lankan escape. Discover misty mountains, beautiful beaches, breathtaking sunsets, scenic train journeys and unforgettable moments together.",
       "destinations": [
         "Kandy",
         "Ella",
@@ -66,113 +170,326 @@
         "Unawatuna",
         "Mirissa"
       ],
+      "highlights": [
+        "Romantic hill-country escapes",
+        "Scenic mountain viewpoints",
+        "Beautiful beach experiences",
+        "Sunset photography",
+        "Private and comfortable journeys"
+      ],
+      "travellers": [
+        "Couples",
+        "Honeymooners"
+      ],
       "itinerary": [
-        "Private airport pickup",
-        "Kandy and the Royal Botanical Gardens",
-        "Scenic train ride to Ella",
-        "Sunrise at Little Adam's Peak",
-        "Galle Fort sunset walk",
-        "Relaxing beach days in Unawatuna and Mirissa",
-        "Optional whale watching in Mirissa (seasonal)"
+        {
+          "day": "Day 1",
+          "title": "Arrival & Kandy",
+          "text": "Private airport pickup and a drive to the hill capital of Kandy."
+        },
+        {
+          "day": "Day 2",
+          "title": "Kandy",
+          "text": "Royal Botanical Gardens, the Temple of the Tooth and a lakeside evening."
+        },
+        {
+          "day": "Day 3",
+          "title": "Train to Ella",
+          "text": "One of the world's most beautiful train rides through tea country."
+        },
+        {
+          "day": "Day 4",
+          "title": "Ella",
+          "text": "Sunrise at Little Adam's Peak and the Nine Arch Bridge."
+        },
+        {
+          "day": "Day 5",
+          "title": "Galle",
+          "text": "Drive to the coast for a sunset walk on the Galle Fort ramparts."
+        },
+        {
+          "day": "Day 6",
+          "title": "Unawatuna & Mirissa",
+          "text": "Beach days, Coconut Tree Hill and optional whale watching (seasonal)."
+        },
+        {
+          "day": "Final day",
+          "title": "Departure",
+          "text": "Private transfer back to the airport."
+        }
       ]
     },
     {
       "id": "airport",
-      "title": "Airport Pickup & Drop-off",
+      "title": "Airport Pickup / Drop-off",
       "category": "Transfers",
-      "img": "airport",
-      "duration": "Any time, 24/7 on request",
-      "description": "Reliable airport transfers to and from Bandaranaike International Airport, to any hotel or city in Sri Lanka.",
+      "img": "own_mxr1xq5115",
+      "gallery": [
+        "airport",
+        "hillScenery",
+        "own_mxr1yje716"
+      ],
+      "duration": "Available 24/7 on request",
+      "description": "Start and finish your Sri Lankan holiday with a comfortable and reliable airport transfer. Enjoy convenient transportation from Bandaranaike International Airport to your hotel or preferred destination.",
+      "coverLabel": "Coverage",
       "destinations": [
         "Colombo Airport (BIA)",
         "Colombo",
         "Negombo",
-        "Any destination island-wide"
+        "Island-wide"
+      ],
+      "highlights": [
+        "Airport pickup and drop-off",
+        "Private vehicle transfers",
+        "Professional and reliable service",
+        "Comfortable air-conditioned vehicles",
+        "Flexible travel arrangements"
+      ],
+      "travellers": [
+        "Couples",
+        "Families",
+        "Groups",
+        "Solo travellers",
+        "Business travellers"
       ],
       "itinerary": [
-        "Send your flight number and arrival time on WhatsApp",
-        "Your driver tracks your flight and waits at arrivals",
-        "Comfortable air-conditioned transfer to your hotel",
-        "Return drop-off to the airport on your departure day"
+        {
+          "day": "Step 1",
+          "title": "Send your flight details",
+          "text": "Share your flight number, arrival time and hotel on WhatsApp."
+        },
+        {
+          "day": "Step 2",
+          "title": "Meet your driver",
+          "text": "Your driver follows your flight and waits for you at arrivals."
+        },
+        {
+          "day": "Step 3",
+          "title": "Private transfer",
+          "text": "Relax in an air-conditioned vehicle on the way to your hotel or destination."
+        },
+        {
+          "day": "Step 4",
+          "title": "Return drop-off",
+          "text": "We take you back to the airport in good time for your departure."
+        }
+      ]
+    },
+    {
+      "id": "wildlife",
+      "title": "Wildlife and Safari Adventure",
+      "category": "Wildlife",
+      "img": "yala",
+      "gallery": [
+        "minneriya",
+        "wilpattu",
+        "udawalawe"
+      ],
+      "duration": "2–4 Days (Customizable)",
+      "description": "Experience Sri Lanka's incredible wildlife, elephants, beautiful landscapes and exciting safari adventures.",
+      "destinations": [
+        "Yala",
+        "Wilpattu",
+        "Udawalawe",
+        "Minneriya"
+      ],
+      "highlights": [
+        "Jeep safaris with local trackers",
+        "Leopards and wild elephants",
+        "Birdwatching",
+        "Lakes and open plains"
+      ],
+      "travellers": [
+        "Couples",
+        "Families",
+        "Groups",
+        "Solo travellers"
+      ],
+      "itinerary": [
+        {
+          "day": "Day 1",
+          "title": "Udawalawe",
+          "text": "Afternoon jeep safari among large herds of wild elephants."
+        },
+        {
+          "day": "Day 2",
+          "title": "Yala",
+          "text": "Early morning safari in Yala, home of the Sri Lankan leopard."
+        },
+        {
+          "day": "Day 3",
+          "title": "Minneriya",
+          "text": "Drive north to see elephants gather by the ancient Minneriya reservoir."
+        },
+        {
+          "day": "Day 4",
+          "title": "Wilpattu",
+          "text": "Optional safari among the lakes and forests of Wilpattu, then onward travel."
+        }
       ]
     },
     {
       "id": "hill-country",
-      "title": "Hill Country Tour",
+      "title": "Hill Country Escape",
       "category": "Hill Country",
       "img": "nineArch",
-      "duration": "3 - 5 days",
-      "description": "Waterfalls, tea estates, cool mountain air and some of the most beautiful train journeys in the world.",
+      "gallery": [
+        "nuwaraEliya",
+        "ravanaFalls",
+        "liptonsSeat",
+        "hillTrain"
+      ],
+      "duration": "3–6 Days (Customizable)",
+      "description": "Enjoy misty mountains, spectacular waterfalls, tea plantations and unforgettable scenic journeys.",
       "destinations": [
         "Kandy",
         "Nuwara Eliya",
         "Ella",
         "Haputale"
       ],
+      "highlights": [
+        "Scenic train journeys",
+        "Tea factory visits",
+        "Waterfalls and viewpoints",
+        "Cool mountain climate"
+      ],
+      "travellers": [
+        "Couples",
+        "Families",
+        "Groups",
+        "Solo travellers"
+      ],
       "itinerary": [
-        "Kandy: Temple of the Tooth and Kandy Lake",
-        "Tea plantations and a tea factory visit",
-        "Nuwara Eliya town and Gregory Lake",
-        "Ella: Nine Arch Bridge and Little Adam's Peak",
-        "Haputale: Lipton's Seat viewpoint"
+        {
+          "day": "Day 1",
+          "title": "Kandy",
+          "text": "Temple of the Tooth, Kandy Lake and the city viewpoint."
+        },
+        {
+          "day": "Day 2",
+          "title": "Nuwara Eliya",
+          "text": "Tea estates, waterfalls and a tea factory visit on the way up."
+        },
+        {
+          "day": "Day 3",
+          "title": "Ella",
+          "text": "Train to Ella, Nine Arch Bridge and Ravana Falls."
+        },
+        {
+          "day": "Day 4",
+          "title": "Haputale",
+          "text": "Sunrise at Lipton's Seat and a walk through the tea estate."
+        }
       ]
     },
     {
       "id": "beach",
-      "title": "Beach Holiday Tour",
+      "title": "Beach Holiday Package",
       "category": "Beach",
       "img": "mirissaSecret",
-      "duration": "4 - 7 days",
-      "description": "Sun, sea and surf on Sri Lanka's best coastlines, with transfers between beaches handled for you.",
+      "gallery": [
+        "bentota",
+        "hikkaduwa",
+        "galle",
+        "unawatuna"
+      ],
+      "duration": "3–7 Days (Customizable)",
+      "description": "Relax on golden beaches, explore coastal towns and enjoy beautiful tropical scenery.",
       "destinations": [
         "Bentota",
         "Hikkaduwa",
-        "Unawatuna",
+        "Galle",
         "Mirissa",
-        "Arugam Bay"
+        "Unawatuna"
+      ],
+      "highlights": [
+        "Golden sandy beaches",
+        "Snorkelling and turtles",
+        "Galle Fort",
+        "Whale watching (seasonal)"
+      ],
+      "travellers": [
+        "Couples",
+        "Families",
+        "Groups",
+        "Solo travellers"
       ],
       "itinerary": [
-        "Bentota: river safari and water sports",
-        "Hikkaduwa: snorkelling and turtle spotting",
-        "Galle Fort and Unawatuna beach",
-        "Mirissa: Coconut Tree Hill and whale watching (seasonal)",
-        "Optional east coast surf trip to Arugam Bay (seasonal)"
+        {
+          "day": "Day 1",
+          "title": "Bentota",
+          "text": "River safari on the Madu or Bentota river and time on the beach."
+        },
+        {
+          "day": "Day 2",
+          "title": "Hikkaduwa",
+          "text": "Snorkelling on the coral reef and spotting sea turtles."
+        },
+        {
+          "day": "Day 3",
+          "title": "Galle & Unawatuna",
+          "text": "Explore Galle Fort, then swim in the calm Unawatuna bay."
+        },
+        {
+          "day": "Day 4",
+          "title": "Mirissa",
+          "text": "Coconut Tree Hill, sunset views and optional whale watching (seasonal)."
+        }
       ]
     },
     {
-      "id": "wildlife",
-      "title": "Wildlife Safari Tour",
-      "category": "Wildlife",
-      "img": "yala",
-      "duration": "2 - 5 days",
-      "description": "Jeep safaris in Sri Lanka's best national parks, with chances to see leopards, elephants, deer and birdlife.",
+      "id": "cultural",
+      "title": "Cultural and Heritage Tour",
+      "category": "Cultural",
+      "img": "sigiriya",
+      "gallery": [
+        "anuradhapura",
+        "polonnaruwa",
+        "dambulla",
+        "kandy"
+      ],
+      "duration": "3–6 Days (Customizable)",
+      "description": "Explore ancient kingdoms, historical monuments, sacred temples and Sri Lanka's rich cultural heritage.",
       "destinations": [
-        "Yala",
-        "Udawalawe",
-        "Wilpattu"
+        "Sigiriya",
+        "Dambulla",
+        "Anuradhapura",
+        "Polonnaruwa",
+        "Kandy"
+      ],
+      "highlights": [
+        "UNESCO World Heritage Sites",
+        "Ancient royal cities",
+        "Sacred Buddhist temples",
+        "Local village life"
+      ],
+      "travellers": [
+        "Couples",
+        "Families",
+        "Groups",
+        "Solo travellers"
       ],
       "itinerary": [
-        "Transfer to your safari base",
-        "Morning or afternoon jeep safari in Yala",
-        "Udawalawe National Park and Elephant Transit Home",
-        "Wilpattu National Park safari (optional extension)"
-      ]
-    },
-    {
-      "id": "custom",
-      "title": "Customised Private Tour",
-      "category": "Custom",
-      "img": "hillScenery",
-      "duration": "You choose",
-      "description": "Tell us where you want to go and how you like to travel. We'll design a private tour just for you.",
-      "destinations": [
-        "Any destination in Sri Lanka"
-      ],
-      "itinerary": [
-        "Share your dates, group size and interests on WhatsApp",
-        "We suggest a route, vehicle and hotels",
-        "Adjust the plan until it's perfect",
-        "Travel with your own private driver"
+        {
+          "day": "Day 1",
+          "title": "Anuradhapura",
+          "text": "The first ancient capital: giant stupas and the sacred Bodhi tree."
+        },
+        {
+          "day": "Day 2",
+          "title": "Sigiriya",
+          "text": "Climb the Lion Rock fortress and see its famous frescoes."
+        },
+        {
+          "day": "Day 3",
+          "title": "Polonnaruwa",
+          "text": "Cycle or drive through the ruins of the medieval royal city."
+        },
+        {
+          "day": "Day 4",
+          "title": "Dambulla & Kandy",
+          "text": "Dambulla Cave Temple, then the Temple of the Tooth in Kandy."
+        }
       ]
     }
   ]

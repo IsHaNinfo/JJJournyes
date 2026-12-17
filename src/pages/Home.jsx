@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { Rich, usePageText } from "../lib/data.jsx";
 import { usePage } from "../components/ui.jsx";
-import { Hero, CtaBand, Collage, SplitText, SectionHead, Steps, Packages, DestinationsFeatured, Features, Reviews, Gallery, ContactCards } from "../components/sections.jsx";
+import { Hero, CtaBand, Collage, SplitText, SectionHead, Steps, Packages, CustomTourBanner, DestinationsFeatured, Features, Reviews, Gallery, ContactCards } from "../components/sections.jsx";
 import { BookingForm, useUi } from "../components/Modals.jsx";
 import TripMap from "../components/TripMap.jsx";
 import { Vehicles } from "../components/vehicles.jsx";
@@ -45,15 +45,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" id="tours">
+      <section className="section pk-section" id="tours">
         <div className="container">
-          <div className="head-row">
-            <SectionHead d={t.tours} left />
-            <Link className="btn btn-line reveal" to="/tours">View All Packages <Icon n="arrow" /></Link>
-          </div>
-          <Packages limit={t.tours.count || 4} />
+          <SectionHead d={t.tours} />
+          <Packages limit={t.tours.count || 4} expandable />
         </div>
       </section>
+      <CustomTourBanner d={t.customTour} />
 
       <section className="section bg-ocean" id="vehicles">
         <div className="container">

@@ -41,7 +41,7 @@ All content lives in `public/data/` (on the web host: `data/`). Each file starts
 |---|---|
 | `site.json` | Business details: name, phone, WhatsApp, Facebook, Instagram, location, map |
 | `destinations.json` | Places (description, attractions, experience, map position), destination groups, trip map pickup points |
-| `tours.json` | Tour packages (description, duration, itinerary) |
+| `tours.json` | Tour packages (description, duration, itinerary). Photos: edit on the admin page |
 | `reviews.json` | Real customer reviews |
 | `vehicles.json` | Vehicles. Edit on the admin page |
 | `photos.json` | Website photos, gallery, slideshow. Edit on the admin page |
@@ -90,7 +90,9 @@ the whole trip can be sent on WhatsApp.
 The admin page has three tabs:
 
 - **Vehicles**: add, edit and remove vehicles, their photos, specifications and availability.
-- **Website Photos**: the home slideshow and gallery, page banners, destination and tour photos.
+- **Website Photos**: the home slideshow and gallery, page banners and destination photos.
+  Under **Tour packages**, add, remove and reorder each package's photos: the first is the
+  card photo, the rest show in the package details gallery (saved to `tours.json`).
 - **Photo Library**: every picture on the website in one place. Upload pictures here once, then
   use them anywhere with the **Choose from Photo Library** / **Choose** buttons in the other tabs.
   Each photo has a name (for example `trincomalee`): copy it into an `"img"` or `"image"` field

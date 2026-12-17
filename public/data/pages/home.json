@@ -60,10 +60,17 @@
     "text": "Tap destinations on the map to build your own Sri Lanka road trip and watch your vehicle drive the route. Send it to us on WhatsApp and we'll arrange the rest."
   },
   "tours": {
-    "eyebrow": "Popular Tour Packages",
-    "title": "Journeys Designed Around You",
-    "text": "Start with one of our suggested packages. Every itinerary can be adjusted to your dates, interests and budget.",
+    "eyebrow": "Tour Packages",
+    "title": "Explore Our *Exclusive* Tour Packages",
+    "text": "Discover the beauty of Sri Lanka with carefully designed travel experiences. From cultural adventures and wildlife safaris to romantic escapes and relaxing family holidays, JJ Journeys makes every journey memorable.",
     "count": 4
+  },
+  "customTour": {
+    "image": "ella",
+    "eyebrow": "Tailor-made travel",
+    "title": "Your Journey, *Your Way!*",
+    "text": "Have a special destination or dream holiday in mind? Let JJ Journeys create a customized Sri Lankan travel experience just for you.",
+    "button": "Plan Your Custom Tour"
   },
   "vehicles": {
     "eyebrow": "Featured Vehicles",

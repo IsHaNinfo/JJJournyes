@@ -17,13 +17,17 @@ async function getJSON(name) {
 // Each page's text has its own file in data/pages/
 export const PAGES = ["common", "home", "about", "vehicles", "tours", "destinations", "contact", "credits"];
 
+// Tour package photos edited in the admin: { packageId: { img, gallery } }
+export const withPkPhotos = (packages, map) => !map ? packages
+  : packages.map(p => map[p.id] ? { ...p, img: map[p.id].img, gallery: [...(map[p.id].gallery || [])] } : p);
+
 export async function loadPublished() {
   const [site, dest, tours, reviews, photos, vehicles, ...pages] = await Promise.all(
     ["site", "destinations", "tours", "reviews", "photos", "vehicles", ...PAGES.map(p => "pages/" + p)].map(getJSON));
   return {
     site, photos: photos.photos, gallery: photos.gallery, hero: photos.hero, vehicles: vehicles.vehicles,
     destinations: dest.destinations || [], destinationGroups: dest.groups || {}, tripStarts: dest.tripStarts || [],
-    packages: tours.packages || [], reviews: reviews.reviews || [],
+    packages: tours.packages || [], toursHelp: tours._help, reviews: reviews.reviews || [],
     pages: Object.fromEntries(PAGES.map((p, i) => [p, pages[i]])),
   };
 }
@@ -45,6 +49,7 @@ export function DataProvider({ children }) {
               if (d.photos) data.photos = d.photos;
               if (d.gallery) data.gallery = d.gallery;
               if (d.hero) data.hero = d.hero;
+              if (d.pkPhotos) data.packages = withPkPhotos(data.packages, d.pkPhotos);
               Object.entries(d.files || {}).forEach(([p, blob]) => { files[p] = URL.createObjectURL(blob); });
             }
           } catch { /* no draft available */ }
@@ -84,6 +89,9 @@ export function useData() {
       ...data, S, preview, photo, srcOf, srcset, bg, waLink,
       quickMsg: what => `Hello JJ Journeys! I'm interested in: ${what}. Could you please share more details?`,
       priceMsg: name => `Hello JJ Journeys, I would like to know the price for the ${name}. Please send me the rates and availability.`,
+      tourMsg: p => `Hello JJ Journeys! I am interested in the *${p.title}* package (${p.duration}). Could you please send me more details and availability?`,
+      customizeMsg: p => `Hello JJ Journeys! I would like to customise the *${p.title}* package.\n\n*Travel dates:* \n*Number of travellers:* \n*Places to add or change:* `,
+      customTourMsg: () => "Hello JJ Journeys! I would like to plan a customised Sri Lanka tour.\n\n*Travel dates:* \n*Number of travellers:* \n*Places I would like to visit:* \n*Special requests:* ",
       vehicleMsg: v => `Hello JJ Journeys, I am interested in booking the ${v.name}. Please provide availability and rental details.`,
       tel: `tel:${S.phone || "+" + S.whatsapp}`,
       phoneText: S.phoneDisplay || S.whatsappDisplay,

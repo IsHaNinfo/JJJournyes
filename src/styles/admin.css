@@ -48,7 +48,7 @@
 .progress.show{display:block}
 .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:20px}
 .ph-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.ph-card .im{position:relative;aspect-ratio:16/10;background:#e8e6e0}
+.ph-card .im{position:relative;aspect-ratio:16/10;background:#e8e6e0;overflow:hidden}
 .ph-card .im img{width:100%;height:100%;object-fit:cover}
 .ph-card .main-tag{position:absolute;left:8px;top:8px;background:var(--gold);color:var(--ink);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
 .ph-card .new-tag{position:absolute;right:8px;top:8px;background:var(--ocean);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
@@ -131,3 +131,18 @@
 .pick-item.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(198,160,82,.35)}
 .pick-item .tick{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--green-900);font-style:normal;font-weight:700;font-size:.8rem;display:grid;place-items:center}
 @media (max-width:640px){.pick-grid{grid-template-columns:repeat(3,1fr)}.adm-dialog .box{padding:20px}}
+
+/* Tour package photos */
+.pk-adm{padding:22px 0;border-top:1px solid var(--line)}
+.pk-adm:first-of-type{border-top:none}
+.pk-adm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pk-adm-head h3{font-size:1.2rem;display:flex;align-items:center;gap:10px}
+.pk-adm-head h3 .new-tag{background:var(--ocean);color:#fff;font-family:inherit;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.pk-adm-head small{color:var(--muted)}
+.pk-adm .ph-grid{margin-top:12px}
+.pk-adm-add{margin-top:14px}
+.pk-adm-add .drop{padding:16px}
+.pk-adm-add .drop svg.i{width:28px;height:28px;margin-bottom:4px}
+.pk-adm .ph-card .im{flex:none}
+.pk-adm .ph-card .tools{flex-wrap:wrap;margin-top:10px}
+.pk-adm .ph-card .tools>*{flex:1 1 calc(33% - 6px);white-space:nowrap}

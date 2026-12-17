@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Rich, useData, usePageText } from "../lib/data.jsx";
 import { FbIcon, Icon, IgIcon, WaIcon } from "../lib/icons.jsx";
 import { useUi } from "./Modals.jsx";
-import { Chips, Img, PriceLink } from "./ui.jsx";
+import { Chips, Img } from "./ui.jsx";
 
 /* ---------- Home hero: slideshow, intro text, next-slide cards ---------- */
 const SLIDE_MS = 6500;
@@ -121,39 +121,81 @@ export function BookButton({ service = "", dest = "", className = "btn btn-wa", 
 }
 
 /* ---------- Tour packages ---------- */
-function TourCard({ p }) {
-  const { openPackage, book } = useUi();
+/* Package data is in public/data/tours.json */
+function TourCard({ p, n, delay = 0 }) {
+  const { openPackage } = useUi();
+  const { waLink, tourMsg } = useData();
   return (
-    <article className="tour-card reveal" id={p.id}>
-      <div style={{ position: "relative" }}><Img k={p.img} alt={p.title} sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" /><span className="badge">{p.category}</span></div>
-      <div className="body">
+    <article className="pk-card reveal" id={p.id} style={{ "--d": delay + "ms" }}>
+      <div className="pk-media">
+        <Img k={p.img} alt={p.title} sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" />
+        <span className="pk-badge">{p.category}</span>
+        <span className="pk-num" aria-hidden="true">{String(n).padStart(2, "0")}</span>
+        <span className="pk-dur"><Icon n="clock" />{p.duration}</span>
+      </div>
+      <div className="pk-body">
         <h3>{p.title}</h3>
-        <p>{p.description}</p>
-        <div className="meta">
-          <div><Icon n="clock" /><span><b>Duration:</b> {p.duration}</span></div>
-          <div><Icon n="pin" /><span><b>Covers:</b> {p.destinations.join(", ")}</span></div>
+        <p className="pk-desc">{p.description}</p>
+        <div className="pk-info">
+          <Icon n="pin" />
+          <div><small>{p.coverLabel || "Destinations"}</small><span>{(p.destinations || []).join(" · ")}</span></div>
         </div>
-        <PriceLink name={p.title} />
-        <div className="actions">
-          <button className="btn btn-line" onClick={() => openPackage(p.id)}>View Details</button>
-          <button className="btn btn-wa" onClick={() => book(p.title)}><WaIcon />Book</button>
+        {p.highlights && p.highlights.length > 0 && <ul className="pk-hl" aria-label="Highlights">
+          {p.highlights.slice(0, 3).map(h => <li key={h}><Icon n="check" />{h}</li>)}
+        </ul>}
+        {p.travellers && p.travellers.length > 0 && <div className="pk-info">
+          <Icon n="users" />
+          <div><small>Ideal for</small><span>{p.travellers.join(", ")}</span></div>
+        </div>}
+        <div className="pk-actions">
+          <a className="btn btn-wa" href={waLink(tourMsg(p))} target="_blank" rel="noopener" aria-label={`Enquire about ${p.title} on WhatsApp`}><WaIcon />Enquire on WhatsApp</a>
+          <button className="pk-more" onClick={() => openPackage(p.id)}>View Package Details <Icon n="arrow" /></button>
         </div>
       </div>
     </article>
   );
 }
 
-export function Packages({ limit, filter = false, cols }) {
-  const { packages } = useData();
+/* Package grid. limit = how many to show first; expandable adds a "View All Packages" button. */
+export function Packages({ limit, filter = false, expandable = false, children }) {
+  const { packages, waLink, customTourMsg } = useData();
   const [cat, setCat] = useState("All");
-  const list = packages.slice(0, limit || packages.length);
+  const [all, setAll] = useState(false);
+  const first = limit || packages.length;
+  const shown = packages.map((p, i) => ({ p, n: i + 1 })).filter(x => cat === "All" || x.p.category === cat);
+  const list = expandable && !all ? shown.slice(0, first) : shown;
   const cats = ["All", ...new Set(packages.map(p => p.category))];
   return (<>
     {filter && <Chips items={cats} value={cat} onChange={setCat} label="Filter tour packages" />}
-    <div className={`tour-grid${cols === 3 ? " cols-3" : ""}`}>
-      {list.filter(p => cat === "All" || p.category === cat).map(p => <TourCard key={p.id} p={p} />)}
+    <div className="pk-grid" id="package-grid">
+      {list.map(({ p, n }, i) => <TourCard key={p.id} p={p} n={n} delay={(i % 4) * 90} />)}
     </div>
+    {(expandable || children) && <div className="pk-more-row reveal">
+      {expandable && shown.length > first && <button className="btn btn-primary" aria-expanded={all} aria-controls="package-grid" onClick={() => setAll(a => !a)}>
+        {all ? "Show Fewer Packages" : `View All Packages (${shown.length})`}<Icon n={all ? "up" : "arrow"} />
+      </button>}
+      <a className="btn btn-line" href={waLink(customTourMsg())} target="_blank" rel="noopener"><Icon n="sliders" />Customize Your Tour</a>
+      {children}
+    </div>}
   </>);
+}
+
+/* Full-width "Your Journey, Your Way!" banner below the packages */
+export function CustomTourBanner({ d }) {
+  const { srcOf, waLink, customTourMsg } = useData();
+  if (!d) return null;
+  return (
+    <section className="pk-banner" style={{ backgroundImage: `url("${srcOf(d.image, 1280)}")` }}>
+      <div className="container">
+        <div className="pk-banner-box reveal">
+          {d.eyebrow && <span className="eyebrow">{d.eyebrow}</span>}
+          <h2><Rich text={d.title} /></h2>
+          <p><Rich text={d.text} /></p>
+          <a className="btn btn-gold" href={waLink(customTourMsg())} target="_blank" rel="noopener"><WaIcon />{d.button || "Plan Your Custom Tour"}</a>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 /* ---------- Destinations ---------- */

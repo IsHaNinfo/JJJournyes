@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { Link } from "react-router-dom";
 import { useData } from "../lib/data.jsx";
 import { Icon, WaIcon } from "../lib/icons.jsx";
-import { Img, PriceLink } from "./ui.jsx";
+import { Img } from "./ui.jsx";
 
 const UiCtx = createContext(null);
 export const useUi = () => useContext(UiCtx);
@@ -82,27 +82,46 @@ function BookingModal({ service, dest, extra = {} }) {
 }
 
 function PackageDetail({ id, onClose }) {
-  const { packages } = useData();
-  const { book } = useUi();
+  const { packages, destinations, waLink, tourMsg, customizeMsg } = useData();
+  const { openLightbox } = useUi();
   const p = packages.find(x => x.id === id);
   if (!p) return null;
+  const photos = [p.img, ...(p.gallery || [])];
+  const named = k => (destinations.find(d => d.img === k) || {}).name || p.title;
+  const enlarge = i => openLightbox(photos.map(k => ({ key: k, caption: named(k) })), i);
+  const days = (p.itinerary || []).map(s => typeof s === "string" ? { title: s } : s);
   return (<>
-    <Img k={p.img} alt={p.title} className="detail-img" sizes="720px" />
+    <div className={`pkd-gallery n${Math.min(photos.length, 4)}`}>
+      {photos.slice(0, 4).map((k, i) => (
+        <button key={k + i} className={`pkd-ph${i === 0 ? " main" : ""}`} onClick={() => enlarge(i)} aria-label={`View larger photo: ${named(k)}`}>
+          <Img k={k} alt="" sizes={i === 0 ? "720px" : "240px"} />
+          {i === 3 && photos.length > 4 && <span className="pkd-count">+{photos.length - 4}</span>}
+        </button>))}
+    </div>
     <div className="modal-body">
       <span className="pill">{p.category}</span>
       <h3 style={{ fontSize: "2rem", margin: "12px 0 10px" }}>{p.title}</h3>
       <p>{p.description}</p>
       <div className="detail-meta">
         <div><small>Suggested duration</small><b>{p.duration}</b></div>
-        <div><small>Price</small><PriceLink name={p.title} className="inline" /></div>
+        {p.travellers && p.travellers.length > 0 && <div><small>Ideal for</small><b>{p.travellers.join(", ")}</b></div>}
       </div>
-      <h4 style={{ marginBottom: 10 }}>Destinations covered</h4>
-      <div className="tags" style={{ marginBottom: 24 }}>{p.destinations.map(d => <span key={d}>{d}</span>)}</div>
-      <h4 style={{ marginBottom: 14 }}>Suggested itinerary</h4>
-      <ol className="itinerary">{p.itinerary.map((s, i) => <li key={i}>{s}</li>)}</ol>
-      <p style={{ fontSize: ".9rem", color: "var(--muted)" }}>Every itinerary can be changed to suit your dates, interests and budget.</p>
+      <h4 style={{ marginBottom: 10 }}>{p.coverLabel || "Destinations covered"}</h4>
+      <div className="tags" style={{ marginBottom: 24 }}>{(p.destinations || []).map(d => <span key={d}>{d}</span>)}</div>
+      {p.highlights && p.highlights.length > 0 && <>
+        <h4 style={{ marginBottom: 12 }}>Highlights</h4>
+        <ul className="pkd-hl">{p.highlights.map(h => <li key={h}><Icon n="check" />{h}</li>)}</ul>
+      </>}
+      {days.length > 0 && <>
+        <h4 style={{ marginBottom: 14 }}>{p.id === "airport" ? "How it works" : "Suggested day-by-day itinerary"}</h4>
+        <ol className="pkd-days">{days.map((s, i) => (
+          <li key={i}><span className="pkd-day">{s.day || `Day ${i + 1}`}</span><div><b>{s.title}</b>{s.text && <p>{s.text}</p>}</div></li>))}
+        </ol>
+      </>}
+      <p style={{ fontSize: ".9rem", color: "var(--muted)" }}>Every itinerary can be changed to suit your dates, interests and budget. Ask us on WhatsApp for rates.</p>
       <div className="modal-actions">
-        <button className="btn btn-wa" onClick={() => book(p.title)}><WaIcon />Book via WhatsApp</button>
+        <a className="btn btn-wa" href={waLink(tourMsg(p))} target="_blank" rel="noopener"><WaIcon />Enquire on WhatsApp</a>
+        <a className="btn btn-line" href={waLink(customizeMsg(p))} target="_blank" rel="noopener"><Icon n="sliders" />Customize Your Tour</a>
         <button className="btn btn-line" onClick={onClose}>Close</button>
       </div>
     </div>

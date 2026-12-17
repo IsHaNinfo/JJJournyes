@@ -6,7 +6,7 @@
    ========================================================= */
 import { useEffect, useReducer, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { asset, loadPublished } from "../lib/data.jsx";
+import { asset, loadPublished, withPkPhotos } from "../lib/data.jsx";
 import { idbDel, idbGet, idbPut } from "../lib/idb.js";
 import { usePage } from "../components/ui.jsx";
 import { makeZip } from "./zip.js";
@@ -49,6 +49,7 @@ function pageSlots(pages = {}, vehicles = []) {
   });
   return out.filter(([k]) => !carKeys.has(k));
 }
+const pkMap = pkgs => Object.fromEntries(pkgs.map(p => [p.id, { img: p.img, gallery: [...(p.gallery || [])] }]));
 const keySlug = s => String(s).normalize("NFKD").replace(/\.[a-z0-9]+$/i, "").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").toLowerCase().slice(0, 40);
 
 /* "Choose from Photo Library" window */
@@ -148,10 +149,11 @@ export default function Admin() {
 
   /* ---------- State helpers ---------- */
   const st = R.current;
-  const freshDraft = () => ({ vehicles: clone(R.current.live), files: {}, photos: clone(R.current.liveSite.photos), gallery: clone(R.current.liveSite.gallery), hero: clone(R.current.liveSite.hero) });
+  const freshDraft = () => ({ vehicles: clone(R.current.live), files: {}, photos: clone(R.current.liveSite.photos), gallery: clone(R.current.liveSite.gallery), hero: clone(R.current.liveSite.hero), pkPhotos: clone(R.current.livePk) });
   const vehiclesDirty = () => JSON.stringify(R.current.draft.vehicles.map(normalize)) !== JSON.stringify(R.current.live);
   const siteDirty = () => ["photos", "gallery", "hero"].some(k => JSON.stringify(R.current.draft[k]) !== JSON.stringify(R.current.liveSite[k]));
-  const isDirty = () => vehiclesDirty() || siteDirty();
+  const pkDirty = () => JSON.stringify(R.current.draft.pkPhotos) !== JSON.stringify(R.current.livePk);
+  const isDirty = () => vehiclesDirty() || siteDirty() || pkDirty();
   const save = now => {
     clearTimeout(saveT.current);
     const run = () => (isDirty() ? idbPut("draft", R.current.draft) : idbDel("draft"))
@@ -182,6 +184,7 @@ export default function Admin() {
         live: (pub.vehicles || []).map(normalize),
         liveSite: { photos: clone(pub.photos || {}), gallery: clone(pub.gallery || []), hero: clone(pub.hero || []) },
         DEST: pub.destinations || [], PKGS: pub.packages || [], PAGE_SLOTS: pageSlots(pub.pages, pub.vehicles || []),
+        livePk: pkMap(pub.packages || []), toursHelp: pub.toursHelp,
       };
       R.current.draft = freshDraft();
       try {
@@ -189,6 +192,8 @@ export default function Admin() {
         if (d && Array.isArray(d.vehicles)) {
           R.current.draft = Object.assign(freshDraft(), { vehicles: d.vehicles, files: d.files || {} },
             d.photos ? { photos: d.photos } : {}, d.gallery ? { gallery: d.gallery } : {}, d.hero ? { hero: d.hero } : {});
+          // Keep saved package photos only for packages that still exist
+          if (d.pkPhotos) Object.keys(R.current.draft.pkPhotos).forEach(id => { if (d.pkPhotos[id]) R.current.draft.pkPhotos[id] = d.pkPhotos[id]; });
           if (!isDirty()) { R.current.draft = freshDraft(); await idbDel("draft"); }
           else toast("Loaded your unpublished draft");
         }
@@ -277,7 +282,7 @@ export default function Admin() {
     ["gallery", "Home photo gallery", draft.gallery.length + " photos"],
     ["pages", "Page banners & photos", new Set(PAGE_SLOTS.map(s => s[0])).size + " photos"],
     ["destinations", "Destinations", DEST.length + " photos"],
-    ["packages", "Tour packages", PKGS.length + " photos"],
+    ["packages", "Tour packages", PKGS.reduce((n, p) => n + 1 + ((draft.pkPhotos[p.id] || {}).gallery || []).length, 0) + " photos"],
   ];
   const uses = key => {
     const u = [];
@@ -285,7 +290,7 @@ export default function Admin() {
     draft.hero.forEach((h, i) => { if (h.img === key) u.push(`Home slideshow (slide ${i + 1})`); });
     if (draft.gallery.includes(key)) u.push("Home photo gallery");
     DEST.forEach(d => { if (d.img === key) u.push("Destination: " + d.name); });
-    PKGS.forEach(p => { if (p.img === key) u.push("Tour package: " + p.title); });
+    PKGS.forEach(p => { const m = draft.pkPhotos[p.id] || {}; if (m.img === key) u.push("Tour package: " + p.title + " (main photo)"); else if ((m.gallery || []).includes(key)) u.push("Tour package: " + p.title); });
     draft.vehicles.forEach(v => { if ((v.photos || []).some(p => p.src === key)) u.push("Vehicle: " + (v.name || "untitled")); });
     return [...new Set(u)];
   };
@@ -334,9 +339,29 @@ export default function Admin() {
   };
   const undoKey = key => { draft.photos[key] = clone(st.liveSite.photos[key]); cleanupFiles(); save(); };
 
+  /* ---------- Tour package photos (first photo = card photo, the rest = details gallery) ---------- */
+  const pkList = id => { const m = draft.pkPhotos[id]; return m ? [m.img, ...m.gallery].filter(Boolean) : []; };
+  const pkSet = (id, arr) => { draft.pkPhotos[id] = { img: arr[0] || "", gallery: arr.slice(1) }; };
+  const pkAct = (p, i, act) => {
+    const arr = pkList(p.id);
+    if (act === "left" && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+    if (act === "right" && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+    if (act === "main") arr.unshift(arr.splice(i, 1)[0]);
+    if (act === "del") {
+      if (arr.length < 2) { toast("Each package needs a main photo. Add another photo first, then remove this one.", true); return; }
+      if (!confirm(`Remove this photo from "${p.title}"?`)) return;
+      const [gone] = arr.splice(i, 1); pkSet(p.id, arr); pruneOwn(gone);
+    }
+    pkSet(p.id, arr); save();
+  };
+  const pkAdd = (p, files) => processUploads(files, path => { pkSet(p.id, [...pkList(p.id), ownPhoto(path)]); }, true);
+  const pkReplace = (p, i, file) => processUploads([file], path => { const arr = pkList(p.id), old = arr[i]; arr[i] = ownPhoto(path); pkSet(p.id, arr); pruneOwn(old); });
+  const pkPick = p => pickFor(`Add photos to "${p.title}"`, true, keys => { pkSet(p.id, [...pkList(p.id), ...keys]); save(); });
+  const pkPickSlot = (p, i) => pickFor(`Change photo ${i + 1} of "${p.title}"`, false, ([k]) => { const arr = pkList(p.id), old = arr[i]; arr[i] = k; pkSet(p.id, arr); pruneOwn(old); save(); });
+
   /* ---------- Photo Library ---------- */
   const isLocal = key => !/^(https?:|blob:)/.test((draft.photos[key] || {}).src || "");
-  const fileUses = key => [...PAGE_SLOTS.filter(([k]) => k === key).map(x => x[1]), ...DEST.filter(d => d.img === key).map(d => "Destination: " + d.name), ...PKGS.filter(p => p.img === key).map(p => "Tour package: " + p.title)];
+  const fileUses = key => [...PAGE_SLOTS.filter(([k]) => k === key).map(x => x[1]), ...DEST.filter(d => d.img === key).map(d => "Destination: " + d.name)];
   const uniqueKey = (base, self) => { let k = base || "photo", n = 2; while (draft.photos[k] && k !== self) k = `${base}-${n++}`; return k; };
   const uploadToLibrary = async files => {
     const keys = [];
@@ -356,6 +381,7 @@ export default function Admin() {
     draft.vehicles.forEach(v => (v.photos || []).forEach(p => { if (p.src === from) p.src = to; }));
     draft.hero.forEach(h => { if (h.img === from) h.img = to; });
     draft.gallery = draft.gallery.map(k => k === from ? to : k);
+    Object.values(draft.pkPhotos).forEach(m => { if (m.img === from) m.img = to; m.gallery = m.gallery.map(k => k === from ? to : k); });
     save(); toast(`Renamed to "${to}"`);
   };
   const deleteLib = key => {
@@ -386,7 +412,7 @@ export default function Admin() {
 
   /* ---------- Discard / preview ---------- */
   const discard = async () => {
-    if (!confirm("Discard all unpublished changes (vehicles and website photos) and go back to the published website?")) return;
+    if (!confirm("Discard all unpublished changes (vehicles, website photos and tour package photos) and go back to the published website?")) return;
     st.draft = freshDraft();
     Object.values(urlCache.current).forEach(u => URL.revokeObjectURL(u)); urlCache.current = {};
     if (!st.draft.vehicles.some(v => v.id === st.sel)) st.sel = (st.draft.vehicles[0] || {}).id || null;
@@ -412,6 +438,7 @@ export default function Admin() {
   const outFiles = () => {
     const out = [];
     if (vehiclesDirty()) out.push(["data/vehicles.json", JSON.stringify({ _note: `Vehicle list. Edit with the admin page (/admin). Blank specifications show as "Ask us". Last published: ${stamp()}`, vehicles: draft.vehicles.map(normalize) }, null, 2) + "\n"]);
+    if (pkDirty()) out.push(["data/tours.json", JSON.stringify({ _help: st.toursHelp, packages: withPkPhotos(st.PKGS, draft.pkPhotos) }, null, 2) + "\n"]);
     if (siteDirty()) out.push(["data/photos.json", JSON.stringify({ _note: `Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: ${stamp()}`, photos: draft.photos, gallery: draft.gallery, hero: draft.hero }, null, 2) + "\n"]);
     return out;
   };
@@ -420,7 +447,7 @@ export default function Admin() {
     const folders = [...new Set(imgs.map(([p]) => p.split("/").slice(0, -1).join("/")))];
     return andList(data.map(([n]) => n).concat(folders.map(f => `the ${f} folder`)));
   };
-  const summary = imgs => andList([vehiclesDirty() ? "the vehicle list" : "", siteDirty() ? "the website photos" : "", imgs.length ? `${imgs.length} new photo file${imgs.length > 1 ? "s" : ""}` : ""].filter(Boolean));
+  const summary = imgs => andList([vehiclesDirty() ? "the vehicle list" : "", siteDirty() ? "the website photos" : "", pkDirty() ? "the tour package photos" : "", imgs.length ? `${imgs.length} new photo file${imgs.length > 1 ? "s" : ""}` : ""].filter(Boolean));
   const openPublish = () => { if (!isDirty()) { toast("There are no changes to publish."); return; } if (validate()) setDlg("publish"); };
 
   const publishZip = async () => {
@@ -458,6 +485,7 @@ export default function Admin() {
       for (const [path, text] of data) await writePath(dir, path, text);
       st.live = draft.vehicles.map(normalize);
       st.liveSite = { photos: clone(draft.photos), gallery: clone(draft.gallery), hero: clone(draft.hero) };
+      st.PKGS = withPkPhotos(st.PKGS, draft.pkPhotos); st.livePk = clone(draft.pkPhotos);
       st.draft = freshDraft();
       await save(true);
       setDlg({ done: <><p>Saved into the folder "{dir.name}": {what}.</p>
@@ -576,17 +604,48 @@ export default function Admin() {
         </section>
       );
     }
+    if (section === "packages") return (
+      <section className="adm-card">
+        <h2>{title}</h2>
+        <p className="hint">Photos for each tour package. The <b>first photo</b> is shown on the package card; the others appear in the photo gallery when visitors open <b>View Package Details</b>. Landscape photos work best. Photos are resized automatically (max 1600 px).</p>
+        <div className={`progress${progress ? " show" : ""}`} role="status" aria-live="polite">{progress}</div>
+        {PKGS.map(p => {
+          const arr = pkList(p.id), changed = JSON.stringify(draft.pkPhotos[p.id]) !== JSON.stringify(st.livePk[p.id]);
+          return (
+            <div className="pk-adm" key={p.id}>
+              <div className="pk-adm-head">
+                <h3>{p.title}{changed && <span className="new-tag">Changed</span>}</h3>
+                <small>{arr.length} photo{arr.length === 1 ? "" : "s"}</small>
+              </div>
+              <div className="ph-grid">{arr.map((k, i) => (
+                <div className="ph-card" key={k + i}>
+                  <div className="im"><img src={photoURL(k, true)} alt="" loading="lazy" />{i === 0 && <span className="main-tag">Card photo</span>}{isNewFile(k) && <span className="new-tag">New</span>}</div>
+                  <div className="tools">
+                    <button disabled={!i} aria-label="Move earlier" onClick={() => pkAct(p, i, "left")}>&#8592;</button>
+                    {i > 0 && <button onClick={() => pkAct(p, i, "main")}>Make main</button>}
+                    <ReplaceBtn onFile={f => pkReplace(p, i, f)} />
+                    <button onClick={() => pkPickSlot(p, i)}>Choose</button>
+                    <button disabled={i >= arr.length - 1} aria-label="Move later" onClick={() => pkAct(p, i, "right")}>&#8594;</button>
+                    <button className="del" onClick={() => pkAct(p, i, "del")}>Remove</button>
+                  </div>
+                </div>))}
+              </div>
+              <div className="pk-adm-add">
+                <DropZone title="Click to add photos" text="JPG, PNG or WebP. You can select several at once." onFiles={f => pkAdd(p, f)} />
+                <button className="btn btn-line btn-sm lib-pick" onClick={() => pkPick(p)}>Choose from Photo Library</button>
+              </div>
+            </div>);
+        })}
+      </section>
+    );
     let items, hint;
     if (section === "pages") {
       const m = new Map(); PAGE_SLOTS.forEach(([k, l]) => m.set(k, (m.get(k) || []).concat(l)));
       items = [...m].map(([key, labels]) => ({ key, label: labels.join("; ") }));
       hint = "The top banner and photos on each page. These spots always need a photo, so you can replace them but not remove them.";
-    } else if (section === "destinations") {
+    } else {
       items = DEST.map(d => ({ key: d.img, label: d.name }));
       hint = "One photo for each destination card on the Home and Destinations pages.";
-    } else {
-      items = PKGS.map(p => ({ key: p.img, label: p.title }));
-      hint = "One photo for each tour package card.";
     }
     return (
       <section className="adm-card">
