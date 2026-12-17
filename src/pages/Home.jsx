@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { Rich, useData, usePageText } from "../lib/data.jsx";
 import { usePage } from "../components/ui.jsx";
-import { Hero, CtaBand, Collage, SplitText, SectionHead, Steps, Packages, CustomTourBanner, DestinationsFeatured, Features, Reviews, Gallery, ContactCards } from "../components/sections.jsx";
+import { Hero, CtaBand, Collage, SplitText, SectionHead, Steps, Activities, Packages, CustomTourBanner, DestinationsFeatured, Features, Reviews, Gallery, ContactCards } from "../components/sections.jsx";
 import { BookingForm, useUi } from "../components/Modals.jsx";
 import TripMap from "../components/TripMap.jsx";
 import { Vehicles } from "../components/vehicles.jsx";
@@ -72,6 +72,7 @@ export default function HomePage() {
       </section>
 
       <Steps />
+      <Activities />
 
       <section className="section" id="reviews">
         <div className="container">

@@ -612,8 +612,9 @@ a.c-card:hover{border-color:var(--green);box-shadow:var(--shadow-sm)}
 .modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
 .modal.open{visibility:visible;opacity:1}
 .modal-bg{position:absolute;inset:0;background:rgba(8,28,22,.7);backdrop-filter:blur(4px)}
-.modal-box{position:relative;background:#fff;border-radius:24px;width:min(720px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;transform:translateY(24px) scale(.98);transition:transform .4s var(--ease);box-shadow:0 40px 90px rgba(0,0,0,.3)}
+.modal-box{position:relative;background:#fff;border-radius:24px;width:min(720px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px) scale(.98);transition:transform .4s var(--ease);box-shadow:0 40px 90px rgba(0,0,0,.3)}
 .modal.open .modal-box{transform:none}
+.modal-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .modal-close{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
 .modal-body{padding:36px}
 .modal-head{display:flex;gap:14px;align-items:center;margin-bottom:22px;padding-right:44px}
@@ -630,7 +631,8 @@ a.c-card:hover{border-color:var(--green);box-shadow:var(--shadow-sm)}
 .detail-meta div{background:var(--cream);border-radius:var(--radius-sm);padding:14px 16px;font-size:.95rem}
 .detail-meta small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
 .detail-meta b{color:var(--ink)}
-.modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.modal-actions .btn{padding:13px 20px;font-size:.95rem;gap:8px}
 
 /* ---------- Lightbox ---------- */
 .lightbox{position:fixed;inset:0;z-index:1100;background:rgba(5,18,14,.95);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:.3s}
@@ -888,3 +890,21 @@ a.c-card:hover{border-color:var(--green);box-shadow:var(--shadow-sm)}
   .tm-label{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.tm-route,.tm-pulse,.tm-hint{animation:none}}
+
+/* Activity photo collage (below "Book in Four Simple Steps") */
+.act-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px;grid-auto-flow:dense}
+.act-grid button{position:relative;border:none;padding:0;border-radius:var(--radius-sm);overflow:hidden;cursor:zoom-in;background:#dfe7e3}
+.act-grid button .ph,.act-grid button img{width:100%;height:100%;object-fit:cover}
+.act-grid button img{transition:transform .6s var(--ease)}
+.act-grid button:hover img{transform:scale(1.07)}
+.act-grid button::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,28,22,.78),rgba(8,28,22,0) 55%);pointer-events:none}
+/* groups of 5 photos: one large + four small, the large photo alternating left and right */
+.act-grid button:nth-child(10n+1),.act-grid button:nth-child(10n+8){grid-column:span 2;grid-row:span 2}
+.act-cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff;font-weight:600;font-size:1rem;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.act-grid button:nth-child(10n+1) .act-cap,.act-grid button:nth-child(10n+8) .act-cap{font-size:1.35rem;font-family:'Playfair Display',Georgia,serif}
+@media (max-width:860px){.act-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px}}
+@media (max-width:640px){
+  .act-grid{grid-template-columns:1fr 1fr;grid-auto-rows:140px;gap:10px}
+  .act-cap{left:10px;right:10px;bottom:8px;font-size:.85rem}
+  .act-grid button:nth-child(10n+1) .act-cap,.act-grid button:nth-child(10n+8) .act-cap{font-size:1.05rem}
+}

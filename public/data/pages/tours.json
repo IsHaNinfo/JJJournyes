@@ -1,5 +1,5 @@
 {
-  "_help": "Tour Packages page text. The packages themselves are in data/tours.json. Text can use *italic* and **bold**. image/img = a photo key from photos.json.",
+  "_help": "Tour Packages page text. The packages themselves are in data/tours.json. Text can use *italic* and **bold**. list.count = how many packages show before the View All Packages button. image/img = a photo key from photos.json.",
   "seo": {
     "title": "Sri Lanka Tour Packages | Round, Family, Honeymoon & Safari Tours | JJ Journeys",
     "description": "Sri Lanka round tours, family holidays, honeymoon tours, hill country, beach and wildlife safari packages, airport transfers and custom private tours."
@@ -14,7 +14,8 @@
   "list": {
     "eyebrow": "Find Your Journey",
     "title": "Choose a Tour, Make It Yours",
-    "text": "Tap **View Package Details** for photos and a suggested day-by-day itinerary, or **Enquire on WhatsApp** to ask about a package. We don't list prices online: message us and we'll send the rates for your dates, group size and vehicle."
+    "text": "Tap **View Package Details** for photos and a suggested day-by-day itinerary, or **Enquire on WhatsApp** to ask about a package. We don't list prices online: message us and we'll send the rates for your dates, group size and vehicle.",
+    "count": 8
   },
   "cta": {
     "image": "nineArch",

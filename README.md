@@ -44,7 +44,7 @@ All content lives in `public/data/` (on the web host: `data/`). Each file starts
 | `tours.json` | Tour packages (description, duration, itinerary). Photos: edit on the admin page |
 | `reviews.json` | Real customer reviews (name, country, stars, text, photo). Edit on the admin page |
 | `vehicles.json` | Vehicles. Edit on the admin page |
-| `photos.json` | Website photos, gallery, slideshow. Edit on the admin page |
+| `photos.json` | Website photos, gallery, slideshow, activities collage. Edit on the admin page |
 | `pages/home.json` | Home page text |
 | `pages/about.json` | About Us page text |
 | `pages/vehicles.json` | Vehicles page text |
@@ -91,7 +91,7 @@ the whole trip can be sent on WhatsApp.
 The admin page has four tabs:
 
 - **Vehicles**: add, edit and remove vehicles, their photos, specifications and availability.
-- **Website Photos**: the home slideshow and gallery, page banners and destination photos.
+- **Website Photos**: the home slideshow and gallery, the activities collage, page banners and destination photos.
   Under **Tour packages**, add, remove and reorder each package's photos: the first is the
   card photo, the rest show in the package details gallery (saved to `tours.json`).
 - **Photo Library**: every picture on the website in one place. Upload pictures here once, then

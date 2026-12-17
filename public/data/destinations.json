@@ -487,6 +487,82 @@
       "experience": "Visit Nallur Temple, explore the islands and try a real Jaffna crab curry.",
       "lat": 9.6615,
       "lng": 80.0255
+    },
+    {
+      "id": "jaffna-fort",
+      "name": "Dutch Fort – Jaffna",
+      "category": "Historical & Cultural",
+      "img": "jaffnaFort",
+      "description": "A star-shaped fort first built by the Portuguese and rebuilt by the Dutch in 1680, with thick coral-stone walls and a moat.",
+      "attractions": [
+        "Ramparts and moat",
+        "Fort gateway",
+        "Views over the Jaffna lagoon"
+      ],
+      "experience": "Walk along the ramparts in the late afternoon, then visit Nallur Temple and the Jaffna Public Library nearby.",
+      "lat": 9.6621,
+      "lng": 80.0083
+    },
+    {
+      "id": "kadurugoda",
+      "name": "Kadurugoda Ancient Temple",
+      "category": "Historical & Cultural",
+      "img": "kadurugoda",
+      "description": "An ancient Buddhist site in Chunnakam near Jaffna, with around 20 small dome-shaped coral-stone stupas among palmyra palms.",
+      "attractions": [
+        "Clusters of small coral-stone stupas",
+        "Archaeological ruins",
+        "Palmyra palm landscape"
+      ],
+      "experience": "See one of the most unusual ancient sites in Sri Lanka, an easy trip from Jaffna town.",
+      "lat": 9.7467,
+      "lng": 80.0067
+    },
+    {
+      "id": "kalpitiya",
+      "name": "Kalpitiya Beach",
+      "category": "Beach",
+      "img": "kalpitiya",
+      "description": "A quiet peninsula on the north-west coast known for its beaches, dolphin watching, kitesurfing and scuba diving at the Bar Reef.",
+      "attractions": [
+        "Scuba diving and snorkelling at the Bar Reef",
+        "Dolphin and whale watching",
+        "Kitesurfing on the lagoon",
+        "Sunsets on the beach"
+      ],
+      "experience": "Go scuba diving or snorkelling over the Bar Reef, then take a morning boat trip to see dolphins.",
+      "lat": 8.2167,
+      "lng": 79.7167
+    },
+    {
+      "id": "pinnawala",
+      "name": "Pinnawala Elephant Orphanage",
+      "category": "Wildlife",
+      "img": "pinnawala",
+      "description": "A home for orphaned and rescued elephants near Kegalle, with one of the largest herds of captive elephants in the world.",
+      "attractions": [
+        "Elephant bathing in the Maha Oya river",
+        "Feeding time for the baby elephants",
+        "Large elephant herd"
+      ],
+      "experience": "Watch the herd walk down to the river for their daily bath. It's an easy stop on the way between Colombo and Kandy.",
+      "lat": 7.3006,
+      "lng": 80.3883
+    },
+    {
+      "id": "bird-park-hambantota",
+      "name": "Bird Park – Hambantota",
+      "category": "Wildlife",
+      "img": "birdPark",
+      "description": "A bird park and research centre near Hambantota, with colourful parrots, macaws, peacocks and many other local and exotic birds.",
+      "attractions": [
+        "Walk-through bird aviaries",
+        "Parrots, macaws and peacocks",
+        "Bird feeding and photo stops"
+      ],
+      "experience": "A fun family stop on the way to Yala, Bundala or the south coast beaches.",
+      "lat": 6.155,
+      "lng": 81.08
     }
   ],
   "tripStarts": [

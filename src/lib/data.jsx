@@ -25,7 +25,7 @@ export async function loadPublished() {
   const [site, dest, tours, reviews, photos, vehicles, ...pages] = await Promise.all(
     ["site", "destinations", "tours", "reviews", "photos", "vehicles", ...PAGES.map(p => "pages/" + p)].map(getJSON));
   return {
-    site, photos: photos.photos, gallery: photos.gallery, hero: photos.hero, vehicles: vehicles.vehicles,
+    site, photos: photos.photos, gallery: photos.gallery, hero: photos.hero, activities: photos.activities || [], vehicles: vehicles.vehicles,
     destinations: dest.destinations || [], destinationGroups: dest.groups || {}, tripStarts: dest.tripStarts || [],
     packages: tours.packages || [], toursHelp: tours._help, reviews: reviews.reviews || [], reviewsHelp: reviews._help,
     pages: Object.fromEntries(PAGES.map((p, i) => [p, pages[i]])),
@@ -49,6 +49,7 @@ export function DataProvider({ children }) {
               if (d.photos) data.photos = d.photos;
               if (d.gallery) data.gallery = d.gallery;
               if (d.hero) data.hero = d.hero;
+              if (d.activities) data.activities = d.activities;
               if (Array.isArray(d.reviews)) data.reviews = d.reviews;
               if (d.pkPhotos) data.packages = withPkPhotos(data.packages, d.pkPhotos);
               Object.entries(d.files || {}).forEach(([p, blob]) => { files[p] = URL.createObjectURL(blob); });

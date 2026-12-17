@@ -303,6 +303,29 @@ export function Steps() {
   );
 }
 
+/* ---------- Activity photo collage (photos.json "activities", edited in the admin) ---------- */
+export function Activities() {
+  const { activities, photos } = useData();
+  const { common } = usePageText("home");
+  const { openLightbox } = useUi();
+  const d = common.activities || {};
+  const items = (activities || []).filter(a => a.img && (photos[a.img] || /[/.]/.test(a.img))).map(a => ({ key: a.img, caption: a.title || "" }));
+  if (!items.length) return null;
+  return (
+    <section className="section act-section">
+      <div className="container">
+        <SectionHead d={d} />
+        <div className="act-grid">{items.map((it, i) => (
+          <button key={it.key + i} className="reveal" style={{ transitionDelay: `${(i % 5) * 70}ms` }} aria-label={`Open photo: ${it.caption}`} onClick={() => openLightbox(items, i)}>
+            <Img k={it.key} alt={it.caption} sizes="(max-width:640px) 50vw, 33vw" />
+            {it.caption && <span className="act-cap">{it.caption}</span>}
+          </button>))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Reviews (only real reviews from data/reviews.json, added on the admin page) ---------- */
 export function Stars({ n = 5, className = "stars" }) {
   const r = Math.max(1, Math.min(5, Math.round(n)));

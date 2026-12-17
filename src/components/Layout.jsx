@@ -117,7 +117,7 @@ export default function Layout() {
           {(foot.destinations || []).map(d => <li key={d}><Link to="/destinations">{d}</Link></li>)}</ul></div>
         <div><h4>Contact</h4><ul className="foot-contact">
           <li><Icon n="phone" /><a href={tel}>{phoneText}</a></li>
-          <li><WaIcon /><a href={waLink()} target="_blank" rel="noopener">WhatsApp {S.whatsappDisplay}</a></li>
+          <li><WaIcon /><a href={waLink()} target="_blank" rel="noopener" aria-label={`WhatsApp ${S.whatsappDisplay}`}>{S.whatsappDisplay}</a></li>
           <li><FbIcon /><a href={S.facebook} target="_blank" rel="noopener">Facebook page</a></li>
           {S.instagram && <li><IgIcon /><a href={S.instagram} target="_blank" rel="noopener">Instagram</a></li>}
           <li><Icon n="pin" /><span>{S.serviceArea}</span></li>

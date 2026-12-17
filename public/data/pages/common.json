@@ -23,6 +23,11 @@
       }
     ]
   },
+  "activities": {
+    "eyebrow": "Things To Do",
+    "title": "Unforgettable *Activities* in Sri Lanka",
+    "text": "Safaris, rafting, scenic train rides, water sports and more. Tap a photo to see it larger, and ask us to add any activity to your tour."
+  },
   "features": [
     {
       "icon": "car",
@@ -70,7 +75,8 @@
       "Ella",
       "Nuwara Eliya",
       "Yala National Park",
-      "Mirissa"
+      "Mirissa",
+      "Galle"
     ]
   }
 }

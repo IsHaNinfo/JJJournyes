@@ -3,7 +3,7 @@
 import { Link } from "react-router-dom";
 import { usePageText } from "../lib/data.jsx";
 import { usePage } from "../components/ui.jsx";
-import { PageHero, CtaBand, SectionHead, Steps, Packages } from "../components/sections.jsx";
+import { PageHero, CtaBand, SectionHead, Steps, Activities, Packages } from "../components/sections.jsx";
 import { WaIcon } from "../lib/icons.jsx";
 import { useUi } from "../components/Modals.jsx";
 
@@ -18,11 +18,12 @@ export default function ToursPage() {
       <section className="section">
         <div className="container">
           <SectionHead d={t.list} />
-          <Packages filter />
+          <Packages filter limit={t.list.count || 8} expandable />
         </div>
       </section>
 
       <Steps />
+      <Activities />
 
       <CtaBand d={t.cta}>
         <button className="btn btn-wa" onClick={() => book()}><WaIcon />Book Your Journey</button>

@@ -178,9 +178,9 @@ export default function Admin() {
 
   /* ---------- State helpers ---------- */
   const st = R.current;
-  const freshDraft = () => ({ vehicles: clone(R.current.live), files: {}, photos: clone(R.current.liveSite.photos), gallery: clone(R.current.liveSite.gallery), hero: clone(R.current.liveSite.hero), pkPhotos: clone(R.current.livePk), reviews: clone(R.current.liveReviews) });
+  const freshDraft = () => ({ vehicles: clone(R.current.live), files: {}, photos: clone(R.current.liveSite.photos), gallery: clone(R.current.liveSite.gallery), hero: clone(R.current.liveSite.hero), activities: clone(R.current.liveSite.activities), pkPhotos: clone(R.current.livePk), reviews: clone(R.current.liveReviews) });
   const vehiclesDirty = () => JSON.stringify(R.current.draft.vehicles.map(normalize)) !== JSON.stringify(R.current.live);
-  const siteDirty = () => ["photos", "gallery", "hero"].some(k => JSON.stringify(R.current.draft[k]) !== JSON.stringify(R.current.liveSite[k]));
+  const siteDirty = () => ["photos", "gallery", "hero", "activities"].some(k => JSON.stringify(R.current.draft[k]) !== JSON.stringify(R.current.liveSite[k]));
   const pkDirty = () => JSON.stringify(R.current.draft.pkPhotos) !== JSON.stringify(R.current.livePk);
   const reviewsDirty = () => JSON.stringify(R.current.draft.reviews.map(normReview)) !== JSON.stringify(R.current.liveReviews);
   const isDirty = () => vehiclesDirty() || siteDirty() || pkDirty() || reviewsDirty();
@@ -212,7 +212,7 @@ export default function Admin() {
       try { pub = await loadPublished(); } catch (e) { setLoadErr(e.message); return; }
       R.current = {
         live: (pub.vehicles || []).map(normalize),
-        liveSite: { photos: clone(pub.photos || {}), gallery: clone(pub.gallery || []), hero: clone(pub.hero || []) },
+        liveSite: { photos: clone(pub.photos || {}), gallery: clone(pub.gallery || []), hero: clone(pub.hero || []), activities: clone(pub.activities || []) },
         DEST: pub.destinations || [], PKGS: pub.packages || [], PAGE_SLOTS: pageSlots(pub.pages, pub.vehicles || []),
         livePk: pkMap(pub.packages || []), toursHelp: pub.toursHelp,
         liveReviews: (pub.reviews || []).map(r => normReview({ ...r, id: r.id || newReviewId() })), reviewsHelp: pub.reviewsHelp,
@@ -222,7 +222,7 @@ export default function Admin() {
         const d = await idbGet("draft");
         if (d && Array.isArray(d.vehicles)) {
           R.current.draft = Object.assign(freshDraft(), { vehicles: d.vehicles, files: d.files || {} },
-            d.photos ? { photos: d.photos } : {}, d.gallery ? { gallery: d.gallery } : {}, d.hero ? { hero: d.hero } : {});
+            d.photos ? { photos: d.photos } : {}, d.gallery ? { gallery: d.gallery } : {}, d.hero ? { hero: d.hero } : {}, d.activities ? { activities: d.activities } : {});
           // Keep saved package photos only for packages that still exist
           if (Array.isArray(d.reviews)) R.current.draft.reviews = d.reviews;
           if (d.pkPhotos) Object.keys(R.current.draft.pkPhotos).forEach(id => { if (d.pkPhotos[id]) R.current.draft.pkPhotos[id] = d.pkPhotos[id]; });
@@ -313,6 +313,7 @@ export default function Admin() {
   const SECTIONS = [
     ["hero", "Home slideshow", draft.hero.length + " slides"],
     ["gallery", "Home photo gallery", draft.gallery.length + " photos"],
+    ["activities", "Activities collage", draft.activities.length + " photos"],
     ["pages", "Page banners & photos", new Set(PAGE_SLOTS.map(s => s[0])).size + " photos"],
     ["destinations", "Destinations", DEST.length + " photos"],
     ["packages", "Tour packages", PKGS.reduce((n, p) => n + 1 + ((draft.pkPhotos[p.id] || {}).gallery || []).length, 0) + " photos"],
@@ -322,6 +323,7 @@ export default function Admin() {
     PAGE_SLOTS.forEach(([k, l]) => { if (k === key) u.push(l); });
     draft.hero.forEach((h, i) => { if (h.img === key) u.push(`Home slideshow (slide ${i + 1})`); });
     if (draft.gallery.includes(key)) u.push("Home photo gallery");
+    draft.activities.forEach(a => { if (a.img === key) u.push("Activities collage: " + (a.title || "untitled")); });
     DEST.forEach(d => { if (d.img === key) u.push("Destination: " + d.name); });
     PKGS.forEach(p => { const m = draft.pkPhotos[p.id] || {}; if (m.img === key) u.push("Tour package: " + p.title + " (main photo)"); else if ((m.gallery || []).includes(key)) u.push("Tour package: " + p.title); });
     draft.vehicles.forEach(v => { if ((v.photos || []).some(p => p.src === key)) u.push("Vehicle: " + (v.name || "untitled")); });
@@ -350,23 +352,26 @@ export default function Admin() {
     else if (ok) toast(ok > 1 ? `${ok} photos added` : added ? "Photo added" : "Photo updated");
     cleanupFiles(); save();
   };
-  const addSite = files => processUploads(files, path => {
-    if (section === "hero") draft.hero.push({ img: ownPhoto(path), place: "" });
-    else draft.gallery.push(ownPhoto(path));
-  });
+  /* hero and activities hold { img, place|title } objects; gallery holds photo keys */
+  const objSec = () => section === "hero" || section === "activities";
+  const slotArr = () => draft[section];
+  const slotKey = i => objSec() ? slotArr()[i].img : slotArr()[i];
+  const setSlot = (i, k) => { if (objSec()) slotArr()[i].img = k; else slotArr()[i] = k; };
+  const pushSlot = k => slotArr().push(section === "hero" ? { img: k, place: "" } : section === "activities" ? { img: k, title: "" } : k);
+  const addSite = files => processUploads(files, path => pushSlot(ownPhoto(path)));
   const replaceSlot = (i, file) => processUploads([file], path => {
-    if (section === "hero") { const old = draft.hero[i].img; draft.hero[i].img = ownPhoto(path); pruneOwn(old); }
-    else { const old = draft.gallery[i], cap = (draft.photos[old] || {}).caption || ""; draft.gallery[i] = ownPhoto(path, cap); pruneOwn(old); }
+    const old = slotKey(i), cap = section === "gallery" ? (draft.photos[old] || {}).caption || "" : "";
+    setSlot(i, ownPhoto(path, cap)); pruneOwn(old);
   });
   const replaceKey = (key, file) => processUploads([file], path => { draft.photos[key] = { src: path, title: "", caption: (draft.photos[key] || {}).caption || "" }; });
   const slotAct = (i, act) => {
-    const arr = section === "hero" ? draft.hero : draft.gallery;
+    const arr = slotArr();
     if (act === "left" && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
     if (act === "right" && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
     if (act === "del") {
       if (section === "hero" && arr.length < 2) { toast("The slideshow needs at least one photo. Add another photo first, then remove this one.", true); return; }
-      if (!confirm("Remove this photo from the " + (section === "hero" ? "slideshow" : "gallery") + "?")) return;
-      const [gone] = arr.splice(i, 1); pruneOwn(section === "hero" ? gone.img : gone);
+      if (!confirm("Remove this photo from the " + ({ hero: "slideshow", activities: "activities collage" }[section] || "gallery") + "?")) return;
+      const [gone] = arr.splice(i, 1); pruneOwn(objSec() ? gone.img : gone);
     }
     save();
   };
@@ -445,6 +450,7 @@ export default function Admin() {
     draft.vehicles.forEach(v => (v.photos || []).forEach(p => { if (p.src === from) p.src = to; }));
     draft.hero.forEach(h => { if (h.img === from) h.img = to; });
     draft.gallery = draft.gallery.map(k => k === from ? to : k);
+    draft.activities.forEach(a => { if (a.img === from) a.img = to; });
     Object.values(draft.pkPhotos).forEach(m => { if (m.img === from) m.img = to; m.gallery = m.gallery.map(k => k === from ? to : k); });
     save(); toast(`Renamed to "${to}"`);
   };
@@ -460,12 +466,12 @@ export default function Admin() {
     keys.forEach(k => { const view = guessView(k + " " + (draft.photos[k].caption || "")); v.photos.push({ src: k, type: view === "interior" ? "interior" : "exterior", view, caption: draft.photos[k].caption || "" }); });
     save();
   }); };
-  const pickSite = () => pickFor(section === "hero" ? "Add slides to the home slideshow" : "Add photos to the home gallery", true, keys => {
-    keys.forEach(k => { if (section === "hero") draft.hero.push({ img: k, place: "" }); else draft.gallery.push(k); });
+  const pickSite = () => pickFor({ hero: "Add slides to the home slideshow", activities: "Add photos to the activities collage" }[section] || "Add photos to the home gallery", true, keys => {
+    keys.forEach(pushSlot);
     save();
   });
-  const pickSlot = i => pickFor(section === "hero" ? `Change slide ${i + 1}` : `Change gallery photo ${i + 1}`, false, ([k]) => {
-    if (section === "hero") { const old = draft.hero[i].img; draft.hero[i].img = k; pruneOwn(old); } else { const old = draft.gallery[i]; draft.gallery[i] = k; pruneOwn(old); }
+  const pickSlot = i => pickFor(section === "hero" ? `Change slide ${i + 1}` : `Change photo ${i + 1}`, false, ([k]) => {
+    const old = slotKey(i); setSlot(i, k); pruneOwn(old);
     save();
   });
   const pickKey = (key, label) => pickFor(`Change the photo for: ${label}`, false, ([k]) => {
@@ -521,7 +527,7 @@ export default function Admin() {
     if (vehiclesDirty()) out.push(["data/vehicles.json", JSON.stringify({ _note: `Vehicle list. Edit with the admin page (/admin). Blank specifications show as "Ask us". Last published: ${stamp()}`, vehicles: draft.vehicles.map(normalize) }, null, 2) + "\n"]);
     if (reviewsDirty()) out.push(["data/reviews.json", JSON.stringify({ _help: st.reviewsHelp, reviews: draft.reviews.map(normReview) }, null, 2) + "\n"]);
     if (pkDirty() && tours) out.push(["data/tours.json", JSON.stringify({ ...tours, packages: withPkPhotos(tours.packages || [], changedPk()) }, null, 2) + "\n"]);
-    if (siteDirty()) out.push(["data/photos.json", JSON.stringify({ _note: `Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: ${stamp()}`, photos: draft.photos, gallery: draft.gallery, hero: draft.hero }, null, 2) + "\n"]);
+    if (siteDirty()) out.push(["data/photos.json", JSON.stringify({ _note: `Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: ${stamp()}`, photos: draft.photos, gallery: draft.gallery, hero: draft.hero, activities: draft.activities }, null, 2) + "\n"]);
     return out;
   };
   const newFiles = () => { const used = usedPaths(); return Object.entries(draft.files).filter(([k]) => used.has(k)); };
@@ -567,7 +573,7 @@ export default function Admin() {
       for (const [path, blob] of imgs) await writePath(dir, path, blob);
       for (const [path, text] of data) await writePath(dir, path, text);
       st.live = draft.vehicles.map(normalize);
-      st.liveSite = { photos: clone(draft.photos), gallery: clone(draft.gallery), hero: clone(draft.hero) };
+      st.liveSite = { photos: clone(draft.photos), gallery: clone(draft.gallery), hero: clone(draft.hero), activities: clone(draft.activities) };
       st.PKGS = tours ? withPkPhotos(tours.packages || [], changedPk()) : st.PKGS; st.livePk = clone(draft.pkPhotos); st.liveReviews = draft.reviews.map(normReview);
       st.draft = freshDraft();
       await save(true);
@@ -659,20 +665,22 @@ export default function Admin() {
 
   const siteEditor = (() => {
     const title = SECTIONS.find(s => s[0] === section)[1];
-    if (section === "hero" || section === "gallery") {
-      const hero = section === "hero";
-      const keys = hero ? draft.hero.map(h => h.img) : draft.gallery;
+    if (section === "hero" || section === "gallery" || section === "activities") {
+      const hero = section === "hero", act = section === "activities";
+      const keys = hero || act ? draft[section].map(h => h.img) : draft.gallery;
       return (
         <section className="adm-card">
           <h2>{title}</h2>
-          <p className="hint">{hero ? "The large photos that change at the top of the home page. Wide landscape photos work best (at least 1600 px wide). Type the place name shown on each slide." : "The photo gallery on the home page. Visitors can tap a photo to see it larger. Add a short caption for each photo."}</p>
+          <p className="hint">{act ? "The activity photo collage shown below \"Book in Four Simple Steps\" (Home, About and Tour Packages pages). Type the activity name for each photo. The 1st, 8th, 11th, 18th... photos are shown large: the collage looks best with 5, 10, 15 or 20 photos." : hero ? "The large photos that change at the top of the home page. Wide landscape photos work best (at least 1600 px wide). Type the place name shown on each slide." : "The photo gallery on the home page. Visitors can tap a photo to see it larger. Add a short caption for each photo."}</p>
           <DropZone title="Click to add photos" text={hero ? "Landscape photos, JPG or PNG" : "JPG or PNG. You can select several at once."} onFiles={addSite} />
           <button className="btn btn-line btn-sm lib-pick" onClick={pickSite}>Choose from Photo Library</button>
           <div className={`progress${progress ? " show" : ""}`} role="status" aria-live="polite">{progress}</div>
           <div className="ph-grid">{keys.length ? keys.map((k, i) => (
             <div className="ph-card" key={k + i}>
               <div className="im"><img src={photoURL(k, true)} alt="" loading="lazy" />{hero && i === 0 && <span className="main-tag">First slide</span>}{isNewFile(k) && <span className="new-tag">New</span>}</div>
-              <div className="meta2">{hero
+              <div className="meta2">{act
+                ? <input value={draft.activities[i].title || ""} placeholder="Activity, e.g. White-Water Rafting" aria-label={`Activity name for photo ${i + 1}`} onChange={e => { draft.activities[i].title = e.target.value; save(); }} />
+                : hero
                 ? <input value={draft.hero[i].place || ""} placeholder="Place name, e.g. Sigiriya" aria-label={`Place name for slide ${i + 1}`} onChange={e => { draft.hero[i].place = e.target.value; save(); }} />
                 : <input value={(draft.photos[k] || {}).caption || ""} placeholder="Caption, e.g. Nine Arch Bridge, Ella" aria-label={`Caption for photo ${i + 1}`}
                   onChange={e => { draft.photos[k] = { ...draft.photos[k], caption: e.target.value }; if (!e.target.value) delete draft.photos[k].caption; save(); }} />}</div>

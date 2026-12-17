@@ -48,7 +48,7 @@ function Modal({ modal, onClose }) {
   useEffect(() => { if (modal) setShown(modal); }, [modal]);
   useEffect(() => {
     if (!modal || !boxRef.current) return;
-    boxRef.current.scrollTop = 0;
+    { const sc = boxRef.current.querySelector(".modal-content"); if (sc) sc.scrollTop = 0; }
     const t = setTimeout(() => {
       const f = boxRef.current && boxRef.current.querySelector(".modal-content input, .modal-content select, .modal-content .btn");
       (f || boxRef.current.querySelector(".modal-close")).focus({ preventScroll: true });

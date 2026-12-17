@@ -1,5 +1,5 @@
 {
-  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-17 11:38",
+  "_note": "Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: 2026-12-17 13:13",
   "photos": {
     "ella": {
       "src": "images/site/360-f-282917078-wq0zv6tf-mxhfiacw0.jpg",
@@ -942,6 +942,86 @@
       "src": "images/site/caption-3-mxrhjvel0.jpg",
       "title": "",
       "caption": ""
+    },
+    "jaffnaFort": {
+      "src": "images/site/caption-4-mxripan40.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "kadurugoda": {
+      "src": "images/site/photo2jpg-mxripxvm0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "kalpitiya": {
+      "src": "images/site/images-17-mxriqmgw0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "pinnawala": {
+      "src": "images/site/screenshot-2026-12-17-18-mxrjg7ie0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "birdPark": {
+      "src": "images/site/images-18-mxrjc0ht0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrk4azx1": {
+      "src": "images/site/caption-5-mxrk4azx1.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrk7ytl2": {
+      "src": "images/site/caption-6-mxrk7ytl0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrkehe64": {
+      "src": "images/site/pinnawala-elephant-orpha-mxrkehe60.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrkgqcz5": {
+      "src": "images/site/images-21-mxrkgqcz0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrkhpn76": {
+      "src": "images/site/images-9-mxrkhpn70.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrkldms7": {
+      "src": "images/site/surfing-sri-lanka-wave-mxrkldms0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrkmyyq8": {
+      "src": "images/site/ktxcr9cljqia-mxrkmyyq0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrko62g9": {
+      "src": "images/site/elephant-riding-sigiriya-mxrko62g0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrkp8p210": {
+      "src": "images/site/-472077258-190731063648--mxrkp8p20.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrkpe4x11": {
+      "src": "images/site/caption-1-mxrkpe4x0.jpg",
+      "title": "",
+      "caption": ""
+    },
+    "own_mxrkre0q12": {
+      "src": "images/site/day-tour-240814-7sykr2-mxrkre0q0.jpg",
+      "title": "",
+      "caption": ""
     }
   },
   "gallery": [
@@ -980,6 +1060,68 @@
     {
       "img": "own_mxhmf8o11",
       "place": "Nuwara Eliya"
+    }
+  ],
+  "activities": [
+    {
+      "img": "own_mxr7gjzl7",
+      "title": "Water Rafting"
+    },
+    {
+      "img": "own_mxr7f0pz2",
+      "title": "Waterfall Abseiling"
+    },
+    {
+      "img": "own_mxr7f0ul5",
+      "title": "Go-Karting"
+    },
+    {
+      "img": "own_mxrhe05x5",
+      "title": "Beach Parties"
+    },
+    {
+      "img": "own_mxrk4azx1",
+      "title": "Village Tour"
+    },
+    {
+      "img": "own_mxrk7ytl2",
+      "title": "snoking sea"
+    },
+    {
+      "img": "own_mxrkehe64",
+      "title": "Elephant feeding"
+    },
+    {
+      "img": "own_mxrkhpn76",
+      "title": "Paintball battles"
+    },
+    {
+      "img": "own_mxrkgqcz5",
+      "title": " Cooking"
+    },
+    {
+      "img": "own_mxrkldms7",
+      "title": "Surfing "
+    },
+    {
+      "img": "own_mxrkmyyq8",
+      "title": "Sigiriya Village Tour"
+    },
+    {
+      "img": "own_mxrko62g9",
+      "title": "Elephant Ride"
+    },
+    {
+      "img": "own_mxrkp8p210",
+      "title": "Jet Ski Ride"
+    },
+    {
+      "img": "own_mxrkpe4x11",
+      "title": "Rafting"
+    },
+    {
+      "img": "own_mxrkre0q12",
+      "title": "River ride"
     }
   ]
 }
