@@ -505,11 +505,22 @@ export default function Admin() {
     }
     return true;
   };
-  const outFiles = () => {
+  /* tours.json also holds text edited by hand, so the photos are merged into the CURRENT file
+     (read just before publishing), and only for the packages whose photos changed here. */
+  const changedPk = () => Object.fromEntries(Object.entries(draft.pkPhotos).filter(([id, m]) => JSON.stringify(m) !== JSON.stringify(st.livePk[id])));
+  const currentTours = async dir => {
+    try {
+      if (dir) return JSON.parse(await (await (await (await dir.getDirectoryHandle("data")).getFileHandle("tours.json")).getFile()).text());
+      const r = await fetch(asset("data/tours.json"), { cache: "no-cache" });
+      if (r.ok) return await r.json();
+    } catch { /* fall back to the copy loaded with this page */ }
+    return { _help: st.toursHelp, packages: st.PKGS };
+  };
+  const outFiles = tours => {
     const out = [];
     if (vehiclesDirty()) out.push(["data/vehicles.json", JSON.stringify({ _note: `Vehicle list. Edit with the admin page (/admin). Blank specifications show as "Ask us". Last published: ${stamp()}`, vehicles: draft.vehicles.map(normalize) }, null, 2) + "\n"]);
     if (reviewsDirty()) out.push(["data/reviews.json", JSON.stringify({ _help: st.reviewsHelp, reviews: draft.reviews.map(normReview) }, null, 2) + "\n"]);
-    if (pkDirty()) out.push(["data/tours.json", JSON.stringify({ _help: st.toursHelp, packages: withPkPhotos(st.PKGS, draft.pkPhotos) }, null, 2) + "\n"]);
+    if (pkDirty() && tours) out.push(["data/tours.json", JSON.stringify({ ...tours, packages: withPkPhotos(tours.packages || [], changedPk()) }, null, 2) + "\n"]);
     if (siteDirty()) out.push(["data/photos.json", JSON.stringify({ _note: `Website photos, home gallery and home slideshow. Edit with the admin page (/admin, Website Photos). Last published: ${stamp()}`, photos: draft.photos, gallery: draft.gallery, hero: draft.hero }, null, 2) + "\n"]);
     return out;
   };
@@ -523,7 +534,7 @@ export default function Admin() {
 
   const publishZip = async () => {
     try {
-      const enc = new TextEncoder(), data = outFiles(), imgs = newFiles();
+      const enc = new TextEncoder(), data = outFiles(pkDirty() ? await currentTours() : null), imgs = newFiles();
       const what = summary(imgs), list = uploadList(data, imgs);
       const arr = await Promise.all(imgs.map(([path, blob]) => blob.arrayBuffer().then(b => ({ name: path, data: new Uint8Array(b) }))));
       const zip = new Blob([makeZip(data.map(([name, text]) => ({ name, data: enc.encode(text) })).concat(arr))], { type: "application/zip" });
@@ -551,12 +562,13 @@ export default function Admin() {
     try {
       try { await (await dir.getDirectoryHandle("data")).getFileHandle("vehicles.json"); }
       catch { toast('That folder doesn\'t look right. Choose the project\'s "public" folder or the built "dist" folder (it contains a "data" folder).', true); return; }
-      const data = outFiles(), imgs = newFiles(), what = summary(imgs), list = uploadList(data, imgs);
+      const tours = pkDirty() ? await currentTours(dir) : null;
+      const data = outFiles(tours), imgs = newFiles(), what = summary(imgs), list = uploadList(data, imgs);
       for (const [path, blob] of imgs) await writePath(dir, path, blob);
       for (const [path, text] of data) await writePath(dir, path, text);
       st.live = draft.vehicles.map(normalize);
       st.liveSite = { photos: clone(draft.photos), gallery: clone(draft.gallery), hero: clone(draft.hero) };
-      st.PKGS = withPkPhotos(st.PKGS, draft.pkPhotos); st.livePk = clone(draft.pkPhotos); st.liveReviews = draft.reviews.map(normReview);
+      st.PKGS = tours ? withPkPhotos(tours.packages || [], changedPk()) : st.PKGS; st.livePk = clone(draft.pkPhotos); st.liveReviews = draft.reviews.map(normReview);
       st.draft = freshDraft();
       await save(true);
       setDlg({ done: <><p>Saved into the folder "{dir.name}": {what}.</p>

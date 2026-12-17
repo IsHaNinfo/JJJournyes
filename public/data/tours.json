@@ -643,20 +643,23 @@
         "own_mxr7f0ul5",
         "own_mxr7izjc8",
         "own_mxr7f0wg6",
-        "own_mxr7izkj9"
+        "own_mxr7izkj9",
+        "kitulgala"
       ],
-      "duration": "3–5 Days (Customizable)",
-      "description": "Action-packed days for families and friends: water parks, jet skis on Gregory Lake, paintball battles and the Flying Ravana mega zipline in Ella.",
+      "duration": "4–6 Days (Customizable)",
+      "description": "Action-packed days for families and friends: water parks, paintball battles, rafting and boat rides in Kitulgala, jet skis on Gregory Lake and the Flying Ravana mega zipline in Ella.",
       "destinations": [
         "Pearl Bay",
-        "Nuwara Eliya (Gregory Lake)",
         "Splatter Paintball",
+        "Kitulgala",
+        "Nuwara Eliya (Gregory Lake)",
         "Flying Ravana (Ella)"
       ],
       "highlights": [
         "Pearl Bay adventure and water park",
         "Jet ski and boat rides on Gregory Lake",
         "Team paintball at Splatter Paintball",
+        "White-water rafting and boat rides on the Kelani River in Kitulgala",
         "Flying Ravana mega zipline in Ella",
         "Fun for kids, teens and adults"
       ],
@@ -674,15 +677,20 @@
         {
           "day": "Day 2",
           "title": "Splatter Paintball",
-          "text": "Team up for a paintball battle, then drive towards the hill country."
+          "text": "Team up for a paintball battle, then drive to Kitulgala in the rainforest."
         },
         {
           "day": "Day 3",
+          "title": "Kitulgala",
+          "text": "A boat ride on the Kelani River through the rainforest, white-water rafting, and optional waterfall abseiling and natural-pool swims."
+        },
+        {
+          "day": "Day 4",
           "title": "Nuwara Eliya",
           "text": "Jet ski, speed boat and swan-pedal rides on Gregory Lake."
         },
         {
-          "day": "Day 4",
+          "day": "Day 5",
           "title": "Ella",
           "text": "Fly over the jungle on the Flying Ravana zipline, then visit the Nine Arch Bridge."
         },
